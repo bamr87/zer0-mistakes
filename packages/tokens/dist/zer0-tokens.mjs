@@ -1,4 +1,4 @@
-/*! zer0-tokens v0.1.0 | zer0-tokens.mjs | sha256:ad811638402a87e60387e877f54a8b9163697e47a63f00908fee5ed45a7a1da3 | generated: change the token source, not this file */
+/*! zer0-tokens v0.1.0 | zer0-tokens.mjs | sha256:b0659706e096f7a1f0092d3891cb1ed28c2083a90f08352dfd97aee546aa9011 | generated: change the token source, not this file */
 // Colour maths for the token builder: parsing, CSS output, mixing and WCAG
 // contrast. Pure functions, no Node APIs, so the same file runs in a browser
 // (the zer0-CMS design workspace previews edits with it).
@@ -527,6 +527,28 @@ export function declarations(theme, opts = {}) {
 
 const toMap = (decls) => new Map(decls.map(([n, v]) => [n, v]));
 const diff = (decls, against) => decls.filter(([n, v]) => against.get(n) !== v);
+
+// A custom property that refers to another is computed on the element that
+// declares it, and descendants inherit the result. So a block that restates a
+// token for a nested section (a dark band on a light page) must also restate
+// every token built from it, or those keep the outer section's value.
+function withDependents(subset, full) {
+  const names = new Set(subset.map(([n]) => n));
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const [name, value] of full) {
+      if (names.has(name)) continue;
+      for (const m of value.matchAll(/var\((--[\w-]+)/g)) {
+        if (names.has(m[1])) {
+          names.add(name);
+          grew = true;
+          break;
+        }
+      }
+    }
+  }
+  return full.filter(([n]) => names.has(n));
+}
 const block = (selector, decls, extra = []) =>
   decls.length + extra.length === 0
     ? ""
@@ -579,7 +601,8 @@ function emitBlocks(source, opts, declsFor) {
 
   let bDiff = [];
   if (second) {
-    bDiff = diff(declsOf(opts.skin, second), aMap);
+    const b = declsOf(opts.skin, second);
+    bDiff = withDependents(diff(b, aMap), b);
     css += block(modeSelectors(second), bDiff, scheme(second));
   }
   const bMap = toMap(bDiff);
@@ -588,7 +611,7 @@ function emitBlocks(source, opts, declsFor) {
   const skinIds = opts.skins === "all" ? Object.keys(source.skins ?? {}) : opts.skins ?? [];
   for (const id of skinIds) {
     const sa = declsOf(id, first);
-    const saDiff = diff(sa, aMap);
+    const saDiff = withDependents(diff(sa, aMap), sa);
     css += block(skinSelectors(id, first, false), saDiff);
     if (!second) continue;
     // What the second-mode skin block has to restate depends on where the mode
@@ -598,8 +621,10 @@ function emitBlocks(source, opts, declsFor) {
     const saMap = toMap(saDiff);
     const sameElement = new Map([...aMap, ...bMap, ...saMap]);
     const descendant = new Map([...aMap, ...saMap, ...bMap]);
-    const sbDiff = declsOf(id, second).filter(
-      ([n, v]) => sameElement.get(n) !== v || descendant.get(n) !== v,
+    const sb = declsOf(id, second);
+    const sbDiff = withDependents(
+      sb.filter(([n, v]) => sameElement.get(n) !== v || descendant.get(n) !== v),
+      sb,
     );
     css += block(skinSelectors(id, second, true), sbDiff);
     if (auto) autoCss += block(`[data-theme-skin="${id}"]${notMode("light")}`, sbDiff);

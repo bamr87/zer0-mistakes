@@ -91,7 +91,8 @@ test("a skin can be baked into :root or switched with data-theme-skin", () => {
   assert.equal(baked[0].decls.get("--zer0-color-primary"), "#cc0000");
   const switched = parseCss(emitCss(tiny, { skins: "all", layer: false }));
   const red = switched.find((b) => b.selector.startsWith('[data-theme-skin="red"]'));
-  assert.deepEqual([...red.decls.keys()], ["--zer0-color-primary"]);
+  // The link is an alias of the primary, so the skin block restates it too.
+  assert.deepEqual([...red.decls.keys()], ["--zer0-color-primary", "--zer0-color-link"]);
 });
 
 test("overrides arrive as a flat map and merge over the skin", () => {
@@ -146,4 +147,20 @@ test("a stamp names the kit and version and detects an edited file", () => {
   assert.equal(readStamp(":root {}"), null);
   const fleet = buildAll(loadSource())["fleet-tokens.css"];
   assert.match(fleet.slice(0, 200), /fleet-tokens v\d+\.\d+\.\d+/);
+});
+
+test("a block that restates a token also restates the tokens built from it", () => {
+  // Custom properties are computed where they are declared. Without this, a dark
+  // section inside a light page would keep the light page's derived values.
+  const source = {
+    name: "t", version: "0.0.0",
+    base: { color: { $type: "color", bg: { $value: "#ffffff" }, ink: { $value: "#111111" },
+      wash: { $value: "{color.bg}", $extensions: { "com.zer0-mistakes": { mix: { color: "{color.ink}", weight: 0.1, with: "{color.bg}" } } } } } },
+    modes: { dark: { color: { bg: { $value: "#000000" } } } },
+    skins: {},
+  };
+  const blocks = parseCss(emitCss(source, { layer: false }));
+  const dark = collect(blocks, (b) => b.at.length === 0 && b.selector.startsWith('[data-theme="dark"]'));
+  assert.equal(dark.get("--zer0-color-wash"), "color-mix(in srgb, var(--zer0-color-ink) 10%, var(--zer0-color-bg))");
+  assert.ok(!dark.has("--zer0-color-ink"), "an unchanged token with no changed dependency is not restated");
 });

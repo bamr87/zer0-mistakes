@@ -1,4 +1,4 @@
-/*! fleet-tokens v0.1.0 | fleet-tokens.css | sha256:550eb39df6ac0d09ba362a60733318d0fd4bebffdf76636e66ec97d3f73922bb | generated: change the token source, not this file */
+/*! fleet-tokens v0.1.0 | fleet-tokens.css | sha256:40d4229001cd08314daaeb7281fe9a1cc9608390308c3c16b3fed99459dfe050 | generated: change the token source, not this file */
 @layer fleet.tokens {
   :root, [data-theme="light"], [data-bs-theme="light"] {
     color-scheme: light;
@@ -113,6 +113,7 @@
     --fleet-color-ink: #dee2e6;
     --fleet-color-ink-muted: rgba(222, 226, 230, 0.75);
     --fleet-color-border: #495057;
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-code-bg: #1b1f22;
     --fleet-color-code-ink: #e685b5;
     --fleet-color-link: #9461fb;
@@ -121,36 +122,46 @@
   [data-theme-skin="air"], [data-theme-skin="air"] [data-theme="light"], [data-theme-skin="air"] [data-bs-theme="light"] {
     --fleet-color-primary: #6fa8dc;
     --fleet-color-primary-rgb: 111, 168, 220;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #b8d4e3;
     --fleet-color-on-primary: #000;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #1e5fa8;
     --fleet-color-link-hover: #154a87;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="air"][data-theme="dark"], [data-theme-skin="air"][data-bs-theme="dark"], [data-theme-skin="air"] [data-theme="dark"], [data-theme-skin="air"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #b8d4e3;
     --fleet-color-link-hover: #d6eaf4;
   }
   [data-theme-skin="aqua"], [data-theme-skin="aqua"] [data-theme="light"], [data-theme-skin="aqua"] [data-bs-theme="light"] {
     --fleet-color-primary: #00b4d8;
     --fleet-color-primary-rgb: 0, 180, 216;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #90e0ef;
     --fleet-color-on-primary: #000;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #006d99;
     --fleet-color-link-hover: #005577;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="aqua"][data-theme="dark"], [data-theme-skin="aqua"][data-bs-theme="dark"], [data-theme-skin="aqua"] [data-theme="dark"], [data-theme-skin="aqua"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #67d7ec;
     --fleet-color-link-hover: #9ae8f5;
   }
@@ -163,84 +174,107 @@
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #7a5a10;
     --fleet-color-link-hover: #5c430c;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="dirt"][data-theme="dark"], [data-theme-skin="dirt"][data-bs-theme="dark"], [data-theme-skin="dirt"] [data-theme="dark"], [data-theme-skin="dirt"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #e0b882;
     --fleet-color-link-hover: #f0cea0;
   }
   [data-theme-skin="neon"], [data-theme-skin="neon"] [data-theme="light"], [data-theme-skin="neon"] [data-bs-theme="light"] {
     --fleet-color-primary: #8338ec;
     --fleet-color-primary-rgb: 131, 56, 236;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #3a86ff;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #5e22cc;
     --fleet-color-link-hover: #4a1aa3;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="neon"][data-theme="dark"], [data-theme-skin="neon"][data-bs-theme="dark"], [data-theme-skin="neon"] [data-theme="dark"], [data-theme-skin="neon"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #8ab4ff;
     --fleet-color-link-hover: #b0ccff;
   }
   [data-theme-skin="mint"], [data-theme-skin="mint"] [data-theme="light"], [data-theme-skin="mint"] [data-bs-theme="light"] {
     --fleet-color-primary: #52b788;
     --fleet-color-primary-rgb: 82, 183, 136;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #95d5b2;
     --fleet-color-on-primary: #000;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #287652;
     --fleet-color-link-hover: #1f5a3b;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="mint"][data-theme="dark"], [data-theme-skin="mint"][data-bs-theme="dark"], [data-theme-skin="mint"] [data-theme="dark"], [data-theme-skin="mint"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #80cfa8;
     --fleet-color-link-hover: #a8e6c4;
   }
   [data-theme-skin="plum"], [data-theme-skin="plum"] [data-theme="light"], [data-theme-skin="plum"] [data-bs-theme="light"] {
     --fleet-color-primary: #c77dff;
     --fleet-color-primary-rgb: 199, 125, 255;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #812f85;
     --fleet-color-on-primary: #000;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #6b2477;
     --fleet-color-link-hover: #4e1958;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="plum"][data-theme="dark"], [data-theme-skin="plum"][data-bs-theme="dark"], [data-theme-skin="plum"] [data-theme="dark"], [data-theme-skin="plum"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #d4a0f5;
     --fleet-color-link-hover: #e8c8ff;
   }
   [data-theme-skin="sunrise"], [data-theme-skin="sunrise"] [data-theme="light"], [data-theme-skin="sunrise"] [data-bs-theme="light"] {
     --fleet-color-primary: #ff6b35;
     --fleet-color-primary-rgb: 255, 107, 53;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, var(--fleet-color-accent));
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, var(--fleet-color-accent));
     --fleet-color-accent: #f7c59f;
     --fleet-color-on-primary: #000;
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #e9ecef);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #b54418;
     --fleet-color-link-hover: #8f3512;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
   }
   [data-theme-skin="sunrise"][data-theme="dark"], [data-theme-skin="sunrise"][data-bs-theme="dark"], [data-theme-skin="sunrise"] [data-theme="dark"], [data-theme-skin="sunrise"] [data-bs-theme="dark"] {
     --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
     --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
     --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-link: #ffa87a;
     --fleet-color-link-hover: #ffd0b0;
   }
@@ -259,6 +293,7 @@
     --fleet-color-ink: #1c2128;
     --fleet-color-ink-muted: #57606a;
     --fleet-color-border: #d5dbe1;
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-code-bg: #eef1f4;
     --fleet-color-link: #0969da;
     --fleet-color-link-hover: var(--fleet-color-link);
@@ -266,6 +301,7 @@
     --fleet-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     --fleet-radius-sm: 6px;
     --fleet-radius: 10px;
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
     --fleet-primer-border-strong: #c0c8d0;
     --fleet-primer-text-faint: #8b949e;
     --fleet-primer-shadow-near: rgba(140, 149, 159, 0.15);
@@ -277,19 +313,24 @@
   [data-theme-skin="primer"][data-theme="dark"], [data-theme-skin="primer"][data-bs-theme="dark"], [data-theme-skin="primer"] [data-theme="dark"], [data-theme-skin="primer"] [data-bs-theme="dark"] {
     --fleet-color-primary: #1f6feb;
     --fleet-color-primary-rgb: 31, 111, 235;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, #000000);
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, #000000);
     --fleet-color-bg: #0d1117;
     --fleet-color-bg-elevated: #161b22;
     --fleet-color-bg-muted: #0a0e14;
     --fleet-color-ink: #e6edf3;
     --fleet-color-ink-muted: #9aa7b4;
     --fleet-color-border: #26303d;
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-code-bg: #0a0e14;
     --fleet-color-link: #58a6ff;
     --fleet-color-link-hover: var(--fleet-color-link);
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
     --fleet-primer-border-strong: #3a4757;
     --fleet-primer-text-faint: #6b7684;
     --fleet-primer-shadow-near: rgba(0, 0, 0, 0.4);
     --fleet-primer-shadow-far: rgba(0, 0, 0, 0.25);
+    --fleet-primer-shadow: 0 1px 2px var(--fleet-primer-shadow-near), 0 8px 24px var(--fleet-primer-shadow-far);
   }
   [data-theme-skin="bashos"], [data-theme-skin="bashos"] [data-theme="light"], [data-theme-skin="bashos"] [data-bs-theme="light"] {
     --fleet-color-primary: #008a94;
@@ -308,15 +349,19 @@
     --fleet-color-ink: #20262c;
     --fleet-color-ink-muted: #4a545e;
     --fleet-color-border: rgba(32, 38, 44, 0.12);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-code-bg: #ffffff;
     --fleet-color-link: var(--fleet-color-primary);
     --fleet-color-link-hover: var(--fleet-color-primary);
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
     --fleet-bashos-muted: #6b7580;
     --fleet-bashos-grid: #d9dee3;
   }
   [data-theme-skin="bashos"][data-theme="dark"], [data-theme-skin="bashos"][data-bs-theme="dark"], [data-theme-skin="bashos"] [data-theme="dark"], [data-theme-skin="bashos"] [data-bs-theme="dark"] {
     --fleet-color-primary: #00b7c3;
     --fleet-color-primary-rgb: 0, 183, 195;
+    --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, #ffffff);
+    --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, #ffffff);
     --fleet-color-secondary: #4ec9b0;
     --fleet-color-accent: #c586c0;
     --fleet-color-success: #4ec9b0;
@@ -328,9 +373,11 @@
     --fleet-color-ink: #d4d8de;
     --fleet-color-ink-muted: #a9b1bb;
     --fleet-color-border: rgba(212, 216, 222, 0.12);
+    --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
     --fleet-color-code-bg: #1d242e;
     --fleet-color-link: var(--fleet-color-primary);
     --fleet-color-link-hover: var(--fleet-color-primary);
+    --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
     --fleet-bashos-muted: #7b8591;
     --fleet-bashos-grid: #2a323c;
   }
@@ -343,6 +390,7 @@
       --fleet-color-ink: #dee2e6;
       --fleet-color-ink-muted: rgba(222, 226, 230, 0.75);
       --fleet-color-border: #495057;
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-code-bg: #1b1f22;
       --fleet-color-code-ink: #e685b5;
       --fleet-color-link: #9461fb;
@@ -352,6 +400,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #b8d4e3;
       --fleet-color-link-hover: #d6eaf4;
     }
@@ -359,6 +408,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #67d7ec;
       --fleet-color-link-hover: #9ae8f5;
     }
@@ -366,6 +416,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #e0b882;
       --fleet-color-link-hover: #f0cea0;
     }
@@ -373,6 +424,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #8ab4ff;
       --fleet-color-link-hover: #b0ccff;
     }
@@ -380,6 +432,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #80cfa8;
       --fleet-color-link-hover: #a8e6c4;
     }
@@ -387,6 +440,7 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #d4a0f5;
       --fleet-color-link-hover: #e8c8ff;
     }
@@ -394,29 +448,37 @@
       --fleet-color-bg-elevated: color-mix(in srgb, var(--fleet-color-primary) 10%, var(--fleet-color-bg));
       --fleet-color-bg-muted: color-mix(in srgb, var(--fleet-color-primary) 6%, #343a40);
       --fleet-color-border: rgba(var(--fleet-color-primary-rgb), 0.28);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-link: #ffa87a;
       --fleet-color-link-hover: #ffd0b0;
     }
     [data-theme-skin="primer"]:not([data-theme="light"]):not([data-bs-theme="light"]) {
       --fleet-color-primary: #1f6feb;
       --fleet-color-primary-rgb: 31, 111, 235;
+      --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, #000000);
+      --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, #000000);
       --fleet-color-bg: #0d1117;
       --fleet-color-bg-elevated: #161b22;
       --fleet-color-bg-muted: #0a0e14;
       --fleet-color-ink: #e6edf3;
       --fleet-color-ink-muted: #9aa7b4;
       --fleet-color-border: #26303d;
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-code-bg: #0a0e14;
       --fleet-color-link: #58a6ff;
       --fleet-color-link-hover: var(--fleet-color-link);
+      --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
       --fleet-primer-border-strong: #3a4757;
       --fleet-primer-text-faint: #6b7684;
       --fleet-primer-shadow-near: rgba(0, 0, 0, 0.4);
       --fleet-primer-shadow-far: rgba(0, 0, 0, 0.25);
+      --fleet-primer-shadow: 0 1px 2px var(--fleet-primer-shadow-near), 0 8px 24px var(--fleet-primer-shadow-far);
     }
     [data-theme-skin="bashos"]:not([data-theme="light"]):not([data-bs-theme="light"]) {
       --fleet-color-primary: #00b7c3;
       --fleet-color-primary-rgb: 0, 183, 195;
+      --fleet-color-primary-hover: color-mix(in srgb, var(--fleet-color-primary) 85%, #ffffff);
+      --fleet-color-primary-active: color-mix(in srgb, var(--fleet-color-primary) 75%, #ffffff);
       --fleet-color-secondary: #4ec9b0;
       --fleet-color-accent: #c586c0;
       --fleet-color-success: #4ec9b0;
@@ -428,9 +490,11 @@
       --fleet-color-ink: #d4d8de;
       --fleet-color-ink-muted: #a9b1bb;
       --fleet-color-border: rgba(212, 216, 222, 0.12);
+      --fleet-color-border-translucent: color-mix(in srgb, var(--fleet-color-border) 42%, transparent);
       --fleet-color-code-bg: #1d242e;
       --fleet-color-link: var(--fleet-color-primary);
       --fleet-color-link-hover: var(--fleet-color-primary);
+      --fleet-shadow-focus: 0 0 0 0.2rem rgba(var(--fleet-color-primary-rgb), 0.25);
       --fleet-bashos-muted: #7b8591;
       --fleet-bashos-grid: #2a323c;
     }

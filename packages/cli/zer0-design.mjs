@@ -8,7 +8,7 @@
 //   zer0-design vendor <dir> [files…]     copy stamped, ready-made files into <dir>
 //   zer0-design check [paths…]            verify stamps, the config's contrast (skip with
 //                                         --no-contrast), and stray colour literals with
-//                                         --literals <dir> [--allow a,b]
+//                                         --literals <dir> [--allow a,b] [--strict-literals]
 //   zer0-design skins                     list the built-in skins
 //
 // The command is `zer0-design`, not `zer0`: zer0-CMS already owns `zer0 doctor`.
@@ -50,10 +50,22 @@ function tree(value, baseDir) {
   return flat ? treeFromFlat(value) : value;
 }
 
+const CONFIG_KEYS = [
+  "$schema", "skin", "skins", "modes", "defaultMode", "prefix", "layer", "tokens", "darkTokens",
+  "emit", "against", "literal", "colorScheme", "bootstrap", "contrast", "outputs",
+];
+
 /** Turn a config file into the options the emitters take. */
 function loadConfig(file) {
   if (!existsSync(file)) fail(`no ${file} here. Run: zer0-design init`);
   const config = readJson(file);
+  // A key this version does not know would be silently ignored, and the build
+  // would quietly differ from what the config asks for.
+  const unknown = Object.keys(config).filter((k) => !CONFIG_KEYS.includes(k));
+  if (unknown.length) {
+    fail(`${file} has ${unknown.length === 1 ? "a key" : "keys"} this version does not know: ${unknown.join(", ")}. ` +
+      `Known keys: ${CONFIG_KEYS.slice(1).join(", ")}. Is this zer0-design older than the config?`);
+  }
   const baseDir = dirname(resolve(file));
   let skin = config.skin ?? null;
   if (skin && typeof skin === "object") {
@@ -201,6 +213,8 @@ function check() {
   const allow = (flag("allow") ?? "").split(",").filter(Boolean);
   const skipContrast = args.includes("--no-contrast");
   if (skipContrast) args.splice(args.indexOf("--no-contrast"), 1);
+  const strictLiterals = args.includes("--strict-literals");
+  if (strictLiterals) args.splice(args.indexOf("--strict-literals"), 1);
   let problems = 0;
   const problem = (message) => {
     problems++;
@@ -250,6 +264,12 @@ function check() {
         // A fallback inside var(--token, #hex) names the token, so it is not a stray literal.
         const bare = line.replace(/var\([^()]*\)/g, "");
         for (const hit of bare.match(hexColor) ?? []) problem(`${rel}:${i + 1} colour literal ${hit}`);
+        // --strict-literals also counts rgb(), rgba(), hsl() and hsla() written with numbers.
+        if (strictLiterals) {
+          for (const hit of bare.match(/\b(?:rgb|hsl)a?\(\s*[\d.]+[^()]*\)/g) ?? []) {
+            problem(`${rel}:${i + 1} colour literal ${hit}`);
+          }
+        }
       });
     }
   }

@@ -149,3 +149,22 @@ test("an accepted contrast pair is reported but does not fail the check", () => 
   assert.equal(res.status, 0, res.stderr);
   assert.match(res.stdout, /accepted in zer0\.design\.json/);
 });
+
+test("a config key this version does not know is an error, not silently ignored", () => {
+  const cwd = repo();
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify({ skin: "air", emitt: "changes" }));
+  const res = run(cwd, "build");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /does not know: emitt/);
+});
+
+test("--strict-literals also counts colour functions written with numbers", () => {
+  const cwd = repo();
+  mkdirSync(join(cwd, "css"));
+  writeFileSync(join(cwd, "css/a.css"), ".a { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); color: rgba(var(--zer0-color-primary-rgb), 0.5); }\n");
+  assert.equal(run(cwd, "check", "--literals", "css").status, 0);
+  const strict = run(cwd, "check", "--literals", "css", "--strict-literals");
+  assert.equal(strict.status, 1);
+  assert.match(strict.stderr, /a\.css:1 colour literal rgba\(0, 0, 0, 0\.35\)/);
+  assert.ok(!strict.stderr.includes("primary-rgb"));
+});

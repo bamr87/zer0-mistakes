@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "files": {
     "source.json": "ae219358480c3212d530bff6912c014ac10b1f24a5187ef8079d70f243a93790",
-    "zer0-tokens.css": "ae716ea7759be90b607725be222616edd589571cb8113e5b4d046b7ee18a52a2",
-    "fleet-tokens.css": "1d4568407cebc65abbcc5424ec35bdfde33e3e868b57d18408eb5b4aa657d518",
+    "zer0-tokens.css": "c6db738f19fdcfc8551f8f4c0d89a23e53f4241fa47c410f4b602cedaaba107a",
+    "fleet-tokens.css": "d6bf50746a53da2a618865424889bc6a51b94b2b9b6c43aa1603fe1dcd266e9a",
     "bootstrap-bridge.css": "b4279d485e88662074b2f0acdd3ba0544066dcaccf50c4e9c04462810cd1cbb2",
     "tailwind.css": "886bda5d5ac75b9fd79826a6774208e4fbb71f26627ccd8f6216c533fe92a53b",
     "compat/zer0-ui-tokens.css": "009f30dd742f75bfb57aba50f232f5a6c9d212593991760d3cc63b788bc12f9f",
@@ -31,7 +31,7 @@
     "dtcg/bashos.dark.tokens.json": "73fe8711fd7f9543210e64ada94444791c2bbc42fd7cfe54b2a5ef68b9bcb806",
     "tokens.json": "0f799ef1e80e0bf8522192bb3de7c16530c6300fe236b49802410944015a891e",
     "catalog.json": "df60a42f94cd99a2c42866de7f27da85dfaba92415499dc9104c9d947fb7b2bb",
-    "zer0-tokens.mjs": "133c141bff2b2f1bd56253a63caa166b0d09c47c4edf8fbc471f6ce54b6e5732",
+    "zer0-tokens.mjs": "bd87df614812ce2847bb0c16bd137feee3918e047a0cc192f31c5b2f96b2cd0b",
     "zer0-tokens.d.ts": "c9bbabb29c32858fb10fc5986557eed872a0311e44001fc352e470119eae9563"
   }
 }

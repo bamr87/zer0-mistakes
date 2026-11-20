@@ -29,6 +29,7 @@ node packages/cli/zer0-design.mjs build --check        # exit 1 if they are out 
 node packages/cli/zer0-design.mjs vendor vendor/zer0 zer0-tokens.css source.json
 node packages/cli/zer0-design.mjs check                # forks, contrast, and --literals <dir>
 node packages/cli/zer0-design.mjs check --no-contrast  # stamps only
+node packages/cli/zer0-design.mjs check --literals assets/css --strict-literals   # hex, and rgb()/hsl() written with numbers
 node packages/cli/zer0-design.mjs skins                # list the built-in skins
 ```
 
@@ -90,7 +91,8 @@ The theme's stylesheet declares every token already, so a site's own file should
 
 - `layer: false`, because the theme's stylesheet is unlayered and a layered file would lose to it.
 - Do not name the output `zer0-tokens.css` in a path the theme might ship one day: a site file at a theme path shadows the theme's.
-- The theme's `_includes/core/tokens-inline.html` emits `theme_color.main`, `blue` and `purple` from `_config.yml` under a selector with higher specificity than `:root`. While those three keys are set and no palette skin is active, they win over a generated file for primary, link and accent. Remove the keys from `_config.yml` when the token file should decide.
+- The theme's `_includes/core/tokens-inline.html` turns `_config.yml` `theme_color` into tokens. `main`, `blue` and `purple` are emitted only when no palette skin is active, under a selector with higher specificity than `:root`, where they win over a generated file for primary, link and accent. `secondary`, `red`, `yellow`, `green` and `teal` are emitted under every skin, as the secondary, danger, warning, success and info tokens. Remove a key from `_config.yml` when the token file should decide that value.
+- The theme declares its tokens on `<html>` only. A token of yours that aliases a theme token (`"$value": "{color.link}"`) is written as `var(--zer0-color-link)` and computed there, so a dark section on a light page would inherit the light value. Build with `"literal": true` on a theme site, so each mode's value is written in full.
 - The Bootstrap bridge repaints Bootstrap's own components. On a site already styled against Bootstrap's defaults, adopt it variable by variable with `bootstrap.variables`, and compare before and after.
 
 ## What the source adds to the standard format
