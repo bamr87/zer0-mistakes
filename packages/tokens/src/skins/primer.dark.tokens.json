@@ -1,0 +1,148 @@
+{
+  "neutral": {
+    "$type": "color",
+    "tertiary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.086,
+          0.106,
+          0.133
+        ],
+        "hex": "#161b22"
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.039,
+          0.055,
+          0.078
+        ],
+        "hex": "#0a0e14"
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.149,
+          0.188,
+          0.239
+        ],
+        "hex": "#26303d"
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.122,
+          0.435,
+          0.922
+        ],
+        "hex": "#1f6feb"
+      }
+    },
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.067,
+          0.09
+        ],
+        "hex": "#0d1117"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.902,
+          0.929,
+          0.953
+        ],
+        "hex": "#e6edf3"
+      }
+    },
+    "ink-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.604,
+          0.655,
+          0.706
+        ],
+        "hex": "#9aa7b4"
+      }
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.345,
+          0.651,
+          1
+        ],
+        "hex": "#58a6ff"
+      }
+    }
+  },
+  "primer": {
+    "border-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.227,
+          0.278,
+          0.341
+        ],
+        "hex": "#3a4757"
+      }
+    },
+    "text-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.42,
+          0.463,
+          0.518
+        ],
+        "hex": "#6b7684"
+      }
+    },
+    "shadow-near": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.4,
+        "hex": "#000000"
+      }
+    },
+    "shadow-far": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.25,
+        "hex": "#000000"
+      }
+    }
+  }
+}

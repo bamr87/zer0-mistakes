@@ -1,0 +1,1045 @@
+{
+  "neutral": {
+    "$type": "color",
+    "$description": "Un-tinted surfaces. Private: never custom properties; the Bootstrap bridge and the tinted roles read them.",
+    "tertiary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.973,
+          0.976,
+          0.98
+        ],
+        "hex": "#f8f9fa"
+      },
+      "$description": "Raised neutral surface (navbar, code)",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "private": true
+        }
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.914,
+          0.925,
+          0.937
+        ],
+        "hex": "#e9ecef"
+      },
+      "$description": "Sunk neutral surface",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "private": true
+        }
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.871,
+          0.886,
+          0.902
+        ],
+        "hex": "#dee2e6"
+      },
+      "$description": "Neutral hairline",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "private": true
+        }
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.482,
+          1
+        ],
+        "hex": "#007bff"
+      },
+      "$description": "Brand colour: fills, focus ring, active states. A surface colour, not a text colour.",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "rgb": true
+        }
+      }
+    },
+    "primary-shade": {
+      "$value": "{color.accent}",
+      "$description": "What hover and active states mix the brand toward",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "private": true
+        }
+      }
+    },
+    "primary-hover": {
+      "$value": "{color.primary}",
+      "$description": "Brand fill on hover",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "mix": {
+            "color": "{color.primary}",
+            "weight": 0.85,
+            "with": "{color.primary-shade}"
+          }
+        }
+      }
+    },
+    "primary-active": {
+      "$value": "{color.primary}",
+      "$description": "Brand fill when pressed",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "mix": {
+            "color": "{color.primary}",
+            "weight": 0.75,
+            "with": "{color.primary-shade}"
+          }
+        }
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.424,
+          0.459,
+          0.49
+        ],
+        "hex": "#6c757d"
+      },
+      "$description": "Secondary actions and quiet fills"
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.894,
+          0.518
+        ],
+        "hex": "#ffe484"
+      },
+      "$description": "Second brand colour, for highlights"
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#fff"
+      },
+      "$description": "Text on a brand fill"
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.157,
+          0.655,
+          0.271
+        ],
+        "hex": "#28a745"
+      },
+      "$description": "Positive state"
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.09,
+          0.635,
+          0.722
+        ],
+        "hex": "#17a2b8"
+      },
+      "$description": "Neutral information"
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.757,
+          0.027
+        ],
+        "hex": "#ffc107"
+      },
+      "$description": "Needs attention"
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.863,
+          0.208,
+          0.271
+        ],
+        "hex": "#dc3545"
+      },
+      "$description": "Error or destructive action"
+    },
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Page background"
+    },
+    "bg-elevated": {
+      "$value": "{neutral.tertiary}",
+      "$description": "Raised surface: cards, panels"
+    },
+    "bg-muted": {
+      "$value": "{neutral.secondary}",
+      "$description": "Sunk surface: wells, inset areas"
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.129,
+          0.145,
+          0.161
+        ],
+        "hex": "#212529"
+      },
+      "$description": "Body text"
+    },
+    "ink-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.424,
+          0.459,
+          0.49
+        ],
+        "hex": "#6c757d"
+      },
+      "$description": "Secondary text"
+    },
+    "border": {
+      "$value": "{neutral.border}",
+      "$description": "Borders and dividers"
+    },
+    "border-translucent": {
+      "$value": "{color.border}",
+      "$description": "Hairline that lets the surface show through",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "mix": {
+            "color": "{color.border}",
+            "weight": 0.42,
+            "with": "transparent"
+          }
+        }
+      }
+    },
+    "code-bg": {
+      "$value": "{neutral.tertiary}",
+      "$description": "Code block background"
+    },
+    "code-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.671,
+          0.161,
+          0.416
+        ],
+        "hex": "#ab296a"
+      },
+      "$description": "Inline code text"
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.443,
+          0.173,
+          0.976
+        ],
+        "hex": "#712cf9"
+      },
+      "$description": "Link text; also brand-coloured text"
+    },
+    "link-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.298,
+          0.043,
+          0.808
+        ],
+        "hex": "#4c0bce"
+      },
+      "$description": "Link text on hover, and text on a brand tint"
+    }
+  },
+  "logo": {
+    "$type": "color",
+    "$description": "The zer0-mistakes logo palette. Identity colours, not UI roles.",
+    "red": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.631,
+          0.067,
+          0.067
+        ],
+        "hex": "#a11111"
+      }
+    },
+    "yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.914,
+          0
+        ],
+        "hex": "#ffe900"
+      }
+    },
+    "teal": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.216,
+          0.412,
+          0.525
+        ],
+        "hex": "#376986"
+      }
+    },
+    "blue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.482,
+          1
+        ],
+        "hex": "#007bff"
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Body and UI text. System fonts: no webfont to load."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "SFMono-Regular",
+        "Menlo",
+        "Monaco",
+        "Consolas",
+        "Liberation Mono",
+        "Courier New",
+        "monospace"
+      ],
+      "$description": "Code"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "base": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Body size"
+    },
+    "sm": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    },
+    "h1": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(2rem, 4vw + 1rem, 3rem)"
+        }
+      }
+    },
+    "h2": {
+      "$value": {
+        "value": 2.25,
+        "unit": "rem"
+      },
+      "$description": "Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(1.5rem, 2.5vw + 1rem, 2.25rem)"
+        }
+      }
+    },
+    "h3": {
+      "$value": {
+        "value": 1.75,
+        "unit": "rem"
+      },
+      "$description": "Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(1.25rem, 1.5vw + 1rem, 1.75rem)"
+        }
+      }
+    },
+    "h4": {
+      "$value": {
+        "value": 1.4,
+        "unit": "rem"
+      },
+      "$description": "Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(1.125rem, 1vw + 1rem, 1.4rem)"
+        }
+      }
+    },
+    "h5": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    },
+    "h6": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "display-4": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "Hero title. Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(2.5rem, 6vw, 3.5rem)"
+        }
+      }
+    },
+    "display-5": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$description": "Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(2rem, 5vw, 3rem)"
+        }
+      }
+    }
+  },
+  "leading": {
+    "$type": "number",
+    "tight": {
+      "$value": 1.2,
+      "$description": "Headings"
+    },
+    "normal": {
+      "$value": 1.55,
+      "$description": "Body"
+    },
+    "loose": {
+      "$value": 1.75,
+      "$description": "Long-form reading"
+    }
+  },
+  "space": {
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "$type": "dimension",
+    "section": {
+      "$value": {
+        "value": 5,
+        "unit": "rem"
+      },
+      "$description": "Vertical rhythm between page sections. Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(2rem, 6vw, 5rem)"
+        }
+      }
+    },
+    "container-x": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      },
+      "$description": "Page gutter. Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(1rem, 4vw, 2rem)"
+        }
+      }
+    },
+    "fab-offset": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "Floating button distance from the viewport edge"
+    },
+    "fab-size": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "Floating button diameter"
+    },
+    "fab-gap": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Gap between stacked floating buttons"
+    }
+  },
+  "sidebar": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 17,
+        "unit": "rem"
+      },
+      "$description": "Left navigation column"
+    },
+    "toc-width": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      },
+      "$description": "Right table-of-contents column"
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "max-width-xl": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Content width on wide screens"
+    },
+    "max-width-xxl": {
+      "$value": {
+        "value": 1720,
+        "unit": "px"
+      },
+      "$description": "Content width on very wide screens. Fluid: the value is the maximum",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "clamp(1400px, 94vw, 1720px)"
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "$root": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$description": "Standard corner radius"
+    },
+    "lg": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "Feature cards"
+    },
+    "pill": {
+      "$value": {
+        "value": 50,
+        "unit": "rem"
+      },
+      "$description": "Badges and chips"
+    },
+    "circle": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Avatars and round buttons; 50% in CSS",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "50%"
+        }
+      }
+    }
+  },
+  "bp": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 576,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 992,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 1400,
+        "unit": "px"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.06,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 0.0625,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 0.125,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "rem"
+        }
+      }
+    },
+    "sm": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.075,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 0.125,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "$description": "Cards at rest"
+    },
+    "md": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.15,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "$description": "Cards on hover"
+    },
+    "lg": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.175,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "rem"
+        }
+      }
+    },
+    "fab": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.22,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "$description": "Floating buttons"
+    },
+    "focus": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.482,
+            1
+          ],
+          "alpha": 0.25,
+          "hex": "#007bff"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "spread": {
+          "value": 0.2,
+          "unit": "rem"
+        }
+      },
+      "$description": "Focus ring, tinted with the brand colour",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "css": "0 0 0 0.2rem rgba({color.primary|rgb}, 0.25)",
+          "layerColors": [
+            {
+              "alpha": {
+                "color": "{color.primary}",
+                "alpha": 0.25
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "reducedMotion": {
+              "value": 0.01,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "base": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "reducedMotion": {
+              "value": 0.01,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "slow": {
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "reducedMotion": {
+              "value": 0.01,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "in": {
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "out": {
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      }
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "The z-index scale. Hand-written z-index numbers are a defect.",
+    "base": {
+      "$value": 0
+    },
+    "elevated": {
+      "$value": 1
+    },
+    "sticky": {
+      "$value": 1020
+    },
+    "header": {
+      "$value": 1030
+    },
+    "backdrop": {
+      "$value": 1040
+    },
+    "offcanvas": {
+      "$value": 1045
+    },
+    "fab-back-to-top": {
+      "$value": 1031
+    },
+    "fab-feedback": {
+      "$value": 1032
+    },
+    "fab-chat": {
+      "$value": 1033
+    },
+    "fab-toc": {
+      "$value": 1034
+    },
+    "fab-local-graph": {
+      "$value": 1035
+    },
+    "modal": {
+      "$value": 1055
+    },
+    "popover": {
+      "$value": 1070
+    },
+    "tooltip": {
+      "$value": 1080
+    },
+    "toast": {
+      "$value": 1090
+    },
+    "cookie-banner": {
+      "$value": 1095
+    },
+    "feedback-modal": {
+      "$value": 1096
+    },
+    "skip-link": {
+      "$value": 1100
+    }
+  }
+}

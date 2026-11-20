@@ -1,0 +1,90 @@
+// Drives the real command in a temporary repo, the way a consumer would.
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CLI = join(dirname(fileURLToPath(import.meta.url)), "..", "zer0-design.mjs");
+const repo = () => mkdtempSync(join(tmpdir(), "zer0-design-"));
+const run = (cwd, ...args) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: "utf8" });
+
+test("init, build and check: a repo gets a stamped token file for its own skin", () => {
+  const cwd = repo();
+  assert.equal(run(cwd, "init").status, 0);
+  const config = JSON.parse(readFileSync(join(cwd, "zer0.design.json"), "utf8"));
+  config.skin = "aqua";
+  config.tokens = { "radius": "8px" };
+  config.outputs = { css: "assets/zer0-tokens.css", bootstrap: "assets/bootstrap-bridge.css", json: "assets/tokens.json" };
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify(config));
+
+  const built = run(cwd, "build");
+  assert.equal(built.status, 0, built.stderr);
+  const css = readFileSync(join(cwd, "assets/zer0-tokens.css"), "utf8");
+  assert.match(css, /^\/\*! zer0-tokens v\d+\.\d+\.\d+ \| assets\/zer0-tokens\.css \| sha256:/);
+  assert.match(css, /--zer0-color-primary: #00b4d8;/);
+  assert.match(css, /--zer0-radius: 8px;/);
+  assert.match(readFileSync(join(cwd, "assets/bootstrap-bridge.css"), "utf8"), /--bs-primary: var\(--zer0-color-primary\);/);
+  assert.equal(JSON.parse(readFileSync(join(cwd, "assets/tokens.json"), "utf8")).themes.dark["color.link"].value, "#67d7ec");
+
+  const ok = run(cwd, "check");
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+});
+
+test("check calls an edited generated file a fork", () => {
+  const cwd = repo();
+  run(cwd, "init");
+  run(cwd, "build");
+  const file = join(cwd, "assets/css/zer0-tokens.css");
+  writeFileSync(file, readFileSync(file, "utf8").replace("#6fa8dc", "#ff0000"));
+  const res = run(cwd, "check");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /edited after it was generated/);
+});
+
+test("a custom skin in the repo's own files, locked to dark mode", () => {
+  const cwd = repo();
+  mkdirSync(join(cwd, "design"));
+  const color = (hex) => ({ $value: hex });
+  writeFileSync(
+    join(cwd, "design/night.tokens.json"),
+    JSON.stringify({ color: { primary: color("#a855f7"), bg: color("#0b0a1e"), ink: color("#e7e9ff"), link: color("#38d6f0"), "link-hover": color("#c084fc"), "on-primary": color("#000") } }),
+  );
+  writeFileSync(
+    join(cwd, "zer0.design.json"),
+    JSON.stringify({ skin: { id: "night", dark: "design/night.tokens.json" }, modes: ["dark"], outputs: { css: "tokens.css" } }),
+  );
+  const built = run(cwd, "build");
+  assert.equal(built.status, 0, built.stderr);
+  const css = readFileSync(join(cwd, "tokens.css"), "utf8");
+  assert.match(css, /:root \{\n\s+color-scheme: dark;/);
+  assert.match(css, /--zer0-color-bg: #0b0a1e;/);
+  assert.ok(!css.includes("prefers-color-scheme"));
+});
+
+test("vendor copies ready-made files and records them in a lock file", () => {
+  const cwd = repo();
+  const res = run(cwd, "vendor", "vendor/zer0", "zer0-tokens.css", "fleet-tokens.css", "source.json");
+  assert.equal(res.status, 0, res.stderr);
+  assert.ok(existsSync(join(cwd, "vendor/zer0/fleet-tokens.css")));
+  const lock = JSON.parse(readFileSync(join(cwd, "vendor/zer0/zer0-design.lock.json"), "utf8"));
+  assert.deepEqual(Object.keys(lock.files).sort(), ["fleet-tokens.css", "source.json", "zer0-tokens.css"]);
+  assert.equal(run(cwd, "check", "vendor/zer0").status, 0);
+  writeFileSync(join(cwd, "vendor/zer0/source.json"), "{}");
+  assert.match(run(cwd, "check", "vendor/zer0").stderr, /source\.json no longer matches/);
+});
+
+test("check --literals finds colours written outside the token files", () => {
+  const cwd = repo();
+  mkdirSync(join(cwd, "css"));
+  writeFileSync(join(cwd, "css/ok.css"), ".a { color: var(--zer0-color-ink, #212529); }\n/* #ffffff in a comment */\n");
+  writeFileSync(join(cwd, "css/bad.css"), ".b { color: #ff00aa; }\n");
+  const res = run(cwd, "check", "--literals", "css");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /bad\.css:1 colour literal #ff00aa/);
+  assert.ok(!res.stderr.includes("ok.css"));
+  assert.equal(run(cwd, "check", "--literals", "css", "--allow", "bad.css").status, 0);
+});

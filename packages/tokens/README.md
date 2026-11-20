@@ -1,0 +1,111 @@
+# @bamr87/zer0-tokens
+
+The zer0-mistakes design tokens, written once in the [W3C Design Tokens format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) and built into what each platform reads. The Jekyll theme is one consumer of these values. A React app, a Rails panel, a VS Code webview or a static page is another.
+
+Nothing here needs an install: the builder has no dependencies and runs on Node 20 or later. The same library runs in a browser.
+
+> **Status.** The theme still compiles its tokens from `_sass/tokens/`. This package is the same values in a portable form, and `test/parity.test.mjs` fails the moment the two disagree. Generating the Sass from this source is the next step, not this one.
+
+## Use it in a repo
+
+Pick the row that fits. Every file in `dist/` is ready to use as it is.
+
+| You have | Do this |
+| --- | --- |
+| A page with no build step | Copy or link `dist/zer0-tokens.css`. Set `data-theme-skin="aqua"` on `<html>` to pick a skin. |
+| Your own brand colours | Write a `zer0.design.json` and run `zer0-design build`. You get a token file with your values at `:root`. |
+| Bootstrap 5.3 | Also load `dist/bootstrap-bridge.css` after Bootstrap. It sets `--bs-*` from the tokens. |
+| Tailwind 4 | Import `dist/tailwind.css` after the token CSS. Not yet adopted by a real consumer. |
+| A build that reads JSON | `dist/tokens.json` (every theme, computed values) or `dist/dtcg/<skin>.<mode>.tokens.json` (standard format, no aliases). |
+| A UI that edits themes | Import `dist/zer0-tokens.mjs` with `dist/source.json`, and read `dist/catalog.json`. |
+| The fleet prefix | `dist/fleet-tokens.css` is the same source as `--fleet-*`, stamped `fleet-tokens vX.Y.Z`. |
+
+The command-line tool lives beside this package:
+
+```bash
+node packages/cli/zer0-design.mjs init                 # write a starter zer0.design.json
+node packages/cli/zer0-design.mjs build                # build this repo's token files
+node packages/cli/zer0-design.mjs vendor vendor/zer0 zer0-tokens.css source.json
+node packages/cli/zer0-design.mjs check                # forks, contrast, and --literals <dir>
+node packages/cli/zer0-design.mjs skins                # list the built-in skins
+```
+
+## The model
+
+- **Tokens** are named design values. Their names are the theme's: `color.primary` is `--zer0-color-primary`, `radius` is `--zer0-radius`, `space.3` is `--zer0-space-3`.
+- **Modes** are `light` and `dark`. A dark value replaces a light one only where it differs.
+- **Skins** are sets of values for the colour roles. Seven palette skins come from the theme (`air`, `aqua`, `dirt`, `neon`, `mint`, `plum`, `sunrise`). `primer` holds the Rails panels' palette and `bashos` the fleet console's.
+- **A theme** is the base, then the mode, then the skin, then your overrides. Each replaces what came before.
+
+At runtime the mode is `data-theme` (or Bootstrap's `data-bs-theme`) and the skin is `data-theme-skin`, both on `<html>`. With neither set, the mode follows the system.
+
+## Configuration: `zer0.design.json`
+
+```json
+{
+  "skin": "aqua",
+  "modes": ["light", "dark"],
+  "defaultMode": "auto",
+  "prefix": "zer0",
+  "tokens": { "radius": "8px", "color.accent": "#f0a742" },
+  "darkTokens": { "color.bg": "#0b0a1e" },
+  "outputs": { "css": "assets/css/zer0-tokens.css", "bootstrap": "assets/css/bootstrap-bridge.css" }
+}
+```
+
+| Key | What it does |
+| --- | --- |
+| `skin` | A built-in id, or `{ "id", "extends": ["tint"], "light": "path.tokens.json", "dark": "path.tokens.json" }` for your own. `extends: ["tint"]` derives borders and surface tints from your brand colour, as the palette skins do. |
+| `skins` | Skins to keep switchable at runtime: a list of ids, or `"all"`. |
+| `modes` | Which modes to build. One mode alone locks the output to it. |
+| `defaultMode` | `auto` follows the system; `light` or `dark` makes that mode the root. |
+| `prefix` | The custom-property prefix. |
+| `layer` | Cascade layer name, default `zer0.tokens`. Use `false` when the file must outrank unlayered CSS such as the theme's own stylesheet. |
+| `tokens`, `darkTokens` | Overrides as a flat `"path": value` map, a token tree, or a path to a token file. |
+| `outputs` | `css`, `bootstrap`, `tailwind`, `json`, `dtcg`, each with the file to write. |
+
+## What the source adds to the standard format
+
+Token files in `src/` are valid Design Tokens files. Everything extra sits under one `$extensions` key, `com.zer0-mistakes`, so other tools can ignore it:
+
+| Key | Meaning |
+| --- | --- |
+| `css` | CSS-only text, such as `clamp(2rem, 6vw, 5rem)` or `50%`. `$value` holds the portable value. |
+| `mix` | `{ color, weight, with }`: `color-mix(in srgb, …)`, computed for platforms without CSS. |
+| `alpha` | `{ color, alpha }`: the colour at that alpha. |
+| `rgb` | Also emit `<name>-rgb` as `r, g, b`. |
+| `private` | Never a custom property. Used for the un-tinted surfaces the Bootstrap bridge needs. |
+| `reducedMotion` | The value under `prefers-reduced-motion: reduce`. |
+
+A tool that reads only `$value` should use `dist/dtcg/`, where every value is already computed.
+
+## Generated files are stamped
+
+Every generated stylesheet and script starts with one line naming the kit, the version, the file and a checksum of the rest:
+
+```css
+/*! zer0-tokens v0.1.0 | zer0-tokens.css | sha256:… | generated: change the token source, not this file */
+```
+
+`zer0-design check` reads it back. A file edited after it was generated is a fork, and the check says so. To change a value, change `src/` (or your own `zer0.design.json`) and build again.
+
+## Library
+
+```js
+import source from "./dist/source.json" with { type: "json" };
+import { emitCss, resolveTheme, checkContrast, skinFromRecipe, treeFromFlat } from "./dist/zer0-tokens.mjs";
+
+const skin = skinFromRecipe({ brand: "#0e304f", accent: "#6fb4d6", link: { light: "#0e304f", dark: "#a9d8ef" } });
+const css = emitCss(source, { skin, tokens: treeFromFlat({ radius: "8px" }) });
+const report = checkContrast(resolveTheme(source, { skin, mode: "dark" }));
+```
+
+`lib/index.d.ts` has the types.
+
+## Changing the tokens
+
+1. Edit a file in `src/`.
+2. `node packages/tokens/scripts/build.mjs`
+3. `node --test packages/tokens/test/ packages/cli/test/`
+
+A value change is a patch release, a new token is a minor, and a rename or removal is a major. `dist/` is committed, because GitHub Pages runs no build step and consumers without Node copy these files as they are.

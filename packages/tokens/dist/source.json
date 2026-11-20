@@ -1,0 +1,2771 @@
+{
+  "name": "zer0-tokens",
+  "version": "0.1.0",
+  "base": {
+    "neutral": {
+      "$type": "color",
+      "$description": "Un-tinted surfaces. Private: never custom properties; the Bootstrap bridge and the tinted roles read them.",
+      "tertiary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.973,
+            0.976,
+            0.98
+          ],
+          "hex": "#f8f9fa"
+        },
+        "$description": "Raised neutral surface (navbar, code)",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "private": true
+          }
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.914,
+            0.925,
+            0.937
+          ],
+          "hex": "#e9ecef"
+        },
+        "$description": "Sunk neutral surface",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "private": true
+          }
+        }
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.871,
+            0.886,
+            0.902
+          ],
+          "hex": "#dee2e6"
+        },
+        "$description": "Neutral hairline",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "private": true
+          }
+        }
+      }
+    },
+    "color": {
+      "$type": "color",
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.482,
+            1
+          ],
+          "hex": "#007bff"
+        },
+        "$description": "Brand colour: fills, focus ring, active states. A surface colour, not a text colour.",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "rgb": true
+          }
+        }
+      },
+      "primary-shade": {
+        "$value": "{color.accent}",
+        "$description": "What hover and active states mix the brand toward",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "private": true
+          }
+        }
+      },
+      "primary-hover": {
+        "$value": "{color.primary}",
+        "$description": "Brand fill on hover",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "mix": {
+              "color": "{color.primary}",
+              "weight": 0.85,
+              "with": "{color.primary-shade}"
+            }
+          }
+        }
+      },
+      "primary-active": {
+        "$value": "{color.primary}",
+        "$description": "Brand fill when pressed",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "mix": {
+              "color": "{color.primary}",
+              "weight": 0.75,
+              "with": "{color.primary-shade}"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.424,
+            0.459,
+            0.49
+          ],
+          "hex": "#6c757d"
+        },
+        "$description": "Secondary actions and quiet fills"
+      },
+      "accent": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.894,
+            0.518
+          ],
+          "hex": "#ffe484"
+        },
+        "$description": "Second brand colour, for highlights"
+      },
+      "on-primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#fff"
+        },
+        "$description": "Text on a brand fill"
+      },
+      "success": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.157,
+            0.655,
+            0.271
+          ],
+          "hex": "#28a745"
+        },
+        "$description": "Positive state"
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.09,
+            0.635,
+            0.722
+          ],
+          "hex": "#17a2b8"
+        },
+        "$description": "Neutral information"
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.757,
+            0.027
+          ],
+          "hex": "#ffc107"
+        },
+        "$description": "Needs attention"
+      },
+      "danger": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.863,
+            0.208,
+            0.271
+          ],
+          "hex": "#dc3545"
+        },
+        "$description": "Error or destructive action"
+      },
+      "bg": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        },
+        "$description": "Page background"
+      },
+      "bg-elevated": {
+        "$value": "{neutral.tertiary}",
+        "$description": "Raised surface: cards, panels"
+      },
+      "bg-muted": {
+        "$value": "{neutral.secondary}",
+        "$description": "Sunk surface: wells, inset areas"
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.129,
+            0.145,
+            0.161
+          ],
+          "hex": "#212529"
+        },
+        "$description": "Body text"
+      },
+      "ink-muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.424,
+            0.459,
+            0.49
+          ],
+          "hex": "#6c757d"
+        },
+        "$description": "Secondary text"
+      },
+      "border": {
+        "$value": "{neutral.border}",
+        "$description": "Borders and dividers"
+      },
+      "border-translucent": {
+        "$value": "{color.border}",
+        "$description": "Hairline that lets the surface show through",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "mix": {
+              "color": "{color.border}",
+              "weight": 0.42,
+              "with": "transparent"
+            }
+          }
+        }
+      },
+      "code-bg": {
+        "$value": "{neutral.tertiary}",
+        "$description": "Code block background"
+      },
+      "code-ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.671,
+            0.161,
+            0.416
+          ],
+          "hex": "#ab296a"
+        },
+        "$description": "Inline code text"
+      },
+      "link": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.443,
+            0.173,
+            0.976
+          ],
+          "hex": "#712cf9"
+        },
+        "$description": "Link text; also brand-coloured text"
+      },
+      "link-hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298,
+            0.043,
+            0.808
+          ],
+          "hex": "#4c0bce"
+        },
+        "$description": "Link text on hover, and text on a brand tint"
+      }
+    },
+    "logo": {
+      "$type": "color",
+      "$description": "The zer0-mistakes logo palette. Identity colours, not UI roles.",
+      "red": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.631,
+            0.067,
+            0.067
+          ],
+          "hex": "#a11111"
+        }
+      },
+      "yellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.914,
+            0
+          ],
+          "hex": "#ffe900"
+        }
+      },
+      "teal": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.216,
+            0.412,
+            0.525
+          ],
+          "hex": "#376986"
+        }
+      },
+      "blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.482,
+            1
+          ],
+          "hex": "#007bff"
+        }
+      }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Body and UI text. System fonts: no webfont to load."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "Liberation Mono",
+          "Courier New",
+          "monospace"
+        ],
+        "$description": "Code"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400
+        },
+        "medium": {
+          "$value": 500
+        },
+        "semibold": {
+          "$value": 600
+        },
+        "bold": {
+          "$value": 700
+        }
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "base": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Body size"
+      },
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      },
+      "h1": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(2rem, 4vw + 1rem, 3rem)"
+          }
+        }
+      },
+      "h2": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        },
+        "$description": "Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(1.5rem, 2.5vw + 1rem, 2.25rem)"
+          }
+        }
+      },
+      "h3": {
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$description": "Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(1.25rem, 1.5vw + 1rem, 1.75rem)"
+          }
+        }
+      },
+      "h4": {
+        "$value": {
+          "value": 1.4,
+          "unit": "rem"
+        },
+        "$description": "Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(1.125rem, 1vw + 1rem, 1.4rem)"
+          }
+        }
+      },
+      "h5": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      },
+      "h6": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "display-4": {
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "Hero title. Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(2.5rem, 6vw, 3.5rem)"
+          }
+        }
+      },
+      "display-5": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(2rem, 5vw, 3rem)"
+          }
+        }
+      }
+    },
+    "leading": {
+      "$type": "number",
+      "tight": {
+        "$value": 1.2,
+        "$description": "Headings"
+      },
+      "normal": {
+        "$value": 1.55,
+        "$description": "Body"
+      },
+      "loose": {
+        "$value": 1.75,
+        "$description": "Long-form reading"
+      }
+    },
+    "space": {
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "1": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "$type": "dimension",
+      "section": {
+        "$value": {
+          "value": 5,
+          "unit": "rem"
+        },
+        "$description": "Vertical rhythm between page sections. Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(2rem, 6vw, 5rem)"
+          }
+        }
+      },
+      "container-x": {
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Page gutter. Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(1rem, 4vw, 2rem)"
+          }
+        }
+      },
+      "fab-offset": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Floating button distance from the viewport edge"
+      },
+      "fab-size": {
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "Floating button diameter"
+      },
+      "fab-gap": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Gap between stacked floating buttons"
+      }
+    },
+    "sidebar": {
+      "$type": "dimension",
+      "width": {
+        "$value": {
+          "value": 17,
+          "unit": "rem"
+        },
+        "$description": "Left navigation column"
+      },
+      "toc-width": {
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        },
+        "$description": "Right table-of-contents column"
+      }
+    },
+    "layout": {
+      "$type": "dimension",
+      "max-width-xl": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "$description": "Content width on wide screens"
+      },
+      "max-width-xxl": {
+        "$value": {
+          "value": 1720,
+          "unit": "px"
+        },
+        "$description": "Content width on very wide screens. Fluid: the value is the maximum",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "clamp(1400px, 94vw, 1720px)"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "$root": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        },
+        "$description": "Standard corner radius"
+      },
+      "lg": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Feature cards"
+      },
+      "pill": {
+        "$value": {
+          "value": 50,
+          "unit": "rem"
+        },
+        "$description": "Badges and chips"
+      },
+      "circle": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "Avatars and round buttons; 50% in CSS",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "50%"
+          }
+        }
+      }
+    },
+    "bp": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 576,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 992,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        }
+      },
+      "xxl": {
+        "$value": {
+          "value": 1400,
+          "unit": "px"
+        }
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "xs": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 0.0625,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 0.125,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "rem"
+          }
+        }
+      },
+      "sm": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.075,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 0.125,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 0.25,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "rem"
+          }
+        },
+        "$description": "Cards at rest"
+      },
+      "md": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.15,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "rem"
+          }
+        },
+        "$description": "Cards on hover"
+      },
+      "lg": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.175,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "rem"
+          }
+        }
+      },
+      "fab": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.22,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 1.5,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "rem"
+          }
+        },
+        "$description": "Floating buttons"
+      },
+      "focus": {
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.482,
+              1
+            ],
+            "alpha": 0.25,
+            "hex": "#007bff"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "rem"
+          },
+          "spread": {
+            "value": 0.2,
+            "unit": "rem"
+          }
+        },
+        "$description": "Focus ring, tinted with the brand colour",
+        "$extensions": {
+          "com.zer0-mistakes": {
+            "css": "0 0 0 0.2rem rgba({color.primary|rgb}, 0.25)",
+            "layerColors": [
+              {
+                "alpha": {
+                  "color": "{color.primary}",
+                  "alpha": 0.25
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "fast": {
+          "$value": {
+            "value": 120,
+            "unit": "ms"
+          },
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "reducedMotion": {
+                "value": 0.01,
+                "unit": "ms"
+              }
+            }
+          }
+        },
+        "base": {
+          "$value": {
+            "value": 200,
+            "unit": "ms"
+          },
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "reducedMotion": {
+                "value": 0.01,
+                "unit": "ms"
+              }
+            }
+          }
+        },
+        "slow": {
+          "$value": {
+            "value": 320,
+            "unit": "ms"
+          },
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "reducedMotion": {
+                "value": 0.01,
+                "unit": "ms"
+              }
+            }
+          }
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "standard": {
+          "$value": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "in": {
+          "$value": [
+            0.4,
+            0,
+            1,
+            1
+          ]
+        },
+        "out": {
+          "$value": [
+            0,
+            0,
+            0.2,
+            1
+          ]
+        }
+      }
+    },
+    "layer": {
+      "$type": "number",
+      "$description": "The z-index scale. Hand-written z-index numbers are a defect.",
+      "base": {
+        "$value": 0
+      },
+      "elevated": {
+        "$value": 1
+      },
+      "sticky": {
+        "$value": 1020
+      },
+      "header": {
+        "$value": 1030
+      },
+      "backdrop": {
+        "$value": 1040
+      },
+      "offcanvas": {
+        "$value": 1045
+      },
+      "fab-back-to-top": {
+        "$value": 1031
+      },
+      "fab-feedback": {
+        "$value": 1032
+      },
+      "fab-chat": {
+        "$value": 1033
+      },
+      "fab-toc": {
+        "$value": 1034
+      },
+      "fab-local-graph": {
+        "$value": 1035
+      },
+      "modal": {
+        "$value": 1055
+      },
+      "popover": {
+        "$value": 1070
+      },
+      "tooltip": {
+        "$value": 1080
+      },
+      "toast": {
+        "$value": 1090
+      },
+      "cookie-banner": {
+        "$value": 1095
+      },
+      "feedback-modal": {
+        "$value": 1096
+      },
+      "skip-link": {
+        "$value": 1100
+      }
+    }
+  },
+  "modes": {
+    "dark": {
+      "neutral": {
+        "$type": "color",
+        "tertiary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.169,
+              0.188,
+              0.208
+            ],
+            "hex": "#2b3035"
+          }
+        },
+        "secondary": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.204,
+              0.227,
+              0.251
+            ],
+            "hex": "#343a40"
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.286,
+              0.314,
+              0.341
+            ],
+            "hex": "#495057"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.129,
+              0.145,
+              0.161
+            ],
+            "hex": "#212529"
+          }
+        },
+        "ink": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.871,
+              0.886,
+              0.902
+            ],
+            "hex": "#dee2e6"
+          }
+        },
+        "ink-muted": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.871,
+              0.886,
+              0.902
+            ],
+            "alpha": 0.75,
+            "hex": "#dee2e6"
+          }
+        },
+        "code-bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.106,
+              0.122,
+              0.133
+            ],
+            "hex": "#1b1f22"
+          }
+        },
+        "code-ink": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.522,
+              0.71
+            ],
+            "hex": "#e685b5"
+          }
+        },
+        "link": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.58,
+              0.38,
+              0.984
+            ],
+            "hex": "#9461fb"
+          }
+        },
+        "link-hover": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.722,
+              0.608,
+              0.988
+            ],
+            "hex": "#b89bfc"
+          }
+        }
+      }
+    }
+  },
+  "shared": {
+    "tint": {
+      "color": {
+        "$type": "color",
+        "border": {
+          "$value": "{color.primary}",
+          "$description": "Border tinted with the brand",
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "alpha": {
+                "color": "{color.primary}",
+                "alpha": 0.28
+              }
+            }
+          }
+        },
+        "bg-elevated": {
+          "$value": "{color.bg}",
+          "$description": "Raised surface with a 10% brand tint",
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "mix": {
+                "color": "{color.primary}",
+                "weight": 0.1,
+                "with": "{color.bg}"
+              }
+            }
+          }
+        },
+        "bg-muted": {
+          "$value": "{neutral.secondary}",
+          "$description": "Sunk surface with a 6% brand tint",
+          "$extensions": {
+            "com.zer0-mistakes": {
+              "mix": {
+                "color": "{color.primary}",
+                "weight": 0.06,
+                "with": "{neutral.secondary}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "skins": {
+    "air": {
+      "label": "Air",
+      "description": "Steel blue",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.435,
+                0.659,
+                0.863
+              ],
+              "hex": "#6fa8dc"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.722,
+                0.831,
+                0.89
+              ],
+              "hex": "#b8d4e3"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.118,
+                0.373,
+                0.659
+              ],
+              "hex": "#1e5fa8"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.082,
+                0.29,
+                0.529
+              ],
+              "hex": "#154a87"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.722,
+                0.831,
+                0.89
+              ],
+              "hex": "#b8d4e3"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.839,
+                0.918,
+                0.957
+              ],
+              "hex": "#d6eaf4"
+            }
+          }
+        }
+      }
+    },
+    "aqua": {
+      "label": "Aqua",
+      "description": "Cyan and teal",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0.706,
+                0.847
+              ],
+              "hex": "#00b4d8"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.565,
+                0.878,
+                0.937
+              ],
+              "hex": "#90e0ef"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0.427,
+                0.6
+              ],
+              "hex": "#006d99"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0.333,
+                0.467
+              ],
+              "hex": "#005577"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.404,
+                0.843,
+                0.925
+              ],
+              "hex": "#67d7ec"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.604,
+                0.91,
+                0.961
+              ],
+              "hex": "#9ae8f5"
+            }
+          }
+        }
+      }
+    },
+    "dirt": {
+      "label": "Dirt",
+      "description": "Earthy gold and brown",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.545,
+                0.412,
+                0.078
+              ],
+              "hex": "#8b6914"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.831,
+                0.647,
+                0.455
+              ],
+              "hex": "#d4a574"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#fff"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.478,
+                0.353,
+                0.063
+              ],
+              "hex": "#7a5a10"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.361,
+                0.263,
+                0.047
+              ],
+              "hex": "#5c430c"
+            }
+          },
+          "primary-shade": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.361,
+                0.263,
+                0.047
+              ],
+              "hex": "#5c430c"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.878,
+                0.722,
+                0.51
+              ],
+              "hex": "#e0b882"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.941,
+                0.808,
+                0.627
+              ],
+              "hex": "#f0cea0"
+            }
+          }
+        }
+      }
+    },
+    "neon": {
+      "label": "Neon",
+      "description": "Electric purple and blue",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.514,
+                0.22,
+                0.925
+              ],
+              "hex": "#8338ec"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.227,
+                0.525,
+                1
+              ],
+              "hex": "#3a86ff"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#fff"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.369,
+                0.133,
+                0.8
+              ],
+              "hex": "#5e22cc"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.29,
+                0.102,
+                0.639
+              ],
+              "hex": "#4a1aa3"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.541,
+                0.706,
+                1
+              ],
+              "hex": "#8ab4ff"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.69,
+                0.8,
+                1
+              ],
+              "hex": "#b0ccff"
+            }
+          }
+        }
+      }
+    },
+    "mint": {
+      "label": "Mint",
+      "description": "Forest green",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.322,
+                0.718,
+                0.533
+              ],
+              "hex": "#52b788"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.584,
+                0.835,
+                0.698
+              ],
+              "hex": "#95d5b2"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.157,
+                0.463,
+                0.322
+              ],
+              "hex": "#287652"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.122,
+                0.353,
+                0.231
+              ],
+              "hex": "#1f5a3b"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.502,
+                0.812,
+                0.659
+              ],
+              "hex": "#80cfa8"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.659,
+                0.902,
+                0.769
+              ],
+              "hex": "#a8e6c4"
+            }
+          }
+        }
+      }
+    },
+    "plum": {
+      "label": "Plum",
+      "description": "Deep violet",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.78,
+                0.49,
+                1
+              ],
+              "hex": "#c77dff"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.506,
+                0.184,
+                0.522
+              ],
+              "hex": "#812f85"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.42,
+                0.141,
+                0.467
+              ],
+              "hex": "#6b2477"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.306,
+                0.098,
+                0.345
+              ],
+              "hex": "#4e1958"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.831,
+                0.627,
+                0.961
+              ],
+              "hex": "#d4a0f5"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.91,
+                0.784,
+                1
+              ],
+              "hex": "#e8c8ff"
+            }
+          }
+        }
+      }
+    },
+    "sunrise": {
+      "label": "Sunrise",
+      "description": "Warm terracotta and orange",
+      "extends": [
+        "tint"
+      ],
+      "light": {
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                0.42,
+                0.208
+              ],
+              "hex": "#ff6b35"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.969,
+                0.773,
+                0.624
+              ],
+              "hex": "#f7c59f"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.71,
+                0.267,
+                0.094
+              ],
+              "hex": "#b54418"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.561,
+                0.208,
+                0.071
+              ],
+              "hex": "#8f3512"
+            }
+          }
+        }
+      },
+      "dark": {
+        "color": {
+          "$type": "color",
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                0.659,
+                0.478
+              ],
+              "hex": "#ffa87a"
+            }
+          },
+          "link-hover": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                0.816,
+                0.69
+              ],
+              "hex": "#ffd0b0"
+            }
+          }
+        }
+      }
+    },
+    "primer": {
+      "label": "Primer",
+      "description": "The zer0 panels' palette: cool greys with a blue accent. Values of the zer0-ui-tokens kit.",
+      "light": {
+        "neutral": {
+          "$type": "color",
+          "tertiary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#ffffff"
+            }
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.933,
+                0.945,
+                0.957
+              ],
+              "hex": "#eef1f4"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.835,
+                0.859,
+                0.882
+              ],
+              "hex": "#d5dbe1"
+            }
+          }
+        },
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.035,
+                0.412,
+                0.855
+              ],
+              "hex": "#0969da"
+            }
+          },
+          "primary-shade": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000000"
+            },
+            "$description": "Hover and active darken the accent"
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.941,
+                0.655,
+                0.259
+              ],
+              "hex": "#f0a742"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#fff"
+            }
+          },
+          "success": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.247,
+                0.725,
+                0.314
+              ],
+              "hex": "#3fb950"
+            }
+          },
+          "warning": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.824,
+                0.6,
+                0.133
+              ],
+              "hex": "#d29922"
+            }
+          },
+          "danger": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.973,
+                0.318,
+                0.286
+              ],
+              "hex": "#f85149"
+            }
+          },
+          "bg": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.965,
+                0.973,
+                0.98
+              ],
+              "hex": "#f6f8fa"
+            }
+          },
+          "ink": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.11,
+                0.129,
+                0.157
+              ],
+              "hex": "#1c2128"
+            }
+          },
+          "ink-muted": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.341,
+                0.376,
+                0.416
+              ],
+              "hex": "#57606a"
+            }
+          },
+          "code-bg": {
+            "$value": "{neutral.secondary}"
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.035,
+                0.412,
+                0.855
+              ],
+              "hex": "#0969da"
+            }
+          },
+          "link-hover": {
+            "$value": "{color.link}"
+          }
+        },
+        "font": {
+          "sans": {
+            "$type": "fontFamily",
+            "$value": [
+              "system-ui",
+              "-apple-system",
+              "Segoe UI",
+              "Roboto",
+              "sans-serif"
+            ]
+          },
+          "mono": {
+            "$type": "fontFamily",
+            "$value": [
+              "ui-monospace",
+              "SF Mono",
+              "JetBrains Mono",
+              "Menlo",
+              "Consolas",
+              "monospace"
+            ]
+          }
+        },
+        "radius": {
+          "$type": "dimension",
+          "$root": {
+            "$value": {
+              "value": 10,
+              "unit": "px"
+            }
+          },
+          "sm": {
+            "$value": {
+              "value": 6,
+              "unit": "px"
+            }
+          }
+        },
+        "primer": {
+          "$description": "Tokens only this skin has.",
+          "border-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.753,
+                0.784,
+                0.816
+              ],
+              "hex": "#c0c8d0"
+            },
+            "$description": "Stronger divider"
+          },
+          "text-faint": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.545,
+                0.58,
+                0.62
+              ],
+              "hex": "#8b949e"
+            },
+            "$description": "Tertiary text"
+          },
+          "shadow-near": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.549,
+                0.584,
+                0.624
+              ],
+              "alpha": 0.15,
+              "hex": "#8c959f"
+            }
+          },
+          "shadow-far": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.549,
+                0.584,
+                0.624
+              ],
+              "alpha": 0.15,
+              "hex": "#8c959f"
+            }
+          },
+          "shadow": {
+            "$type": "shadow",
+            "$value": [
+              {
+                "color": "{primer.shadow-near}",
+                "offsetX": {
+                  "value": 0,
+                  "unit": "rem"
+                },
+                "offsetY": {
+                  "value": 1,
+                  "unit": "px"
+                },
+                "blur": {
+                  "value": 2,
+                  "unit": "px"
+                },
+                "spread": {
+                  "value": 0,
+                  "unit": "rem"
+                }
+              },
+              {
+                "color": "{primer.shadow-far}",
+                "offsetX": {
+                  "value": 0,
+                  "unit": "rem"
+                },
+                "offsetY": {
+                  "value": 8,
+                  "unit": "px"
+                },
+                "blur": {
+                  "value": 24,
+                  "unit": "px"
+                },
+                "spread": {
+                  "value": 0,
+                  "unit": "rem"
+                }
+              }
+            ],
+            "$description": "Panel shadow",
+            "$extensions": {
+              "com.zer0-mistakes": {
+                "css": "0 1px 2px {primer.shadow-near}, 0 8px 24px {primer.shadow-far}"
+              }
+            }
+          },
+          "gap": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1,
+              "unit": "rem"
+            },
+            "$description": "Default gap"
+          },
+          "maxw": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1320,
+              "unit": "px"
+            },
+            "$description": "Page width"
+          }
+        }
+      },
+      "dark": {
+        "neutral": {
+          "$type": "color",
+          "tertiary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.086,
+                0.106,
+                0.133
+              ],
+              "hex": "#161b22"
+            }
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.039,
+                0.055,
+                0.078
+              ],
+              "hex": "#0a0e14"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.149,
+                0.188,
+                0.239
+              ],
+              "hex": "#26303d"
+            }
+          }
+        },
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.122,
+                0.435,
+                0.922
+              ],
+              "hex": "#1f6feb"
+            }
+          },
+          "bg": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.051,
+                0.067,
+                0.09
+              ],
+              "hex": "#0d1117"
+            }
+          },
+          "ink": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.902,
+                0.929,
+                0.953
+              ],
+              "hex": "#e6edf3"
+            }
+          },
+          "ink-muted": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.604,
+                0.655,
+                0.706
+              ],
+              "hex": "#9aa7b4"
+            }
+          },
+          "link": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.345,
+                0.651,
+                1
+              ],
+              "hex": "#58a6ff"
+            }
+          }
+        },
+        "primer": {
+          "border-strong": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.227,
+                0.278,
+                0.341
+              ],
+              "hex": "#3a4757"
+            }
+          },
+          "text-faint": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.42,
+                0.463,
+                0.518
+              ],
+              "hex": "#6b7684"
+            }
+          },
+          "shadow-near": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0.4,
+              "hex": "#000000"
+            }
+          },
+          "shadow-far": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0.25,
+              "hex": "#000000"
+            }
+          }
+        }
+      }
+    },
+    "bashos": {
+      "label": "bashOS",
+      "description": "The fleet console and terminal dashboard: cyan on slate.",
+      "light": {
+        "neutral": {
+          "$type": "color",
+          "tertiary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#ffffff"
+            }
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.91,
+                0.925,
+                0.941
+              ],
+              "hex": "#e8ecf0"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.851,
+                0.871,
+                0.89
+              ],
+              "hex": "#d9dee3"
+            }
+          }
+        },
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0.541,
+                0.58
+              ],
+              "hex": "#008a94"
+            }
+          },
+          "primary-shade": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#ffffff"
+            },
+            "$description": "Hover and active lighten the accent, which carries dark text"
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.122,
+                0.478,
+                0.408
+              ],
+              "hex": "#1f7a68"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.561,
+                0.302,
+                0.541
+              ],
+              "hex": "#8f4d8a"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "success": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.122,
+                0.478,
+                0.408
+              ],
+              "hex": "#1f7a68"
+            }
+          },
+          "warning": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.541,
+                0.427,
+                0.122
+              ],
+              "hex": "#8a6d1f"
+            }
+          },
+          "danger": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.761,
+                0.204,
+                0.204
+              ],
+              "hex": "#c23434"
+            }
+          },
+          "bg": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.957,
+                0.965,
+                0.973
+              ],
+              "hex": "#f4f6f8"
+            }
+          },
+          "ink": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.125,
+                0.149,
+                0.173
+              ],
+              "hex": "#20262c"
+            }
+          },
+          "ink-muted": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.29,
+                0.329,
+                0.369
+              ],
+              "hex": "#4a545e"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.125,
+                0.149,
+                0.173
+              ],
+              "alpha": 0.12,
+              "hex": "#20262c"
+            }
+          },
+          "link": {
+            "$value": "{color.primary}"
+          },
+          "link-hover": {
+            "$value": "{color.primary}"
+          }
+        },
+        "bashos": {
+          "$description": "Tokens only this skin has.",
+          "muted": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.42,
+                0.459,
+                0.502
+              ],
+              "hex": "#6b7580"
+            },
+            "$description": "Tertiary text"
+          },
+          "grid": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.851,
+                0.871,
+                0.89
+              ],
+              "hex": "#d9dee3"
+            },
+            "$description": "Chart gridlines"
+          }
+        }
+      },
+      "dark": {
+        "neutral": {
+          "$type": "color",
+          "tertiary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.082,
+                0.102,
+                0.125
+              ],
+              "hex": "#151a20"
+            }
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.114,
+                0.141,
+                0.18
+              ],
+              "hex": "#1d242e"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.165,
+                0.196,
+                0.235
+              ],
+              "hex": "#2a323c"
+            }
+          }
+        },
+        "color": {
+          "$type": "color",
+          "primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0.718,
+                0.765
+              ],
+              "hex": "#00b7c3"
+            }
+          },
+          "secondary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.306,
+                0.788,
+                0.69
+              ],
+              "hex": "#4ec9b0"
+            }
+          },
+          "accent": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.773,
+                0.525,
+                0.753
+              ],
+              "hex": "#c586c0"
+            }
+          },
+          "on-primary": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "hex": "#000"
+            }
+          },
+          "success": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.306,
+                0.788,
+                0.69
+              ],
+              "hex": "#4ec9b0"
+            }
+          },
+          "warning": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.843,
+                0.729,
+                0.49
+              ],
+              "hex": "#d7ba7d"
+            }
+          },
+          "danger": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.945,
+                0.298,
+                0.298
+              ],
+              "hex": "#f14c4c"
+            }
+          },
+          "bg": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.063,
+                0.078,
+                0.094
+              ],
+              "hex": "#101418"
+            }
+          },
+          "ink": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.831,
+                0.847,
+                0.871
+              ],
+              "hex": "#d4d8de"
+            }
+          },
+          "ink-muted": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.663,
+                0.694,
+                0.733
+              ],
+              "hex": "#a9b1bb"
+            }
+          },
+          "border": {
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.831,
+                0.847,
+                0.871
+              ],
+              "alpha": 0.12,
+              "hex": "#d4d8de"
+            }
+          },
+          "code-bg": {
+            "$value": "{neutral.secondary}"
+          }
+        },
+        "bashos": {
+          "muted": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.482,
+                0.522,
+                0.569
+              ],
+              "hex": "#7b8591"
+            }
+          },
+          "grid": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.165,
+                0.196,
+                0.235
+              ],
+              "hex": "#2a323c"
+            }
+          }
+        }
+      }
+    }
+  }
+}

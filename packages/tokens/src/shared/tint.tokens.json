@@ -1,0 +1,43 @@
+{
+  "color": {
+    "$type": "color",
+    "border": {
+      "$value": "{color.primary}",
+      "$description": "Border tinted with the brand",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "alpha": {
+            "color": "{color.primary}",
+            "alpha": 0.28
+          }
+        }
+      }
+    },
+    "bg-elevated": {
+      "$value": "{color.bg}",
+      "$description": "Raised surface with a 10% brand tint",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "mix": {
+            "color": "{color.primary}",
+            "weight": 0.1,
+            "with": "{color.bg}"
+          }
+        }
+      }
+    },
+    "bg-muted": {
+      "$value": "{neutral.secondary}",
+      "$description": "Sunk surface with a 6% brand tint",
+      "$extensions": {
+        "com.zer0-mistakes": {
+          "mix": {
+            "color": "{color.primary}",
+            "weight": 0.06,
+            "with": "{neutral.secondary}"
+          }
+        }
+      }
+    }
+  }
+}

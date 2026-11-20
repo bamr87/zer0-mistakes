@@ -1,0 +1,2963 @@
+{
+  "name": "zer0-tokens",
+  "version": "0.1.0",
+  "prefix": "zer0",
+  "base": {
+    "light": {
+      "primary": "#007bff",
+      "accent": "#ffe484",
+      "link": "#712cf9",
+      "link-hover": "#4c0bce",
+      "on-primary": "#fff",
+      "bg": "#ffffff",
+      "bg-elevated": "#f8f9fa",
+      "bg-muted": "#e9ecef",
+      "ink": "#212529",
+      "ink-muted": "#6c757d",
+      "border": "#dee2e6"
+    },
+    "dark": {
+      "primary": "#007bff",
+      "accent": "#ffe484",
+      "link": "#9461fb",
+      "link-hover": "#b89bfc",
+      "on-primary": "#fff",
+      "bg": "#212529",
+      "bg-elevated": "#2b3035",
+      "bg-muted": "#343a40",
+      "ink": "#dee2e6",
+      "ink-muted": "rgba(222, 226, 230, 0.75)",
+      "border": "#495057"
+    },
+    "contrast": {
+      "light": [
+        {
+          "id": "ink on bg",
+          "fg": "color.ink",
+          "bg": "color.bg",
+          "ratio": 15.43,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "ink on bg-elevated",
+          "fg": "color.ink",
+          "bg": "color.bg-elevated",
+          "ratio": 14.63,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "ink-muted on bg",
+          "fg": "color.ink-muted",
+          "bg": "color.bg",
+          "ratio": 4.69,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "link on bg",
+          "fg": "color.link",
+          "bg": "color.bg",
+          "ratio": 6.12,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "link on bg-elevated",
+          "fg": "color.link",
+          "bg": "color.bg-elevated",
+          "ratio": 5.81,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "link-hover on bg",
+          "fg": "color.link-hover",
+          "bg": "color.bg",
+          "ratio": 9.35,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "on-primary on primary",
+          "fg": "color.on-primary",
+          "bg": "color.primary",
+          "ratio": 3.98,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "on-primary on primary-hover",
+          "fg": "color.on-primary",
+          "bg": "color.primary-hover",
+          "ratio": 3.5,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "on-primary on primary-active",
+          "fg": "color.on-primary",
+          "bg": "color.primary-active",
+          "ratio": 3.19,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "code-ink on code-bg",
+          "fg": "color.code-ink",
+          "bg": "color.code-bg",
+          "ratio": 6.12,
+          "min": 4.5,
+          "pass": true
+        }
+      ],
+      "dark": [
+        {
+          "id": "ink on bg",
+          "fg": "color.ink",
+          "bg": "color.bg",
+          "ratio": 11.85,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "ink on bg-elevated",
+          "fg": "color.ink",
+          "bg": "color.bg-elevated",
+          "ratio": 10.23,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "ink-muted on bg",
+          "fg": "color.ink-muted",
+          "bg": "color.bg",
+          "ratio": 7.31,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "link on bg",
+          "fg": "color.link",
+          "bg": "color.bg",
+          "ratio": 3.94,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "link on bg-elevated",
+          "fg": "color.link",
+          "bg": "color.bg-elevated",
+          "ratio": 3.4,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "link-hover on bg",
+          "fg": "color.link-hover",
+          "bg": "color.bg",
+          "ratio": 6.71,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "on-primary on primary",
+          "fg": "color.on-primary",
+          "bg": "color.primary",
+          "ratio": 3.98,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "on-primary on primary-hover",
+          "fg": "color.on-primary",
+          "bg": "color.primary-hover",
+          "ratio": 3.5,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "on-primary on primary-active",
+          "fg": "color.on-primary",
+          "bg": "color.primary-active",
+          "ratio": 3.19,
+          "min": 4.5,
+          "pass": false
+        },
+        {
+          "id": "code-ink on code-bg",
+          "fg": "color.code-ink",
+          "bg": "color.code-bg",
+          "ratio": 6.63,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "color",
+      "label": "Colour",
+      "tokens": [
+        {
+          "path": "color.primary",
+          "name": "--zer0-color-primary",
+          "type": "color",
+          "description": "Brand colour: fills, focus ring, active states. A surface colour, not a text colour.",
+          "light": "#007bff",
+          "dark": "#007bff",
+          "derived": false
+        },
+        {
+          "path": "color.primary-hover",
+          "name": "--zer0-color-primary-hover",
+          "type": "color",
+          "description": "Brand fill on hover",
+          "light": "#268bed",
+          "dark": "#268bed",
+          "derived": true
+        },
+        {
+          "path": "color.primary-active",
+          "name": "--zer0-color-primary-active",
+          "type": "color",
+          "description": "Brand fill when pressed",
+          "light": "#4095e0",
+          "dark": "#4095e0",
+          "derived": true
+        },
+        {
+          "path": "color.secondary",
+          "name": "--zer0-color-secondary",
+          "type": "color",
+          "description": "Secondary actions and quiet fills",
+          "light": "#6c757d",
+          "dark": "#6c757d",
+          "derived": false
+        },
+        {
+          "path": "color.accent",
+          "name": "--zer0-color-accent",
+          "type": "color",
+          "description": "Second brand colour, for highlights",
+          "light": "#ffe484",
+          "dark": "#ffe484",
+          "derived": false
+        },
+        {
+          "path": "color.on-primary",
+          "name": "--zer0-color-on-primary",
+          "type": "color",
+          "description": "Text on a brand fill",
+          "light": "#fff",
+          "dark": "#fff",
+          "derived": false
+        },
+        {
+          "path": "color.success",
+          "name": "--zer0-color-success",
+          "type": "color",
+          "description": "Positive state",
+          "light": "#28a745",
+          "dark": "#28a745",
+          "derived": false
+        },
+        {
+          "path": "color.info",
+          "name": "--zer0-color-info",
+          "type": "color",
+          "description": "Neutral information",
+          "light": "#17a2b8",
+          "dark": "#17a2b8",
+          "derived": false
+        },
+        {
+          "path": "color.warning",
+          "name": "--zer0-color-warning",
+          "type": "color",
+          "description": "Needs attention",
+          "light": "#ffc107",
+          "dark": "#ffc107",
+          "derived": false
+        },
+        {
+          "path": "color.danger",
+          "name": "--zer0-color-danger",
+          "type": "color",
+          "description": "Error or destructive action",
+          "light": "#dc3545",
+          "dark": "#dc3545",
+          "derived": false
+        },
+        {
+          "path": "color.bg",
+          "name": "--zer0-color-bg",
+          "type": "color",
+          "description": "Page background",
+          "light": "#ffffff",
+          "dark": "#212529",
+          "derived": false
+        },
+        {
+          "path": "color.bg-elevated",
+          "name": "--zer0-color-bg-elevated",
+          "type": "color",
+          "description": "Raised surface: cards, panels",
+          "light": "#f8f9fa",
+          "dark": "#2b3035",
+          "derived": false
+        },
+        {
+          "path": "color.bg-muted",
+          "name": "--zer0-color-bg-muted",
+          "type": "color",
+          "description": "Sunk surface: wells, inset areas",
+          "light": "#e9ecef",
+          "dark": "#343a40",
+          "derived": false
+        },
+        {
+          "path": "color.ink",
+          "name": "--zer0-color-ink",
+          "type": "color",
+          "description": "Body text",
+          "light": "#212529",
+          "dark": "#dee2e6",
+          "derived": false
+        },
+        {
+          "path": "color.ink-muted",
+          "name": "--zer0-color-ink-muted",
+          "type": "color",
+          "description": "Secondary text",
+          "light": "#6c757d",
+          "dark": "rgba(222, 226, 230, 0.75)",
+          "derived": false
+        },
+        {
+          "path": "color.border",
+          "name": "--zer0-color-border",
+          "type": "color",
+          "description": "Borders and dividers",
+          "light": "#dee2e6",
+          "dark": "#495057",
+          "derived": false
+        },
+        {
+          "path": "color.border-translucent",
+          "name": "--zer0-color-border-translucent",
+          "type": "color",
+          "description": "Hairline that lets the surface show through",
+          "light": "rgba(222, 226, 230, 0.42)",
+          "dark": "rgba(73, 80, 87, 0.42)",
+          "derived": true
+        },
+        {
+          "path": "color.code-bg",
+          "name": "--zer0-color-code-bg",
+          "type": "color",
+          "description": "Code block background",
+          "light": "#f8f9fa",
+          "dark": "#1b1f22",
+          "derived": false
+        },
+        {
+          "path": "color.code-ink",
+          "name": "--zer0-color-code-ink",
+          "type": "color",
+          "description": "Inline code text",
+          "light": "#ab296a",
+          "dark": "#e685b5",
+          "derived": false
+        },
+        {
+          "path": "color.link",
+          "name": "--zer0-color-link",
+          "type": "color",
+          "description": "Link text; also brand-coloured text",
+          "light": "#712cf9",
+          "dark": "#9461fb",
+          "derived": false
+        },
+        {
+          "path": "color.link-hover",
+          "name": "--zer0-color-link-hover",
+          "type": "color",
+          "description": "Link text on hover, and text on a brand tint",
+          "light": "#4c0bce",
+          "dark": "#b89bfc",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "label": "Logo palette",
+      "tokens": [
+        {
+          "path": "logo.red",
+          "name": "--zer0-logo-red",
+          "type": "color",
+          "description": "",
+          "light": "#a11111",
+          "dark": "#a11111",
+          "derived": false
+        },
+        {
+          "path": "logo.yellow",
+          "name": "--zer0-logo-yellow",
+          "type": "color",
+          "description": "",
+          "light": "#ffe900",
+          "dark": "#ffe900",
+          "derived": false
+        },
+        {
+          "path": "logo.teal",
+          "name": "--zer0-logo-teal",
+          "type": "color",
+          "description": "",
+          "light": "#376986",
+          "dark": "#376986",
+          "derived": false
+        },
+        {
+          "path": "logo.blue",
+          "name": "--zer0-logo-blue",
+          "type": "color",
+          "description": "",
+          "light": "#007bff",
+          "dark": "#007bff",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "font",
+      "label": "Fonts",
+      "tokens": [
+        {
+          "path": "font.sans",
+          "name": "--zer0-font-sans",
+          "type": "fontFamily",
+          "description": "Body and UI text. System fonts: no webfont to load.",
+          "light": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "dark": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "derived": false
+        },
+        {
+          "path": "font.mono",
+          "name": "--zer0-font-mono",
+          "type": "fontFamily",
+          "description": "Code",
+          "light": "SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+          "dark": "SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+          "derived": false
+        },
+        {
+          "path": "font.weight.regular",
+          "name": "--zer0-font-weight-regular",
+          "type": "fontWeight",
+          "description": "",
+          "light": "400",
+          "dark": "400",
+          "derived": false
+        },
+        {
+          "path": "font.weight.medium",
+          "name": "--zer0-font-weight-medium",
+          "type": "fontWeight",
+          "description": "",
+          "light": "500",
+          "dark": "500",
+          "derived": false
+        },
+        {
+          "path": "font.weight.semibold",
+          "name": "--zer0-font-weight-semibold",
+          "type": "fontWeight",
+          "description": "",
+          "light": "600",
+          "dark": "600",
+          "derived": false
+        },
+        {
+          "path": "font.weight.bold",
+          "name": "--zer0-font-weight-bold",
+          "type": "fontWeight",
+          "description": "",
+          "light": "700",
+          "dark": "700",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "label": "Type sizes",
+      "tokens": [
+        {
+          "path": "text.base",
+          "name": "--zer0-text-base",
+          "type": "dimension",
+          "description": "Body size",
+          "light": "1rem",
+          "dark": "1rem",
+          "derived": false
+        },
+        {
+          "path": "text.sm",
+          "name": "--zer0-text-sm",
+          "type": "dimension",
+          "description": "",
+          "light": "0.875rem",
+          "dark": "0.875rem",
+          "derived": false
+        },
+        {
+          "path": "text.lg",
+          "name": "--zer0-text-lg",
+          "type": "dimension",
+          "description": "",
+          "light": "1.125rem",
+          "dark": "1.125rem",
+          "derived": false
+        },
+        {
+          "path": "text.h1",
+          "name": "--zer0-text-h1",
+          "type": "dimension",
+          "description": "Fluid: the value is the maximum",
+          "light": "clamp(2rem, 4vw + 1rem, 3rem)",
+          "dark": "clamp(2rem, 4vw + 1rem, 3rem)",
+          "derived": false
+        },
+        {
+          "path": "text.h2",
+          "name": "--zer0-text-h2",
+          "type": "dimension",
+          "description": "Fluid: the value is the maximum",
+          "light": "clamp(1.5rem, 2.5vw + 1rem, 2.25rem)",
+          "dark": "clamp(1.5rem, 2.5vw + 1rem, 2.25rem)",
+          "derived": false
+        },
+        {
+          "path": "text.h3",
+          "name": "--zer0-text-h3",
+          "type": "dimension",
+          "description": "Fluid: the value is the maximum",
+          "light": "clamp(1.25rem, 1.5vw + 1rem, 1.75rem)",
+          "dark": "clamp(1.25rem, 1.5vw + 1rem, 1.75rem)",
+          "derived": false
+        },
+        {
+          "path": "text.h4",
+          "name": "--zer0-text-h4",
+          "type": "dimension",
+          "description": "Fluid: the value is the maximum",
+          "light": "clamp(1.125rem, 1vw + 1rem, 1.4rem)",
+          "dark": "clamp(1.125rem, 1vw + 1rem, 1.4rem)",
+          "derived": false
+        },
+        {
+          "path": "text.h5",
+          "name": "--zer0-text-h5",
+          "type": "dimension",
+          "description": "",
+          "light": "1.125rem",
+          "dark": "1.125rem",
+          "derived": false
+        },
+        {
+          "path": "text.h6",
+          "name": "--zer0-text-h6",
+          "type": "dimension",
+          "description": "",
+          "light": "1rem",
+          "dark": "1rem",
+          "derived": false
+        },
+        {
+          "path": "text.display-4",
+          "name": "--zer0-text-display-4",
+          "type": "dimension",
+          "description": "Hero title. Fluid: the value is the maximum",
+          "light": "clamp(2.5rem, 6vw, 3.5rem)",
+          "dark": "clamp(2.5rem, 6vw, 3.5rem)",
+          "derived": false
+        },
+        {
+          "path": "text.display-5",
+          "name": "--zer0-text-display-5",
+          "type": "dimension",
+          "description": "Fluid: the value is the maximum",
+          "light": "clamp(2rem, 5vw, 3rem)",
+          "dark": "clamp(2rem, 5vw, 3rem)",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "leading",
+      "label": "Line heights",
+      "tokens": [
+        {
+          "path": "leading.tight",
+          "name": "--zer0-leading-tight",
+          "type": "number",
+          "description": "Headings",
+          "light": "1.2",
+          "dark": "1.2",
+          "derived": false
+        },
+        {
+          "path": "leading.normal",
+          "name": "--zer0-leading-normal",
+          "type": "number",
+          "description": "Body",
+          "light": "1.55",
+          "dark": "1.55",
+          "derived": false
+        },
+        {
+          "path": "leading.loose",
+          "name": "--zer0-leading-loose",
+          "type": "number",
+          "description": "Long-form reading",
+          "light": "1.75",
+          "dark": "1.75",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Spacing",
+      "tokens": [
+        {
+          "path": "space.0",
+          "name": "--zer0-space-0",
+          "type": "dimension",
+          "description": "",
+          "light": "0",
+          "dark": "0",
+          "derived": false
+        },
+        {
+          "path": "space.1",
+          "name": "--zer0-space-1",
+          "type": "dimension",
+          "description": "",
+          "light": "0.25rem",
+          "dark": "0.25rem",
+          "derived": false
+        },
+        {
+          "path": "space.2",
+          "name": "--zer0-space-2",
+          "type": "dimension",
+          "description": "",
+          "light": "0.5rem",
+          "dark": "0.5rem",
+          "derived": false
+        },
+        {
+          "path": "space.3",
+          "name": "--zer0-space-3",
+          "type": "dimension",
+          "description": "",
+          "light": "1rem",
+          "dark": "1rem",
+          "derived": false
+        },
+        {
+          "path": "space.4",
+          "name": "--zer0-space-4",
+          "type": "dimension",
+          "description": "",
+          "light": "1.5rem",
+          "dark": "1.5rem",
+          "derived": false
+        },
+        {
+          "path": "space.5",
+          "name": "--zer0-space-5",
+          "type": "dimension",
+          "description": "",
+          "light": "3rem",
+          "dark": "3rem",
+          "derived": false
+        },
+        {
+          "path": "space.section",
+          "name": "--zer0-space-section",
+          "type": "dimension",
+          "description": "Vertical rhythm between page sections. Fluid: the value is the maximum",
+          "light": "clamp(2rem, 6vw, 5rem)",
+          "dark": "clamp(2rem, 6vw, 5rem)",
+          "derived": false
+        },
+        {
+          "path": "space.container-x",
+          "name": "--zer0-space-container-x",
+          "type": "dimension",
+          "description": "Page gutter. Fluid: the value is the maximum",
+          "light": "clamp(1rem, 4vw, 2rem)",
+          "dark": "clamp(1rem, 4vw, 2rem)",
+          "derived": false
+        },
+        {
+          "path": "space.fab-offset",
+          "name": "--zer0-space-fab-offset",
+          "type": "dimension",
+          "description": "Floating button distance from the viewport edge",
+          "light": "1rem",
+          "dark": "1rem",
+          "derived": false
+        },
+        {
+          "path": "space.fab-size",
+          "name": "--zer0-space-fab-size",
+          "type": "dimension",
+          "description": "Floating button diameter",
+          "light": "3.5rem",
+          "dark": "3.5rem",
+          "derived": false
+        },
+        {
+          "path": "space.fab-gap",
+          "name": "--zer0-space-fab-gap",
+          "type": "dimension",
+          "description": "Gap between stacked floating buttons",
+          "light": "0.75rem",
+          "dark": "0.75rem",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "sidebar",
+      "label": "Sidebars",
+      "tokens": [
+        {
+          "path": "sidebar.width",
+          "name": "--zer0-sidebar-width",
+          "type": "dimension",
+          "description": "Left navigation column",
+          "light": "17rem",
+          "dark": "17rem",
+          "derived": false
+        },
+        {
+          "path": "sidebar.toc-width",
+          "name": "--zer0-sidebar-toc-width",
+          "type": "dimension",
+          "description": "Right table-of-contents column",
+          "light": "12rem",
+          "dark": "12rem",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout widths",
+      "tokens": [
+        {
+          "path": "layout.max-width-xl",
+          "name": "--zer0-layout-max-width-xl",
+          "type": "dimension",
+          "description": "Content width on wide screens",
+          "light": "1280px",
+          "dark": "1280px",
+          "derived": false
+        },
+        {
+          "path": "layout.max-width-xxl",
+          "name": "--zer0-layout-max-width-xxl",
+          "type": "dimension",
+          "description": "Content width on very wide screens. Fluid: the value is the maximum",
+          "light": "clamp(1400px, 94vw, 1720px)",
+          "dark": "clamp(1400px, 94vw, 1720px)",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "radius",
+      "label": "Corner radii",
+      "tokens": [
+        {
+          "path": "radius.sm",
+          "name": "--zer0-radius-sm",
+          "type": "dimension",
+          "description": "",
+          "light": "0.25rem",
+          "dark": "0.25rem",
+          "derived": false
+        },
+        {
+          "path": "radius",
+          "name": "--zer0-radius",
+          "type": "dimension",
+          "description": "Standard corner radius",
+          "light": "0.375rem",
+          "dark": "0.375rem",
+          "derived": false
+        },
+        {
+          "path": "radius.lg",
+          "name": "--zer0-radius-lg",
+          "type": "dimension",
+          "description": "",
+          "light": "0.5rem",
+          "dark": "0.5rem",
+          "derived": false
+        },
+        {
+          "path": "radius.xl",
+          "name": "--zer0-radius-xl",
+          "type": "dimension",
+          "description": "Feature cards",
+          "light": "0.75rem",
+          "dark": "0.75rem",
+          "derived": false
+        },
+        {
+          "path": "radius.pill",
+          "name": "--zer0-radius-pill",
+          "type": "dimension",
+          "description": "Badges and chips",
+          "light": "50rem",
+          "dark": "50rem",
+          "derived": false
+        },
+        {
+          "path": "radius.circle",
+          "name": "--zer0-radius-circle",
+          "type": "dimension",
+          "description": "Avatars and round buttons; 50% in CSS",
+          "light": "50%",
+          "dark": "50%",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "bp",
+      "label": "Breakpoints",
+      "tokens": [
+        {
+          "path": "bp.sm",
+          "name": "--zer0-bp-sm",
+          "type": "dimension",
+          "description": "",
+          "light": "576px",
+          "dark": "576px",
+          "derived": false
+        },
+        {
+          "path": "bp.md",
+          "name": "--zer0-bp-md",
+          "type": "dimension",
+          "description": "",
+          "light": "768px",
+          "dark": "768px",
+          "derived": false
+        },
+        {
+          "path": "bp.lg",
+          "name": "--zer0-bp-lg",
+          "type": "dimension",
+          "description": "",
+          "light": "992px",
+          "dark": "992px",
+          "derived": false
+        },
+        {
+          "path": "bp.xl",
+          "name": "--zer0-bp-xl",
+          "type": "dimension",
+          "description": "",
+          "light": "1200px",
+          "dark": "1200px",
+          "derived": false
+        },
+        {
+          "path": "bp.xxl",
+          "name": "--zer0-bp-xxl",
+          "type": "dimension",
+          "description": "",
+          "light": "1400px",
+          "dark": "1400px",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "label": "Shadows",
+      "tokens": [
+        {
+          "path": "shadow.xs",
+          "name": "--zer0-shadow-xs",
+          "type": "shadow",
+          "description": "",
+          "light": "0 0.0625rem 0.125rem rgba(0, 0, 0, 0.06)",
+          "dark": "0 0.0625rem 0.125rem rgba(0, 0, 0, 0.06)",
+          "derived": false
+        },
+        {
+          "path": "shadow.sm",
+          "name": "--zer0-shadow-sm",
+          "type": "shadow",
+          "description": "Cards at rest",
+          "light": "0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)",
+          "dark": "0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)",
+          "derived": false
+        },
+        {
+          "path": "shadow.md",
+          "name": "--zer0-shadow-md",
+          "type": "shadow",
+          "description": "Cards on hover",
+          "light": "0 0.5rem 1rem rgba(0, 0, 0, 0.15)",
+          "dark": "0 0.5rem 1rem rgba(0, 0, 0, 0.15)",
+          "derived": false
+        },
+        {
+          "path": "shadow.lg",
+          "name": "--zer0-shadow-lg",
+          "type": "shadow",
+          "description": "",
+          "light": "0 1rem 3rem rgba(0, 0, 0, 0.175)",
+          "dark": "0 1rem 3rem rgba(0, 0, 0, 0.175)",
+          "derived": false
+        },
+        {
+          "path": "shadow.fab",
+          "name": "--zer0-shadow-fab",
+          "type": "shadow",
+          "description": "Floating buttons",
+          "light": "0 0.5rem 1.5rem rgba(0, 0, 0, 0.22)",
+          "dark": "0 0.5rem 1.5rem rgba(0, 0, 0, 0.22)",
+          "derived": false
+        },
+        {
+          "path": "shadow.focus",
+          "name": "--zer0-shadow-focus",
+          "type": "shadow",
+          "description": "Focus ring, tinted with the brand colour",
+          "light": "0 0 0 0.2rem rgba(0, 123, 255, 0.25)",
+          "dark": "0 0 0 0.2rem rgba(0, 123, 255, 0.25)",
+          "derived": true
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "Motion",
+      "tokens": [
+        {
+          "path": "motion.duration.fast",
+          "name": "--zer0-motion-duration-fast",
+          "type": "duration",
+          "description": "",
+          "light": "120ms",
+          "dark": "120ms",
+          "derived": false
+        },
+        {
+          "path": "motion.duration.base",
+          "name": "--zer0-motion-duration-base",
+          "type": "duration",
+          "description": "",
+          "light": "200ms",
+          "dark": "200ms",
+          "derived": false
+        },
+        {
+          "path": "motion.duration.slow",
+          "name": "--zer0-motion-duration-slow",
+          "type": "duration",
+          "description": "",
+          "light": "320ms",
+          "dark": "320ms",
+          "derived": false
+        },
+        {
+          "path": "motion.ease.standard",
+          "name": "--zer0-motion-ease-standard",
+          "type": "cubicBezier",
+          "description": "",
+          "light": "cubic-bezier(0.2, 0, 0, 1)",
+          "dark": "cubic-bezier(0.2, 0, 0, 1)",
+          "derived": false
+        },
+        {
+          "path": "motion.ease.in",
+          "name": "--zer0-motion-ease-in",
+          "type": "cubicBezier",
+          "description": "",
+          "light": "cubic-bezier(0.4, 0, 1, 1)",
+          "dark": "cubic-bezier(0.4, 0, 1, 1)",
+          "derived": false
+        },
+        {
+          "path": "motion.ease.out",
+          "name": "--zer0-motion-ease-out",
+          "type": "cubicBezier",
+          "description": "",
+          "light": "cubic-bezier(0, 0, 0.2, 1)",
+          "dark": "cubic-bezier(0, 0, 0.2, 1)",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "label": "Layers",
+      "tokens": [
+        {
+          "path": "layer.base",
+          "name": "--zer0-layer-base",
+          "type": "number",
+          "description": "",
+          "light": "0",
+          "dark": "0",
+          "derived": false
+        },
+        {
+          "path": "layer.elevated",
+          "name": "--zer0-layer-elevated",
+          "type": "number",
+          "description": "",
+          "light": "1",
+          "dark": "1",
+          "derived": false
+        },
+        {
+          "path": "layer.sticky",
+          "name": "--zer0-layer-sticky",
+          "type": "number",
+          "description": "",
+          "light": "1020",
+          "dark": "1020",
+          "derived": false
+        },
+        {
+          "path": "layer.header",
+          "name": "--zer0-layer-header",
+          "type": "number",
+          "description": "",
+          "light": "1030",
+          "dark": "1030",
+          "derived": false
+        },
+        {
+          "path": "layer.backdrop",
+          "name": "--zer0-layer-backdrop",
+          "type": "number",
+          "description": "",
+          "light": "1040",
+          "dark": "1040",
+          "derived": false
+        },
+        {
+          "path": "layer.offcanvas",
+          "name": "--zer0-layer-offcanvas",
+          "type": "number",
+          "description": "",
+          "light": "1045",
+          "dark": "1045",
+          "derived": false
+        },
+        {
+          "path": "layer.fab-back-to-top",
+          "name": "--zer0-layer-fab-back-to-top",
+          "type": "number",
+          "description": "",
+          "light": "1031",
+          "dark": "1031",
+          "derived": false
+        },
+        {
+          "path": "layer.fab-feedback",
+          "name": "--zer0-layer-fab-feedback",
+          "type": "number",
+          "description": "",
+          "light": "1032",
+          "dark": "1032",
+          "derived": false
+        },
+        {
+          "path": "layer.fab-chat",
+          "name": "--zer0-layer-fab-chat",
+          "type": "number",
+          "description": "",
+          "light": "1033",
+          "dark": "1033",
+          "derived": false
+        },
+        {
+          "path": "layer.fab-toc",
+          "name": "--zer0-layer-fab-toc",
+          "type": "number",
+          "description": "",
+          "light": "1034",
+          "dark": "1034",
+          "derived": false
+        },
+        {
+          "path": "layer.fab-local-graph",
+          "name": "--zer0-layer-fab-local-graph",
+          "type": "number",
+          "description": "",
+          "light": "1035",
+          "dark": "1035",
+          "derived": false
+        },
+        {
+          "path": "layer.modal",
+          "name": "--zer0-layer-modal",
+          "type": "number",
+          "description": "",
+          "light": "1055",
+          "dark": "1055",
+          "derived": false
+        },
+        {
+          "path": "layer.popover",
+          "name": "--zer0-layer-popover",
+          "type": "number",
+          "description": "",
+          "light": "1070",
+          "dark": "1070",
+          "derived": false
+        },
+        {
+          "path": "layer.tooltip",
+          "name": "--zer0-layer-tooltip",
+          "type": "number",
+          "description": "",
+          "light": "1080",
+          "dark": "1080",
+          "derived": false
+        },
+        {
+          "path": "layer.toast",
+          "name": "--zer0-layer-toast",
+          "type": "number",
+          "description": "",
+          "light": "1090",
+          "dark": "1090",
+          "derived": false
+        },
+        {
+          "path": "layer.cookie-banner",
+          "name": "--zer0-layer-cookie-banner",
+          "type": "number",
+          "description": "",
+          "light": "1095",
+          "dark": "1095",
+          "derived": false
+        },
+        {
+          "path": "layer.feedback-modal",
+          "name": "--zer0-layer-feedback-modal",
+          "type": "number",
+          "description": "",
+          "light": "1096",
+          "dark": "1096",
+          "derived": false
+        },
+        {
+          "path": "layer.skip-link",
+          "name": "--zer0-layer-skip-link",
+          "type": "number",
+          "description": "",
+          "light": "1100",
+          "dark": "1100",
+          "derived": false
+        }
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "id": "air",
+      "label": "Air",
+      "description": "Steel blue",
+      "light": {
+        "primary": "#6fa8dc",
+        "accent": "#b8d4e3",
+        "link": "#1e5fa8",
+        "link-hover": "#154a87",
+        "on-primary": "#000",
+        "bg": "#ffffff",
+        "bg-elevated": "#f1f6fc",
+        "bg-muted": "#e2e8ee",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(111, 168, 220, 0.28)"
+      },
+      "dark": {
+        "primary": "#6fa8dc",
+        "accent": "#b8d4e3",
+        "link": "#b8d4e3",
+        "link-hover": "#d6eaf4",
+        "on-primary": "#000",
+        "bg": "#212529",
+        "bg-elevated": "#29323b",
+        "bg-muted": "#384149",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(111, 168, 220, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 14.2,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 6.45,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 5.93,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 8.89,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.44,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 9.99,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 9.96,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 8.41,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 12.44,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.44,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "aqua",
+      "label": "Aqua",
+      "description": "Cyan and teal",
+      "light": {
+        "primary": "#00b4d8",
+        "accent": "#90e0ef",
+        "link": "#006d99",
+        "link-hover": "#005577",
+        "on-primary": "#000",
+        "bg": "#ffffff",
+        "bg-elevated": "#e6f8fb",
+        "bg-muted": "#dbe9ee",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(0, 180, 216, 0.28)"
+      },
+      "dark": {
+        "primary": "#00b4d8",
+        "accent": "#90e0ef",
+        "link": "#67d7ec",
+        "link-hover": "#9ae8f5",
+        "on-primary": "#000",
+        "bg": "#212529",
+        "bg-elevated": "#1e333b",
+        "bg-muted": "#314149",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(0, 180, 216, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 14.09,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 5.76,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 5.26,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 8.18,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.52,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9.17,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.58,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 10.13,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 9.19,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.86,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 11.19,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.52,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9.17,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.58,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "dirt",
+      "label": "Dirt",
+      "description": "Earthy gold and brown",
+      "light": {
+        "primary": "#8b6914",
+        "accent": "#d4a574",
+        "link": "#7a5a10",
+        "link-hover": "#5c430c",
+        "on-primary": "#fff",
+        "bg": "#ffffff",
+        "bg-elevated": "#f3f0e8",
+        "bg-muted": "#e3e4e2",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(139, 105, 20, 0.28)"
+      },
+      "dark": {
+        "primary": "#8b6914",
+        "accent": "#d4a574",
+        "link": "#e0b882",
+        "link-hover": "#f0cea0",
+        "on-primary": "#fff",
+        "bg": "#212529",
+        "bg-elevated": "#2c2c27",
+        "bg-muted": "#393d3d",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(139, 105, 20, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 13.55,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 6.37,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 5.59,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 9.28,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.09,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 5.56,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 5.86,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 10.78,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 8.34,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.58,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 10.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.09,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 5.56,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 5.86,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "neon",
+      "label": "Neon",
+      "description": "Electric purple and blue",
+      "light": {
+        "primary": "#8338ec",
+        "accent": "#3a86ff",
+        "link": "#5e22cc",
+        "link-hover": "#4a1aa3",
+        "on-primary": "#fff",
+        "bg": "#ffffff",
+        "bg-elevated": "#f3ebfd",
+        "bg-muted": "#e3e1ef",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(131, 56, 236, 0.28)"
+      },
+      "dark": {
+        "primary": "#8338ec",
+        "accent": "#3a86ff",
+        "link": "#8ab4ff",
+        "link-hover": "#b0ccff",
+        "on-primary": "#fff",
+        "bg": "#212529",
+        "bg-elevated": "#2b273d",
+        "bg-muted": "#393a4a",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(131, 56, 236, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 13.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 8.15,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.03,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 10.67,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.61,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 5.42,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 5.24,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 11.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 7.38,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 6.88,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 9.5,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.61,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 5.42,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 5.24,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mint",
+      "label": "Mint",
+      "description": "Forest green",
+      "light": {
+        "primary": "#52b788",
+        "accent": "#95d5b2",
+        "link": "#287652",
+        "link-hover": "#1f5a3b",
+        "on-primary": "#000",
+        "bg": "#ffffff",
+        "bg-elevated": "#eef8f3",
+        "bg-muted": "#e0e9e9",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(82, 183, 136, 0.28)"
+      },
+      "dark": {
+        "primary": "#52b788",
+        "accent": "#95d5b2",
+        "link": "#80cfa8",
+        "link-hover": "#a8e6c4",
+        "on-primary": "#000",
+        "bg": "#212529",
+        "bg-elevated": "#263433",
+        "bg-muted": "#364244",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(82, 183, 136, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 14.22,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 5.52,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 5.09,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 8.13,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.4,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 9.95,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 8.38,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 10.86,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 9.4,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "plum",
+      "label": "Plum",
+      "description": "Deep violet",
+      "light": {
+        "primary": "#c77dff",
+        "accent": "#812f85",
+        "link": "#6b2477",
+        "link-hover": "#4e1958",
+        "on-primary": "#000",
+        "bg": "#ffffff",
+        "bg-elevated": "#f9f2ff",
+        "bg-muted": "#e7e5f0",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(199, 125, 255, 0.28)"
+      },
+      "dark": {
+        "primary": "#c77dff",
+        "accent": "#812f85",
+        "link": "#d4a0f5",
+        "link-hover": "#e8c8ff",
+        "on-primary": "#000",
+        "bg": "#212529",
+        "bg-elevated": "#322e3e",
+        "bg-muted": "#3d3e4b",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(199, 125, 255, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 14.08,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 9.8,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 8.94,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 13.09,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 7.81,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 6.75,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 6.14,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 10.1,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 7.45,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 6.36,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 10.38,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 7.81,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 6.75,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 6.14,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunrise",
+      "label": "Sunrise",
+      "description": "Warm terracotta and orange",
+      "light": {
+        "primary": "#ff6b35",
+        "accent": "#f7c59f",
+        "link": "#b54418",
+        "link-hover": "#8f3512",
+        "on-primary": "#000",
+        "bg": "#ffffff",
+        "bg-elevated": "#fff0eb",
+        "bg-muted": "#eae4e4",
+        "ink": "#212529",
+        "ink-muted": "#6c757d",
+        "border": "rgba(255, 107, 53, 0.28)"
+      },
+      "dark": {
+        "primary": "#ff6b35",
+        "accent": "#f7c59f",
+        "link": "#ffa87a",
+        "link-hover": "#ffd0b0",
+        "on-primary": "#000",
+        "bg": "#212529",
+        "bg-elevated": "#372c2a",
+        "bg-muted": "#403d3f",
+        "ink": "#dee2e6",
+        "ink-muted": "rgba(222, 226, 230, 0.75)",
+        "border": "rgba(255, 107, 53, 0.28)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.43,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 13.9,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 4.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 5.52,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 4.97,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 7.82,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 7.41,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 8.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 8.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.12,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 11.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 10.36,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.31,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 8.18,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.15,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 10.95,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 7.41,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 8.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 8.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.63,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "primer",
+      "label": "Primer",
+      "description": "The zer0 panels' palette: cool greys with a blue accent. Values of the zer0-ui-tokens kit.",
+      "light": {
+        "primary": "#0969da",
+        "accent": "#f0a742",
+        "link": "#0969da",
+        "link-hover": "#0969da",
+        "on-primary": "#fff",
+        "bg": "#f6f8fa",
+        "bg-elevated": "#ffffff",
+        "bg-muted": "#eef1f4",
+        "ink": "#1c2128",
+        "ink-muted": "#57606a",
+        "border": "#d5dbe1"
+      },
+      "dark": {
+        "primary": "#1f6feb",
+        "accent": "#f0a742",
+        "link": "#58a6ff",
+        "link-hover": "#58a6ff",
+        "on-primary": "#fff",
+        "bg": "#0d1117",
+        "bg-elevated": "#161b22",
+        "bg-muted": "#0a0e14",
+        "ink": "#e6edf3",
+        "ink-muted": "#9aa7b4",
+        "border": "#26303d"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 15.2,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 16.18,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 6,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 4.88,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 5.19,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 4.88,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.19,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 6.69,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 7.88,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 5.69,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 16.02,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 14.64,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.71,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 7.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 6.85,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 7.49,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 4.63,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 6.04,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 7.24,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 7.72,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bashos",
+      "label": "bashOS",
+      "description": "The fleet console and terminal dashboard: cyan on slate.",
+      "light": {
+        "primary": "#008a94",
+        "accent": "#8f4d8a",
+        "link": "#008a94",
+        "link-hover": "#008a94",
+        "on-primary": "#000",
+        "bg": "#f4f6f8",
+        "bg-elevated": "#ffffff",
+        "bg-muted": "#e8ecf0",
+        "ink": "#20262c",
+        "ink-muted": "#4a545e",
+        "border": "rgba(32, 38, 44, 0.12)"
+      },
+      "dark": {
+        "primary": "#00b7c3",
+        "accent": "#c586c0",
+        "link": "#00b7c3",
+        "link-hover": "#00b7c3",
+        "on-primary": "#000",
+        "bg": "#101418",
+        "bg-elevated": "#151a20",
+        "bg-muted": "#1d242e",
+        "ink": "#d4d8de",
+        "ink-muted": "#a9b1bb",
+        "border": "rgba(212, 216, 222, 0.12)"
+      },
+      "contrast": {
+        "light": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 14.1,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 15.27,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 7.12,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 3.83,
+            "min": 4.5,
+            "pass": false
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 4.15,
+            "min": 4.5,
+            "pass": false
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 3.83,
+            "min": 4.5,
+            "pass": false
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 5.06,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 6.37,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 7.36,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.45,
+            "min": 4.5,
+            "pass": true
+          }
+        ],
+        "dark": [
+          {
+            "id": "ink on bg",
+            "fg": "color.ink",
+            "bg": "color.bg",
+            "ratio": 12.93,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink on bg-elevated",
+            "fg": "color.ink",
+            "bg": "color.bg-elevated",
+            "ratio": 12.23,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ink-muted on bg",
+            "fg": "color.ink-muted",
+            "bg": "color.bg",
+            "ratio": 8.54,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg",
+            "fg": "color.link",
+            "bg": "color.bg",
+            "ratio": 7.54,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link on bg-elevated",
+            "fg": "color.link",
+            "bg": "color.bg-elevated",
+            "ratio": 7.13,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "link-hover on bg",
+            "fg": "color.link-hover",
+            "bg": "color.bg",
+            "ratio": 7.54,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary",
+            "fg": "color.on-primary",
+            "bg": "color.primary",
+            "ratio": 8.56,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-hover",
+            "fg": "color.on-primary",
+            "bg": "color.primary-hover",
+            "ratio": 9.67,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "on-primary on primary-active",
+            "fg": "color.on-primary",
+            "bg": "color.primary-active",
+            "ratio": 10.5,
+            "min": 4.5,
+            "pass": true
+          },
+          {
+            "id": "code-ink on code-bg",
+            "fg": "color.code-ink",
+            "bg": "color.code-bg",
+            "ratio": 6.24,
+            "min": 4.5,
+            "pass": true
+          }
+        ]
+      }
+    }
+  ]
+}

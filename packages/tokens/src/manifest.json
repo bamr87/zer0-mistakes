@@ -1,0 +1,87 @@
+{
+  "name": "zer0-tokens",
+  "base": "base.tokens.json",
+  "modes": {
+    "dark": "modes/dark.tokens.json"
+  },
+  "shared": {
+    "tint": "shared/tint.tokens.json"
+  },
+  "skins": {
+    "air": {
+      "label": "Air",
+      "description": "Steel blue",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/air.tokens.json",
+      "dark": "skins/air.dark.tokens.json"
+    },
+    "aqua": {
+      "label": "Aqua",
+      "description": "Cyan and teal",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/aqua.tokens.json",
+      "dark": "skins/aqua.dark.tokens.json"
+    },
+    "dirt": {
+      "label": "Dirt",
+      "description": "Earthy gold and brown",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/dirt.tokens.json",
+      "dark": "skins/dirt.dark.tokens.json"
+    },
+    "neon": {
+      "label": "Neon",
+      "description": "Electric purple and blue",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/neon.tokens.json",
+      "dark": "skins/neon.dark.tokens.json"
+    },
+    "mint": {
+      "label": "Mint",
+      "description": "Forest green",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/mint.tokens.json",
+      "dark": "skins/mint.dark.tokens.json"
+    },
+    "plum": {
+      "label": "Plum",
+      "description": "Deep violet",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/plum.tokens.json",
+      "dark": "skins/plum.dark.tokens.json"
+    },
+    "sunrise": {
+      "label": "Sunrise",
+      "description": "Warm terracotta and orange",
+      "extends": [
+        "tint"
+      ],
+      "light": "skins/sunrise.tokens.json",
+      "dark": "skins/sunrise.dark.tokens.json"
+    },
+    "primer": {
+      "label": "Primer",
+      "description": "The zer0 panels' palette: cool greys with a blue accent. Values of the zer0-ui-tokens kit.",
+      "light": "skins/primer.tokens.json",
+      "dark": "skins/primer.dark.tokens.json"
+    },
+    "bashos": {
+      "label": "bashOS",
+      "description": "The fleet console and terminal dashboard: cyan on slate.",
+      "light": "skins/bashos.tokens.json",
+      "dark": "skins/bashos.dark.tokens.json"
+    }
+  }
+}
