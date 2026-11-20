@@ -52,6 +52,7 @@ Apply the instruction file whose `applyTo:` glob matches the path you are editin
 | `scripts/lib/install/**`, `scripts/bin/install`, `install.sh`, `templates/{profiles,deploy,agents,ai}/**` | `.github/instructions/install.instructions.md` |
 | `_plugins/obsidian_links.rb`, `assets/js/obsidian-*.js`, `assets/data/wiki-index.json`, `_includes/content/backlinks.html`, `pages/_docs/obsidian/**`, `test/test_obsidian.sh`, `test/test_ruby_converter.rb`, `test/test_resolver.js` | `.github/instructions/obsidian.instructions.md` |
 | `_sass/**`, `assets/css/**` | `.github/instructions/sass.instructions.md` |
+| `packages/tokens/**`, `packages/cli/**` — **and whenever you change a design token** | `packages/tokens/README.md` (the token source, its builder and `zer0-design`; `docs/adr/0002-design-tokens-as-a-package.md` for why) |
 | `test/**` | `.github/instructions/testing.instructions.md` |
 | `docs/**`, `pages/_docs/**`, `*docs*.md` | `.github/instructions/documentation.instructions.md` |
 | `CHANGELOG.md`, `**/version.*`, `*.gemspec`, `package.json` | `.github/instructions/version-control.instructions.md` |

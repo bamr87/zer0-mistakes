@@ -302,6 +302,19 @@ The mirror ships concrete `--bs-*`/`--bd-*` base values so Claude Design renders
 
 ---
 
+## The tokens outside Jekyll
+
+The same tokens, modes and skins also live in [`packages/tokens/`](../../packages/tokens/README.md) in the W3C Design Tokens format, with a dependency-free builder. It is how a surface that is not a Jekyll site carries this design language: a React app, a Rails panel, a VS Code webview, a static page.
+
+- `packages/tokens/dist/zer0-tokens.css` is every token with concrete values, both modes and all skins, usable with no Bootstrap loaded. `fleet-tokens.css` is the same source under the `--fleet-*` prefix.
+- `packages/tokens/dist/bootstrap-bridge.css` sets Bootstrap's `--bs-*` variables from the tokens, the reverse of how `_sass/tokens/` aliases Bootstrap today.
+- `node packages/cli/zer0-design.mjs build` builds a repo's own token file from its `zer0.design.json`: its skin, its overrides, its prefix.
+- `_sass/tokens/` is still what the theme compiles. `packages/tokens/test/parity.test.mjs` compares the package with the mirror, the skins and the `zer0-ui-tokens` kit, and the `core` suite runs it, so a token changed on one side only fails the build.
+
+To change a token today, change it in `_sass/tokens/`, in its `_design-system/tokens/` twin, and in `packages/tokens/src/`, then run `node packages/tokens/scripts/build.mjs`. The decision and what comes next are in [ADR 0002](../adr/0002-design-tokens-as-a-package.md).
+
+---
+
 ## Further reading
 
 - [design-tokens.md](design-tokens.md) — token quick reference tables
