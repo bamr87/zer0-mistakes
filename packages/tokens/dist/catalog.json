@@ -1,6 +1,6 @@
 {
   "name": "zer0-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "prefix": "zer0",
   "base": {
     "light": {
@@ -1190,6 +1190,7 @@
       "id": "air",
       "label": "Air",
       "description": "Steel blue",
+      "jekyll": true,
       "light": {
         "primary": "#6fa8dc",
         "accent": "#b8d4e3",
@@ -1387,6 +1388,7 @@
       "id": "aqua",
       "label": "Aqua",
       "description": "Cyan and teal",
+      "jekyll": true,
       "light": {
         "primary": "#00b4d8",
         "accent": "#90e0ef",
@@ -1584,6 +1586,7 @@
       "id": "dirt",
       "label": "Dirt",
       "description": "Earthy gold and brown",
+      "jekyll": true,
       "light": {
         "primary": "#8b6914",
         "accent": "#d4a574",
@@ -1781,6 +1784,7 @@
       "id": "neon",
       "label": "Neon",
       "description": "Electric purple and blue",
+      "jekyll": true,
       "light": {
         "primary": "#8338ec",
         "accent": "#3a86ff",
@@ -1978,6 +1982,7 @@
       "id": "mint",
       "label": "Mint",
       "description": "Forest green",
+      "jekyll": true,
       "light": {
         "primary": "#52b788",
         "accent": "#95d5b2",
@@ -2175,6 +2180,7 @@
       "id": "plum",
       "label": "Plum",
       "description": "Deep violet",
+      "jekyll": true,
       "light": {
         "primary": "#c77dff",
         "accent": "#812f85",
@@ -2372,6 +2378,7 @@
       "id": "sunrise",
       "label": "Sunrise",
       "description": "Warm terracotta and orange",
+      "jekyll": true,
       "light": {
         "primary": "#ff6b35",
         "accent": "#f7c59f",
@@ -2569,6 +2576,7 @@
       "id": "primer",
       "label": "Primer",
       "description": "The zer0 panels' palette: cool greys with a blue accent. Values of the zer0-ui-tokens kit.",
+      "jekyll": false,
       "light": {
         "primary": "#0969da",
         "accent": "#f0a742",
@@ -2766,6 +2774,7 @@
       "id": "bashos",
       "label": "bashOS",
       "description": "The fleet console and terminal dashboard: cyan on slate.",
+      "jekyll": false,
       "light": {
         "primary": "#008a94",
         "accent": "#8f4d8a",

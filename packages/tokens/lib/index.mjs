@@ -10,7 +10,7 @@
 export { EXT, flatten, mergeSets, resolveAll, resolveTheme, findSkin, formatCss, toDtcgValue } from "./resolve.mjs";
 export {
   DEFAULT_PREFIX, declarations, emitCss, emitBootstrapBridge, emitTailwind, emitDtcg,
-  flatValues, treeFromFlat, checkContrast, catalog,
+  flatValues, treeFromFlat, checkContrast, catalog, validateOverride,
 } from "./emit.mjs";
 export { skinFromRecipe, dtcgColor } from "./skin.mjs";
 export {

@@ -5,7 +5,7 @@
 // Pure functions, no Node APIs. Stamping with a checksum is the build script's
 // job (scripts/build.mjs), because hashing needs Node or Web Crypto.
 
-import { resolveTheme, formatCss, toDtcgValue, findSkin, EXT } from "./resolve.mjs";
+import { resolveTheme, formatCss, toDtcgValue, findSkin, flatten, EXT } from "./resolve.mjs";
 import { colorToCss, rgbTriplet, contrast } from "./color.mjs";
 
 export const DEFAULT_PREFIX = "zer0";
@@ -92,7 +92,7 @@ function skinSelectors(id, mode, sameElement) {
  * `declsFor(theme)` supplies the declarations, so tokens and the Bootstrap
  * bridge share the cascade logic.
  */
-function emitBlocks(source, opts, declsFor) {
+function emitBlocks(source, opts, declsFor, nameFor) {
   const modes = opts.modes ?? ["light", "dark"];
   const defaultMode = opts.defaultMode ?? "auto";
   const first = modes.length === 1 ? modes[0] : defaultMode === "dark" ? "dark" : "light";
@@ -106,14 +106,36 @@ function emitBlocks(source, opts, declsFor) {
   // theme's stylesheet then declares its own values and nothing else.
   const changesOnly = opts.emit === "changes";
   const reference = new Map();
+  // What the caller states itself is always written, even where it happens to
+  // equal the reference: its overrides, and a skin given inline. A built-in
+  // skin named by id is the reference's business, not the caller's.
+  const stated = (skin) => {
+    const paths = new Set();
+    const add = (tree) => {
+      if (tree) for (const path of flatten(tree).keys()) paths.add(path);
+    };
+    add(opts.tokens);
+    add(opts.darkTokens);
+    if (skin && typeof skin === "object") {
+      add(skin.light);
+      add(skin.dark);
+    }
+    return paths;
+  };
   const declsOf = (skin, mode) => {
-    const decls = declsFor(themeFor(skin, mode));
+    const theme = themeFor(skin, mode);
+    const decls = declsFor(theme);
     if (!changesOnly) return decls;
     if (!reference.has(mode)) {
       reference.set(mode, toMap(declsFor(resolveTheme(source, { skin: opts.against ?? null, mode }))));
     }
     const ref = reference.get(mode);
-    return decls.filter(([n, v]) => ref.get(n) !== v);
+    const keep = new Set();
+    if (nameFor) {
+      const name = nameFor(theme);
+      for (const path of stated(skin)) keep.add(name(path)).add(`${name(path)}-rgb`);
+    }
+    return decls.filter(([n, v]) => keep.has(n) || ref.get(n) !== v);
   };
 
   const a = declsOf(opts.skin, first);
@@ -124,7 +146,14 @@ function emitBlocks(source, opts, declsFor) {
   if (second) {
     const b = declsOf(opts.skin, second);
     bDiff = withDependents(diff(b, aMap), b);
-    css += block(modeSelectors(second), bDiff, scheme(second));
+    // When the page already has a skin (`against`), its own stylesheet sets
+    // that skin's second-mode values under [data-theme-skin][mode], which
+    // outranks a plain [mode] selector. Match it, so this file still decides.
+    const pageSkin = typeof opts.against === "string" ? `[data-theme-skin="${opts.against}"]` : "";
+    const selectors = pageSkin
+      ? `${modeSelectors(second)}, ${pageSkin}[data-theme="${second}"], ${pageSkin}[data-bs-theme="${second}"]`
+      : modeSelectors(second);
+    css += block(selectors, bDiff, scheme(second));
   }
   const bMap = toMap(bDiff);
   let autoCss = auto ? block(`:root${notMode("light")}`, bDiff, scheme("dark")) : "";
@@ -182,7 +211,9 @@ const layered = (css, layer) => (layer ? `@layer ${layer} {\n${indent(css)}}\n` 
 export function emitCss(source, opts = {}) {
   const layer = opts.layer === undefined ? "zer0.tokens" : opts.layer;
   if (opts.strategy === "light-dark") return layered(emitLightDark(source, opts), layer);
-  const css = emitBlocks(source, opts, (theme) => declarations(theme, opts)) + reducedMotion(source, opts);
+  const css =
+    emitBlocks(source, opts, (theme) => declarations(theme, opts), (theme) => context(theme, opts).name) +
+    reducedMotion(source, opts);
   return layered(css, layer);
 }
 
@@ -246,6 +277,14 @@ function bridgeDeclarations(theme, opts) {
     } else {
       out.push([bs, ctx.emitted(path) ? `var(${ctx.name(path)})` : t.css(ctx), t.type]);
     }
+  }
+  // `map` adds or replaces entries: a token path, or a literal value.
+  for (const [bs, target] of Object.entries(opts.map ?? {})) {
+    const t = theme.get(target);
+    const value = !t ? String(target) : ctx.emitted(target) ? `var(${ctx.name(target)})` : t.css(ctx);
+    const at = out.findIndex(([n]) => n === bs);
+    if (at === -1) out.push([bs, value, t?.type ?? "literal"]);
+    else out[at] = [bs, value, t?.type ?? "literal"];
   }
   return out;
 }
@@ -318,11 +357,14 @@ function bridgeComponents(p) {
 /**
  * Bootstrap 5.3 driven by the tokens: sets `--bs-*` from them, and (unless
  * components is false) re-wires the primary components. `variables` limits it
- * to the listed `--bs-*` names. Load it after Bootstrap's CSS; it is never
- * layered, because Bootstrap's own rules are not.
+ * to the listed `--bs-*` names; `map` adds or replaces entries with a token
+ * path or a literal. Load it after Bootstrap's CSS; it is never layered,
+ * because Bootstrap's own rules are not.
  */
 export function emitBootstrapBridge(source, opts = {}) {
-  const vars = emitBlocks(source, { ...opts, colorScheme: false }, (theme) => bridgeDeclarations(theme, opts));
+  // Always the whole bridge: a page has no "base bridge" to compare with, so
+  // emit: "changes" does not apply here.
+  const vars = emitBlocks(source, { ...opts, colorScheme: false, emit: "all" }, (theme) => bridgeDeclarations(theme, opts));
   return opts.components === false ? vars : `${vars}\n${bridgeComponents(opts.prefix ?? DEFAULT_PREFIX)}`;
 }
 
@@ -390,7 +432,12 @@ export function treeFromFlat(flat) {
     let node = tree;
     for (const part of parts.slice(0, -1)) node = node[part] ??= {};
     const leaf = parts.at(-1);
-    const token = { $value: flat[path] };
+    // { value, css } carries CSS-only text (clamp(), %) beside the portable value.
+    const given = flat[path];
+    const token =
+      given && typeof given === "object" && typeof given.css === "string" && "value" in given
+        ? { $value: given.value, $extensions: { [EXT]: { css: given.css } } }
+        : { $value: given };
     if (paths.some((other) => other.startsWith(`${path}.`))) (node[leaf] ??= {}).$root = token;
     else node[leaf] = { ...(node[leaf] ?? {}), ...token };
   }
@@ -467,6 +514,8 @@ export function catalog(source, opts = {}) {
       id,
       label: skin.label ?? id,
       description: skin.description ?? "",
+      // true when the Jekyll theme ships this skin, so `theme_skin: <id>` works there.
+      jekyll: Boolean(skin.jekyll),
       light: swatches(l),
       dark: swatches(d),
       contrast: { light: checkContrast(l), dark: checkContrast(d) },
@@ -480,4 +529,19 @@ export function catalog(source, opts = {}) {
     categories: [...categories.values()],
     skins,
   };
+}
+
+/**
+ * Would this one override build? Returns { ok: true, css } with the value as it
+ * would be written, or { ok: false, error } in words a form can show.
+ */
+export function validateOverride(source, path, value, opts = {}) {
+  try {
+    const base = resolveTheme(source, { skin: opts.skin, mode: opts.mode });
+    if (!base.has(path)) return { ok: false, error: `there is no token named ${path}` };
+    const theme = resolveTheme(source, { skin: opts.skin, mode: opts.mode, tokens: treeFromFlat({ [path]: value }) });
+    return { ok: true, css: literal(theme.get(path)) };
+  } catch (err) {
+    return { ok: false, error: String(err.message ?? err).replace(`${path}: `, "") };
+  }
 }

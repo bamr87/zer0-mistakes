@@ -1,4 +1,4 @@
-/*! zer0-tokens v0.1.0 | zer0-tokens.mjs | sha256:b0659706e096f7a1f0092d3891cb1ed28c2083a90f08352dfd97aee546aa9011 | generated: change the token source, not this file */
+/*! zer0-tokens v0.2.0 | zer0-tokens.mjs | sha256:efc2373f3fde018175add5486036e0641566b978d96c9500f6b6fb44218f38a4 | generated: change the token source, not this file */
 // Colour maths for the token builder: parsing, CSS output, mixing and WCAG
 // contrast. Pure functions, no Node APIs, so the same file runs in a browser
 // (the zer0-CMS design workspace previews edits with it).
@@ -235,7 +235,7 @@ function parseDimension(v, path) {
   if (v === 0 || v === "0") return { value: 0, unit: "rem" };
   const m = typeof v === "string" && /^(-?\d*\.?\d+)(px|rem)$/.exec(v.trim());
   if (m) return { value: parseFloat(m[1]), unit: m[2] };
-  throw new Error(`${path}: not a dimension: ${JSON.stringify(v)} (use px or rem, or a "css" extension)`);
+  throw new Error(`${path}: not a dimension: ${JSON.stringify(v)}. Use px or rem; for clamp() or % give { "value": "3rem", "css": "clamp(…)" }`);
 }
 
 function parseDuration(v, path) {
@@ -339,18 +339,29 @@ export function resolveAll(flat) {
       case "color": return parseColor(v);
       case "dimension": return parseDimension(v, path);
       case "duration": return parseDuration(v, path);
-      case "number":
-        if (typeof v !== "number") throw new Error(`${path}: number expected`);
-        return v;
+      // Text is accepted where it reads unambiguously, because overrides often
+      // arrive as strings from a form or a flat map.
+      case "number": {
+        const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v;
+        if (typeof n !== "number" || Number.isNaN(n)) throw new Error(`${path}: number expected, got ${JSON.stringify(v)}`);
+        return n;
+      }
       case "fontWeight": {
-        const n = typeof v === "number" ? v : WEIGHTS[v];
+        const n = typeof v === "number" ? v : WEIGHTS[v] ?? Number(v);
         if (!(n >= 1 && n <= 1000)) throw new Error(`${path}: bad fontWeight ${JSON.stringify(v)}`);
         return n;
       }
-      case "fontFamily": return Array.isArray(v) ? v : [v];
-      case "cubicBezier":
-        if (!Array.isArray(v) || v.length !== 4) throw new Error(`${path}: cubicBezier needs four numbers`);
-        return v;
+      case "fontFamily":
+        if (Array.isArray(v)) return v;
+        if (typeof v !== "string" || !v.trim()) throw new Error(`${path}: a font family or a list of them expected`);
+        return v.split(",").map((f) => f.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+      case "cubicBezier": {
+        const list = Array.isArray(v) ? v : String(v).replace(/^cubic-bezier\(|\)$/g, "").split(",").map(Number);
+        if (list.length !== 4 || list.some((n) => typeof n !== "number" || Number.isNaN(n))) {
+          throw new Error(`${path}: cubicBezier needs four numbers`);
+        }
+        return list;
+      }
       case "shadow":
         return (Array.isArray(v) ? v : [v]).map((l) => ({
           color: sub(l.color, "color", path),
@@ -571,7 +582,7 @@ function skinSelectors(id, mode, sameElement) {
  * `declsFor(theme)` supplies the declarations, so tokens and the Bootstrap
  * bridge share the cascade logic.
  */
-function emitBlocks(source, opts, declsFor) {
+function emitBlocks(source, opts, declsFor, nameFor) {
   const modes = opts.modes ?? ["light", "dark"];
   const defaultMode = opts.defaultMode ?? "auto";
   const first = modes.length === 1 ? modes[0] : defaultMode === "dark" ? "dark" : "light";
@@ -585,14 +596,36 @@ function emitBlocks(source, opts, declsFor) {
   // theme's stylesheet then declares its own values and nothing else.
   const changesOnly = opts.emit === "changes";
   const reference = new Map();
+  // What the caller states itself is always written, even where it happens to
+  // equal the reference: its overrides, and a skin given inline. A built-in
+  // skin named by id is the reference's business, not the caller's.
+  const stated = (skin) => {
+    const paths = new Set();
+    const add = (tree) => {
+      if (tree) for (const path of flatten(tree).keys()) paths.add(path);
+    };
+    add(opts.tokens);
+    add(opts.darkTokens);
+    if (skin && typeof skin === "object") {
+      add(skin.light);
+      add(skin.dark);
+    }
+    return paths;
+  };
   const declsOf = (skin, mode) => {
-    const decls = declsFor(themeFor(skin, mode));
+    const theme = themeFor(skin, mode);
+    const decls = declsFor(theme);
     if (!changesOnly) return decls;
     if (!reference.has(mode)) {
       reference.set(mode, toMap(declsFor(resolveTheme(source, { skin: opts.against ?? null, mode }))));
     }
     const ref = reference.get(mode);
-    return decls.filter(([n, v]) => ref.get(n) !== v);
+    const keep = new Set();
+    if (nameFor) {
+      const name = nameFor(theme);
+      for (const path of stated(skin)) keep.add(name(path)).add(`${name(path)}-rgb`);
+    }
+    return decls.filter(([n, v]) => keep.has(n) || ref.get(n) !== v);
   };
 
   const a = declsOf(opts.skin, first);
@@ -603,7 +636,14 @@ function emitBlocks(source, opts, declsFor) {
   if (second) {
     const b = declsOf(opts.skin, second);
     bDiff = withDependents(diff(b, aMap), b);
-    css += block(modeSelectors(second), bDiff, scheme(second));
+    // When the page already has a skin (`against`), its own stylesheet sets
+    // that skin's second-mode values under [data-theme-skin][mode], which
+    // outranks a plain [mode] selector. Match it, so this file still decides.
+    const pageSkin = typeof opts.against === "string" ? `[data-theme-skin="${opts.against}"]` : "";
+    const selectors = pageSkin
+      ? `${modeSelectors(second)}, ${pageSkin}[data-theme="${second}"], ${pageSkin}[data-bs-theme="${second}"]`
+      : modeSelectors(second);
+    css += block(selectors, bDiff, scheme(second));
   }
   const bMap = toMap(bDiff);
   let autoCss = auto ? block(`:root${notMode("light")}`, bDiff, scheme("dark")) : "";
@@ -661,7 +701,9 @@ const layered = (css, layer) => (layer ? `@layer ${layer} {\n${indent(css)}}\n` 
 export function emitCss(source, opts = {}) {
   const layer = opts.layer === undefined ? "zer0.tokens" : opts.layer;
   if (opts.strategy === "light-dark") return layered(emitLightDark(source, opts), layer);
-  const css = emitBlocks(source, opts, (theme) => declarations(theme, opts)) + reducedMotion(source, opts);
+  const css =
+    emitBlocks(source, opts, (theme) => declarations(theme, opts), (theme) => context(theme, opts).name) +
+    reducedMotion(source, opts);
   return layered(css, layer);
 }
 
@@ -725,6 +767,14 @@ function bridgeDeclarations(theme, opts) {
     } else {
       out.push([bs, ctx.emitted(path) ? `var(${ctx.name(path)})` : t.css(ctx), t.type]);
     }
+  }
+  // `map` adds or replaces entries: a token path, or a literal value.
+  for (const [bs, target] of Object.entries(opts.map ?? {})) {
+    const t = theme.get(target);
+    const value = !t ? String(target) : ctx.emitted(target) ? `var(${ctx.name(target)})` : t.css(ctx);
+    const at = out.findIndex(([n]) => n === bs);
+    if (at === -1) out.push([bs, value, t?.type ?? "literal"]);
+    else out[at] = [bs, value, t?.type ?? "literal"];
   }
   return out;
 }
@@ -797,11 +847,14 @@ function bridgeComponents(p) {
 /**
  * Bootstrap 5.3 driven by the tokens: sets `--bs-*` from them, and (unless
  * components is false) re-wires the primary components. `variables` limits it
- * to the listed `--bs-*` names. Load it after Bootstrap's CSS; it is never
- * layered, because Bootstrap's own rules are not.
+ * to the listed `--bs-*` names; `map` adds or replaces entries with a token
+ * path or a literal. Load it after Bootstrap's CSS; it is never layered,
+ * because Bootstrap's own rules are not.
  */
 export function emitBootstrapBridge(source, opts = {}) {
-  const vars = emitBlocks(source, { ...opts, colorScheme: false }, (theme) => bridgeDeclarations(theme, opts));
+  // Always the whole bridge: a page has no "base bridge" to compare with, so
+  // emit: "changes" does not apply here.
+  const vars = emitBlocks(source, { ...opts, colorScheme: false, emit: "all" }, (theme) => bridgeDeclarations(theme, opts));
   return opts.components === false ? vars : `${vars}\n${bridgeComponents(opts.prefix ?? DEFAULT_PREFIX)}`;
 }
 
@@ -869,7 +922,12 @@ export function treeFromFlat(flat) {
     let node = tree;
     for (const part of parts.slice(0, -1)) node = node[part] ??= {};
     const leaf = parts.at(-1);
-    const token = { $value: flat[path] };
+    // { value, css } carries CSS-only text (clamp(), %) beside the portable value.
+    const given = flat[path];
+    const token =
+      given && typeof given === "object" && typeof given.css === "string" && "value" in given
+        ? { $value: given.value, $extensions: { [EXT]: { css: given.css } } }
+        : { $value: given };
     if (paths.some((other) => other.startsWith(`${path}.`))) (node[leaf] ??= {}).$root = token;
     else node[leaf] = { ...(node[leaf] ?? {}), ...token };
   }
@@ -946,6 +1004,8 @@ export function catalog(source, opts = {}) {
       id,
       label: skin.label ?? id,
       description: skin.description ?? "",
+      // true when the Jekyll theme ships this skin, so `theme_skin: <id>` works there.
+      jekyll: Boolean(skin.jekyll),
       light: swatches(l),
       dark: swatches(d),
       contrast: { light: checkContrast(l), dark: checkContrast(d) },
@@ -959,6 +1019,21 @@ export function catalog(source, opts = {}) {
     categories: [...categories.values()],
     skins,
   };
+}
+
+/**
+ * Would this one override build? Returns { ok: true, css } with the value as it
+ * would be written, or { ok: false, error } in words a form can show.
+ */
+export function validateOverride(source, path, value, opts = {}) {
+  try {
+    const base = resolveTheme(source, { skin: opts.skin, mode: opts.mode });
+    if (!base.has(path)) return { ok: false, error: `there is no token named ${path}` };
+    const theme = resolveTheme(source, { skin: opts.skin, mode: opts.mode, tokens: treeFromFlat({ [path]: value }) });
+    return { ok: true, css: literal(theme.get(path)) };
+  } catch (err) {
+    return { ok: false, error: String(err.message ?? err).replace(`${path}: `, "") };
+  }
 }
 
 // Builds a skin from the handful of colours a person actually chooses. This is

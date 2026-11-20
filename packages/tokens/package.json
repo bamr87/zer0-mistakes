@@ -1,6 +1,6 @@
 {
   "name": "@bamr87/zer0-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "The zer0-mistakes design tokens in the W3C Design Tokens format, and a dependency-free builder that turns them into CSS custom properties, a Bootstrap bridge, a Tailwind theme and JSON for any platform.",
   "license": "MIT",
@@ -14,7 +14,10 @@
   "main": "lib/index.mjs",
   "types": "lib/index.d.ts",
   "exports": {
-    ".": { "types": "./lib/index.d.ts", "default": "./lib/index.mjs" },
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.mjs"
+    },
     "./node": "./scripts/node.mjs",
     "./source": "./dist/source.json",
     "./catalog": "./dist/catalog.json",
@@ -26,11 +29,19 @@
     "./compat/*": "./dist/compat/*",
     "./dtcg/*": "./dist/dtcg/*"
   },
-  "files": ["lib", "scripts", "src", "dist", "README.md"],
+  "files": [
+    "lib",
+    "scripts",
+    "src",
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "test": "node --test test/"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

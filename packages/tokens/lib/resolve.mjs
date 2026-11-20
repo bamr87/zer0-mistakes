@@ -100,7 +100,7 @@ function parseDimension(v, path) {
   if (v === 0 || v === "0") return { value: 0, unit: "rem" };
   const m = typeof v === "string" && /^(-?\d*\.?\d+)(px|rem)$/.exec(v.trim());
   if (m) return { value: parseFloat(m[1]), unit: m[2] };
-  throw new Error(`${path}: not a dimension: ${JSON.stringify(v)} (use px or rem, or a "css" extension)`);
+  throw new Error(`${path}: not a dimension: ${JSON.stringify(v)}. Use px or rem; for clamp() or % give { "value": "3rem", "css": "clamp(…)" }`);
 }
 
 function parseDuration(v, path) {
@@ -204,18 +204,29 @@ export function resolveAll(flat) {
       case "color": return parseColor(v);
       case "dimension": return parseDimension(v, path);
       case "duration": return parseDuration(v, path);
-      case "number":
-        if (typeof v !== "number") throw new Error(`${path}: number expected`);
-        return v;
+      // Text is accepted where it reads unambiguously, because overrides often
+      // arrive as strings from a form or a flat map.
+      case "number": {
+        const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v;
+        if (typeof n !== "number" || Number.isNaN(n)) throw new Error(`${path}: number expected, got ${JSON.stringify(v)}`);
+        return n;
+      }
       case "fontWeight": {
-        const n = typeof v === "number" ? v : WEIGHTS[v];
+        const n = typeof v === "number" ? v : WEIGHTS[v] ?? Number(v);
         if (!(n >= 1 && n <= 1000)) throw new Error(`${path}: bad fontWeight ${JSON.stringify(v)}`);
         return n;
       }
-      case "fontFamily": return Array.isArray(v) ? v : [v];
-      case "cubicBezier":
-        if (!Array.isArray(v) || v.length !== 4) throw new Error(`${path}: cubicBezier needs four numbers`);
-        return v;
+      case "fontFamily":
+        if (Array.isArray(v)) return v;
+        if (typeof v !== "string" || !v.trim()) throw new Error(`${path}: a font family or a list of them expected`);
+        return v.split(",").map((f) => f.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+      case "cubicBezier": {
+        const list = Array.isArray(v) ? v : String(v).replace(/^cubic-bezier\(|\)$/g, "").split(",").map(Number);
+        if (list.length !== 4 || list.some((n) => typeof n !== "number" || Number.isNaN(n))) {
+          throw new Error(`${path}: cubicBezier needs four numbers`);
+        }
+        return list;
+      }
       case "shadow":
         return (Array.isArray(v) ? v : [v]).map((l) => ({
           color: sub(l.color, "color", path),

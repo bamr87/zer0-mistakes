@@ -1,4 +1,4 @@
-/*! zer0-tokens v0.1.0 | bootstrap-bridge.css | sha256:64af23c87485074c718a1e69bb2c2fc1cc4b0205cac5a191de541de481250035 | generated: change the token source, not this file */
+/*! zer0-tokens v0.2.0 | bootstrap-bridge.css | sha256:64af23c87485074c718a1e69bb2c2fc1cc4b0205cac5a191de541de481250035 | generated: change the token source, not this file */
 :root, [data-theme="light"], [data-bs-theme="light"] {
   --bs-primary: var(--zer0-color-primary);
   --bs-primary-rgb: var(--zer0-color-primary-rgb);

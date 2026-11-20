@@ -168,3 +168,45 @@ test("--strict-literals also counts colour functions written with numbers", () =
   assert.match(strict.stderr, /a\.css:1 colour literal rgba\(0, 0, 0, 0\.35\)/);
   assert.ok(!strict.stderr.includes("primary-rgb"));
 });
+
+test("one config can give each output its own options, and the bridge can map extra variables", () => {
+  const cwd = repo();
+  mkdirSync(join(cwd, "design"));
+  const color = (hex) => ({ $value: hex });
+  writeFileSync(
+    join(cwd, "design/night.tokens.json"),
+    // bg equals the base dark value on purpose: a stated token is written even so.
+    JSON.stringify({ color: { primary: color("#a855f7"), bg: color("#212529"), accent: color("#22d3ee"), "on-primary": color("#000") } }),
+  );
+  writeFileSync(
+    join(cwd, "zer0.design.json"),
+    JSON.stringify({
+      skin: { id: "night", dark: "design/night.tokens.json" },
+      modes: ["dark"], layer: false, colorScheme: false, emit: "changes",
+      bootstrap: { components: false, variables: ["--bs-primary", "--bs-body-bg"], map: { "--bs-code-color": "color.accent", "--bs-heading-color": "#ffffff" } },
+      outputs: { css: "assets/site-tokens.css", bootstrap: { file: "assets/site-bridge.css", literal: true } },
+    }),
+  );
+  const built = run(cwd, "build");
+  assert.equal(built.status, 0, built.stderr);
+  const names = (file) => [...readFileSync(join(cwd, file), "utf8").matchAll(/^\s*(--[\w-]+): (.+);$/gm)].map((m) => [m[1], m[2]]);
+  const tokens = new Map(names("assets/site-tokens.css"));
+  assert.equal(tokens.get("--zer0-color-bg"), "#212529", "stated tokens are written even when they equal the base");
+  assert.ok(!tokens.has("--zer0-color-ink"), "tokens the site does not state or change are left to the theme");
+  assert.deepEqual(names("assets/site-bridge.css"), [
+    ["--bs-primary", "#a855f7"],
+    ["--bs-body-bg", "#212529"],
+    ["--bs-code-color", "#22d3ee"],
+    ["--bs-heading-color", "#ffffff"],
+  ]);
+  assert.match(readFileSync(join(cwd, "assets/site-bridge.css"), "utf8"), /\| assets\/site-bridge\.css \|/);
+  assert.equal(run(cwd, "build", "--check").status, 0);
+});
+
+test("unknown keys inside bootstrap, contrast or an output are errors too", () => {
+  const cwd = repo();
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify({ bootstrap: { componets: false }, outputs: { css: { file: "t.css", emitt: "changes" } } }));
+  const res = run(cwd, "build");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /bootstrap\.componets, outputs\.css\.emitt/);
+});

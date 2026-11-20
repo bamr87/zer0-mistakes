@@ -7,6 +7,8 @@ export interface Skin {
   id?: string;
   label?: string;
   description?: string;
+  /** True for the skins the Jekyll theme ships. */
+  jekyll?: boolean;
   /** Shared sets applied before the skin's own tokens, e.g. ["tint"]. */
   extends?: string[];
   light?: TokenTree;
@@ -67,6 +69,8 @@ export interface EmitOptions extends Omit<ThemeOptions, "mode"> {
   components?: boolean;
   /** Bootstrap bridge only: emit just these `--bs-*` variables. */
   variables?: string[];
+  /** Bootstrap bridge only: add or replace entries, `--bs-x` -> a token path or a literal value. */
+  map?: Record<string, string>;
   /** "changes" emits only what differs from the reference theme. Default "all". */
   emit?: "all" | "changes";
   /** With emit "changes": the skin the page already has. Default: the bare base. */
@@ -82,6 +86,8 @@ export interface CatalogToken {
 }
 export interface CatalogSkin {
   id: string; label: string; description: string;
+  /** True when the Jekyll theme ships this skin. */
+  jekyll: boolean;
   light: Record<string, string>; dark: Record<string, string>;
   contrast: { light: ContrastResult[]; dark: ContrastResult[] };
 }
@@ -124,6 +130,9 @@ export function flatValues(theme: Theme, opts?: EmitOptions): Record<string, { n
 export function treeFromFlat(flat: Record<string, unknown>): TokenTree;
 export function checkContrast(theme: Theme, min?: number): ContrastResult[];
 export function catalog(source: Source, opts?: EmitOptions): Catalog;
+export function validateOverride(
+  source: Source, path: string, value: unknown, opts?: Pick<ThemeOptions, "skin" | "mode">,
+): { ok: true; css: string } | { ok: false; error: string };
 
 export function skinFromRecipe(recipe: SkinRecipe): Skin;
 export function dtcgColor(value: string | Rgba): { colorSpace: "srgb"; components: number[]; alpha?: number; hex: string };

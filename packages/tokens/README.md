@@ -17,7 +17,7 @@ Pick the row that fits. Every file in `dist/` is ready to use as it is.
 | Bootstrap 5.3 | Also load `dist/bootstrap-bridge.css` after Bootstrap. It sets `--bs-*` from the tokens. |
 | Tailwind 4 | Import `dist/tailwind.css` after the token CSS. Not yet adopted by a real consumer. |
 | A build that reads JSON | `dist/tokens.json` (every theme, computed values) or `dist/dtcg/<skin>.<mode>.tokens.json` (standard format, no aliases). |
-| A UI that edits themes | Import `dist/zer0-tokens.mjs` with `dist/source.json`, and read `dist/catalog.json`. |
+| A UI that edits themes | Import `dist/zer0-tokens.mjs` (types in `zer0-tokens.d.mts`) with `dist/source.json`, and read `dist/catalog.json`. `validateOverride` checks one value as a person types it; each catalogue skin says whether the Jekyll theme ships it (`jekyll`). |
 | The fleet prefix | `dist/fleet-tokens.css` is the same source as `--fleet-*`, stamped `fleet-tokens vX.Y.Z`. |
 
 The command-line tool lives beside this package:
@@ -64,14 +64,16 @@ At runtime the mode is `data-theme` (or Bootstrap's `data-bs-theme`) and the ski
 | `defaultMode` | `auto` follows the system; `light` or `dark` makes that mode the root. |
 | `prefix` | The custom-property prefix. |
 | `layer` | Cascade layer name, default `zer0.tokens`. Use `false` when the file must outrank unlayered CSS such as the theme's own stylesheet. |
-| `tokens`, `darkTokens` | Overrides as a flat `"path": value` map, a token tree, or a path to a token file. |
-| `emit` | `"all"` (default) writes every token. `"changes"` writes only what differs from the bare base, or from the skin named by `against`. |
+| `tokens`, `darkTokens` | Overrides as a flat `"path": value` map, a token tree, or a path to a token file. In a flat map a value can be plain text (`"8px"`, `"#0e304f"`, `"Inter, sans-serif"`, `"2000"`), or `{ "value": "4rem", "css": "clamp(2.5rem, 5vw + 1rem, 4rem)" }` when the CSS text is something a plain value cannot express. |
+| `emit` | `"all"` (default) writes every token. `"changes"` writes what your own skin file and overrides state, plus anything else that differs from the bare base, or from the skin named by `against`. |
 | `against` | With `emit: "changes"`: the skin the page already has, for example the one the Jekyll theme applies. |
-| `literal` | `true` prints every value in full, never as a `var()` reference. |
+| `literal` | `true` prints every value in full, never as a `var()` reference. With `emit: "changes"` this also writes the tokens derived from the ones you changed, because nothing else links them. |
 | `colorScheme` | `false` leaves out the `color-scheme` declarations. |
-| `bootstrap` | Narrows the bridge: `{ "components": false, "variables": ["--bs-primary", "--bs-link-color"] }`. |
+| `bootstrap` | Shapes the bridge: `{ "components": false, "variables": ["--bs-primary", "--bs-link-color"], "map": { "--bs-code-color": "color.accent", "--bs-heading-color": "#ffffff" } }`. `variables` limits it to those names; `map` adds or replaces entries with a token path or a literal. The bridge is always written whole: `emit` does not apply to it. |
 | `contrast` | `{ "accept": ["on-primary on primary", "dark link on bg"] }` records pairs you have accepted, so `check` reports them without failing. |
-| `outputs` | `css`, `bootstrap`, `tailwind`, `json`, `dtcg`, each with the file to write. |
+| `outputs` | `css`, `bootstrap`, `tailwind`, `json`, `dtcg`, each with the file to write. An output can be an object instead, `{ "file": "…", "literal": true }`, to override `emit`, `against`, `literal`, `colorScheme`, `layer` or `prefix` for that one file. |
+
+A key the tool does not know is an error, so an older tool cannot quietly ignore a newer config.
 
 ### On a site that already uses the Jekyll theme
 
@@ -90,6 +92,7 @@ The theme's stylesheet declares every token already, so a site's own file should
 ```
 
 - `layer: false`, because the theme's stylesheet is unlayered and a layered file would lose to it.
+- `against` names the skin the page has. The dark block is then also written under `[data-theme-skin="…"][data-bs-theme="dark"]`, the selector the theme's own skin uses, so your dark values are the ones that apply.
 - Do not name the output `zer0-tokens.css` in a path the theme might ship one day: a site file at a theme path shadows the theme's.
 - The theme's `_includes/core/tokens-inline.html` turns `_config.yml` `theme_color` into tokens. `main`, `blue` and `purple` are emitted only when no palette skin is active, under a selector with higher specificity than `:root`, where they win over a generated file for primary, link and accent. `secondary`, `red`, `yellow`, `green` and `teal` are emitted under every skin, as the secondary, danger, warning, success and info tokens. Remove a key from `_config.yml` when the token file should decide that value.
 - The theme declares its tokens on `<html>` only. A token of yours that aliases a theme token (`"$value": "{color.link}"`) is written as `var(--zer0-color-link)` and computed there, so a dark section on a light page would inherit the light value. Build with `"literal": true` on a theme site, so each mode's value is written in full.

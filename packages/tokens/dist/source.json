@@ -1,6 +1,6 @@
 {
   "name": "zer0-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "base": {
     "neutral": {
       "$type": "color",
@@ -1216,6 +1216,7 @@
     "air": {
       "label": "Air",
       "description": "Steel blue",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1310,6 +1311,7 @@
     "aqua": {
       "label": "Aqua",
       "description": "Cyan and teal",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1404,6 +1406,7 @@
     "dirt": {
       "label": "Dirt",
       "description": "Earthy gold and brown",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1509,6 +1512,7 @@
     "neon": {
       "label": "Neon",
       "description": "Electric purple and blue",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1603,6 +1607,7 @@
     "mint": {
       "label": "Mint",
       "description": "Forest green",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1697,6 +1702,7 @@
     "plum": {
       "label": "Plum",
       "description": "Deep violet",
+      "jekyll": true,
       "extends": [
         "tint"
       ],
@@ -1791,6 +1797,7 @@
     "sunrise": {
       "label": "Sunrise",
       "description": "Warm terracotta and orange",
+      "jekyll": true,
       "extends": [
         "tint"
       ],

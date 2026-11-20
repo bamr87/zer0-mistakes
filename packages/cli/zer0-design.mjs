@@ -55,13 +55,26 @@ const CONFIG_KEYS = [
   "emit", "against", "literal", "colorScheme", "bootstrap", "contrast", "outputs",
 ];
 
+const BRIDGE_KEYS = ["components", "variables", "map", "literal"];
+// An output is a file path, or { "file": …, plus any of these to override the config for that one file }.
+const OUTPUT_KEYS = ["file", "emit", "against", "literal", "colorScheme", "layer", "prefix", ...BRIDGE_KEYS];
+
 /** Turn a config file into the options the emitters take. */
 function loadConfig(file) {
   if (!existsSync(file)) fail(`no ${file} here. Run: zer0-design init`);
   const config = readJson(file);
   // A key this version does not know would be silently ignored, and the build
   // would quietly differ from what the config asks for.
-  const unknown = Object.keys(config).filter((k) => !CONFIG_KEYS.includes(k));
+  const unknown = [
+    ...Object.keys(config).filter((k) => !CONFIG_KEYS.includes(k)),
+    ...Object.keys(config.bootstrap ?? {}).filter((k) => !BRIDGE_KEYS.includes(k)).map((k) => `bootstrap.${k}`),
+    ...Object.keys(config.contrast ?? {}).filter((k) => k !== "accept").map((k) => `contrast.${k}`),
+    ...Object.entries(config.outputs ?? {}).flatMap(([kind, spec]) =>
+      spec && typeof spec === "object"
+        ? Object.keys(spec).filter((k) => !OUTPUT_KEYS.includes(k)).map((k) => `outputs.${kind}.${k}`)
+        : [],
+    ),
+  ];
   if (unknown.length) {
     fail(`${file} has ${unknown.length === 1 ? "a key" : "keys"} this version does not know: ${unknown.join(", ")}. ` +
       `Known keys: ${CONFIG_KEYS.slice(1).join(", ")}. Is this zer0-design older than the config?`);
@@ -94,7 +107,7 @@ function loadConfig(file) {
 const OUTPUTS = {
   css: { file: "zer0-tokens.css", build: (source, o) => emitCss(source, o) },
   // "bootstrap": { "components": false, "variables": ["--bs-primary", …] } in the config narrows the bridge.
-  bootstrap: { file: "bootstrap-bridge.css", build: (source, o, c) => emitBootstrapBridge(source, { ...o, ...(c.bootstrap ?? {}) }) },
+  bootstrap: { file: "bootstrap-bridge.css", build: (source, o, c) => emitBootstrapBridge(source, { ...(c.bootstrap ?? {}), ...o }) },
   tailwind: { file: "tailwind.css", build: (source, o) => emitTailwind(source, o) },
   json: {
     file: "tokens.json",
@@ -154,10 +167,14 @@ function build() {
   for (const [kind, target] of Object.entries(outputs)) {
     const output = OUTPUTS[kind];
     if (!output) fail(`unknown output "${kind}" (have: ${Object.keys(OUTPUTS).join(", ")})`);
-    const dest = resolve(baseDir, target);
-    const body = output.build(source, options, config);
+    const { file: path, ...overrides } = typeof target === "string" ? { file: target } : target;
+    if (!path) fail(`output "${kind}" needs a file`);
+    const dest = resolve(baseDir, path);
+    const body = output.build(source, { ...options, ...overrides }, config);
+    // Name the file as the repo sees it, not as a path that climbs out of the config's folder.
+    const fromCwd = relative(process.cwd(), dest);
     const stamped = /\.(css|js|mjs)$/.test(dest)
-      ? stamp(body, { version: source.version, file: relative(baseDir, dest) })
+      ? stamp(body, { version: source.version, file: fromCwd.startsWith("..") ? relative(baseDir, dest) : fromCwd })
       : body;
     if (checkOnly) {
       if (!existsSync(dest) || readFileSync(dest, "utf8") !== stamped) stale.push(relative(process.cwd(), dest));
@@ -167,7 +184,8 @@ function build() {
     console.log(`wrote ${relative(process.cwd(), dest)}`);
   }
   if (checkOnly) {
-    for (const rel of stale) console.error(`✗ ${rel} is out of date: run zer0-design build`);
+    const again = file === CONFIG ? "zer0-design build" : `zer0-design build --config ${file}`;
+    for (const rel of stale) console.error(`✗ ${rel} is out of date: run ${again}`);
     if (stale.length) process.exit(1);
     console.log("built files are current");
     return;

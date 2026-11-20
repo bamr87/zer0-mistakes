@@ -1,14 +1,14 @@
 {
   "name": "zer0-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": {
-    "source.json": "ae219358480c3212d530bff6912c014ac10b1f24a5187ef8079d70f243a93790",
-    "zer0-tokens.css": "c6db738f19fdcfc8551f8f4c0d89a23e53f4241fa47c410f4b602cedaaba107a",
-    "fleet-tokens.css": "d6bf50746a53da2a618865424889bc6a51b94b2b9b6c43aa1603fe1dcd266e9a",
-    "bootstrap-bridge.css": "b4279d485e88662074b2f0acdd3ba0544066dcaccf50c4e9c04462810cd1cbb2",
-    "tailwind.css": "886bda5d5ac75b9fd79826a6774208e4fbb71f26627ccd8f6216c533fe92a53b",
-    "compat/zer0-ui-tokens.css": "009f30dd742f75bfb57aba50f232f5a6c9d212593991760d3cc63b788bc12f9f",
-    "compat/zer0-cms-tokens.css": "07fe0c5d33d667b42bfe81b388542a5255cf00e1483764f311705ae0ed631a24",
+    "source.json": "193e488474f76c1e4302c62fec6f01ae98e53006f2d86bec2c8906a0f67d2ae6",
+    "zer0-tokens.css": "433371e8e2b7e24e728ce6d71c10613bc2272586c15212ae98b1d139510f7cc8",
+    "fleet-tokens.css": "80fa63d90250c05c5e0ad104d79319b4d9d957d6eb3f51876cddeaa88a3d9e65",
+    "bootstrap-bridge.css": "04a765b228eced01e4fb5d64a58696398ea550b7ccd9659f6e9f7b348b788d1a",
+    "tailwind.css": "3a29970f6810cda00f377740c024558b6775e5506d944b29a9cb6d71f3ee68c3",
+    "compat/zer0-ui-tokens.css": "5bf1ee77e7e3af0f1c0c759338c8ce52f0b04fb2378073f9b2e2a67e56167b63",
+    "compat/zer0-cms-tokens.css": "54861565e11861f685b9d506b21a568b6a2059a93a69a9b4416513e54ab1547a",
     "dtcg/base.light.tokens.json": "397f3896a25d226a1646eb3fbe589645d6867409a98fe364a53ba173c4ecc798",
     "dtcg/base.dark.tokens.json": "0d7b1762bd953378532ab3351d8cddf18fc3843981a7e3aedb73b63f6a921e56",
     "dtcg/air.light.tokens.json": "b0689b8bfc35ff5431302ee21b1b91e12d950ecdcba9f82b9926b3c8066602be",
@@ -29,9 +29,10 @@
     "dtcg/primer.dark.tokens.json": "b69c0b7f9a491da2881a7d0fa214ffecf424cc8c2a49274754f702b049ba343e",
     "dtcg/bashos.light.tokens.json": "e1f06df22d9e40af7a9b80ae8cf871568f3c4d8d7527c699f312e25bc95b3d26",
     "dtcg/bashos.dark.tokens.json": "73fe8711fd7f9543210e64ada94444791c2bbc42fd7cfe54b2a5ef68b9bcb806",
-    "tokens.json": "0f799ef1e80e0bf8522192bb3de7c16530c6300fe236b49802410944015a891e",
-    "catalog.json": "df60a42f94cd99a2c42866de7f27da85dfaba92415499dc9104c9d947fb7b2bb",
-    "zer0-tokens.mjs": "bd87df614812ce2847bb0c16bd137feee3918e047a0cc192f31c5b2f96b2cd0b",
-    "zer0-tokens.d.ts": "c9bbabb29c32858fb10fc5986557eed872a0311e44001fc352e470119eae9563"
+    "tokens.json": "7ee1de33b02c3f1043e2c63454942d35550c42f68e7b0e614afec08b0b1eee9c",
+    "catalog.json": "934c8bc02e9c6e80d08a7b44519e311a6cdac8b8f684dfaefacf68378b4e0262",
+    "zer0-tokens.mjs": "64b3be8c23170f76e708cf62cb95ae3c143125b3b07ac461d50ac51cddb753a7",
+    "zer0-tokens.d.mts": "2deed53fb97e93c789569f34fb868b0b7112b8edc15a7ad32d394dab50374523",
+    "zer0-tokens.d.ts": "2deed53fb97e93c789569f34fb868b0b7112b8edc15a7ad32d394dab50374523"
   }
 }

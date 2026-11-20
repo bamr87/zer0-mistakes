@@ -27,6 +27,7 @@ export function loadSource(dir = join(PACKAGE_DIR, "src")) {
     skins: mapValues(manifest.skins, (s) => ({
       label: s.label,
       description: s.description,
+      ...(s.jekyll ? { jekyll: true } : {}),
       ...(s.extends ? { extends: s.extends } : {}),
       ...(s.light ? { light: read(s.light) } : {}),
       ...(s.dark ? { dark: read(s.dark) } : {}),
@@ -89,7 +90,10 @@ export function buildAll(source) {
     .map((m) => readFileSync(join(PACKAGE_DIR, "lib", m), "utf8").replace(/^import\s[\s\S]*?from\s+"\.\/[\w-]+\.mjs";\n/gm, ""))
     .join("\n");
   files["zer0-tokens.mjs"] = css("zer0-tokens.mjs", bundle);
-  files["zer0-tokens.d.ts"] = readFileSync(join(PACKAGE_DIR, "lib", "index.d.ts"), "utf8");
+  // The same types twice: `.d.mts` is the name TypeScript pairs with `.mjs`.
+  const types = readFileSync(join(PACKAGE_DIR, "lib", "index.d.ts"), "utf8");
+  files["zer0-tokens.d.mts"] = types;
+  files["zer0-tokens.d.ts"] = types;
 
   const sums = Object.fromEntries(Object.entries(files).map(([f, c]) => [f, sha256(c)]));
   files["manifest.json"] = JSON.stringify({ name: source.name, version, files: sums }, null, 2) + "\n";

@@ -1,4 +1,4 @@
-/*! zer0-tokens v0.1.0 | compat/zer0-ui-tokens.css | sha256:62780a63674c41ac66f169f1ece96f6f17d07340d1834ae3c2f70359a698e7e9 | generated: change the token source, not this file */
+/*! zer0-tokens v0.2.0 | compat/zer0-ui-tokens.css | sha256:62780a63674c41ac66f169f1ece96f6f17d07340d1834ae3c2f70359a698e7e9 | generated: change the token source, not this file */
 @layer zer0-tokens {
   :root, [data-theme="light"], [data-bs-theme="light"] {
     color-scheme: light;

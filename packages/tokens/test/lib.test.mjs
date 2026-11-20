@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   flatten, mergeSets, resolveAll, resolveTheme, emitCss, declarations, treeFromFlat, skinFromRecipe,
-  checkContrast, parseColor, mix, contrast, colorToCss, catalog, emitDtcg,
+  checkContrast, parseColor, mix, contrast, colorToCss, catalog, emitDtcg, validateOverride,
 } from "../lib/index.mjs";
 import { loadSource, stamp, readStamp, buildAll } from "../scripts/node.mjs";
 import { parseCss, collect } from "./helpers.mjs";
@@ -163,4 +163,46 @@ test("a block that restates a token also restates the tokens built from it", () 
   const dark = collect(blocks, (b) => b.at.length === 0 && b.selector.startsWith('[data-theme="dark"]'));
   assert.equal(dark.get("--zer0-color-wash"), "color-mix(in srgb, var(--zer0-color-ink) 10%, var(--zer0-color-bg))");
   assert.ok(!dark.has("--zer0-color-ink"), "an unchanged token with no changed dependency is not restated");
+});
+
+test("overrides typed into a form are read as text where that is unambiguous", () => {
+  const source = loadSource();
+  const tokens = treeFromFlat({
+    "layer.modal": "2000",
+    "font.sans": 'Inter, "Segoe UI", sans-serif',
+    "motion.ease.standard": "cubic-bezier(0.3, 0, 0, 1)",
+    "text.h1": { value: "4rem", css: "clamp(2.5rem, 5vw + 1rem, 4rem)" },
+    "radius.circle": { value: "9999px", css: "50%" },
+  });
+  const d = new Map(declarations(resolveTheme(source, { tokens })).map(([n, v]) => [n, v]));
+  assert.equal(d.get("--zer0-layer-modal"), "2000");
+  assert.equal(d.get("--zer0-font-sans"), 'Inter, "Segoe UI", sans-serif');
+  assert.equal(d.get("--zer0-motion-ease-standard"), "cubic-bezier(0.3, 0, 0, 1)");
+  assert.equal(d.get("--zer0-text-h1"), "clamp(2.5rem, 5vw + 1rem, 4rem)");
+});
+
+test("one override can be validated on its own, with an error a form can show", () => {
+  const source = loadSource();
+  assert.deepEqual(validateOverride(source, "color.primary", "#0e304f"), { ok: true, css: "#0e304f" });
+  assert.equal(validateOverride(source, "space.3", "12px").css, "12px");
+  assert.match(validateOverride(source, "space.3", "wide").error, /not a dimension/);
+  assert.match(validateOverride(source, "color.primary", "blurple").error, /not a colour/);
+  assert.match(validateOverride(source, "color.nope", "#fff").error, /no token named color\.nope/);
+});
+
+test("on a page that already has a skin, dark values outrank that skin's own dark rules", () => {
+  const css = emitCss(loadSource(), {
+    skin: "aqua", against: "aqua", emit: "changes", layer: false, colorScheme: false,
+    darkTokens: treeFromFlat({ "color.link": "#ffd166" }),
+  });
+  const dark = parseCss(css).find((b) => b.at.length === 0 && b.decls.get("--zer0-color-link") === "#ffd166");
+  assert.ok(dark, "the dark link override is written");
+  assert.match(dark.selector, /\[data-theme-skin="aqua"\]\[data-bs-theme="dark"\]/);
+});
+
+test("the catalogue says which skins the Jekyll theme ships", () => {
+  const skins = Object.fromEntries(catalog(loadSource()).skins.map((s) => [s.id, s.jekyll]));
+  assert.equal(skins.aqua, true);
+  assert.equal(skins.primer, false);
+  assert.equal(skins.bashos, false);
 });
