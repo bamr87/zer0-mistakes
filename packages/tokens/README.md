@@ -75,6 +75,8 @@ At runtime the mode is `data-theme` (or Bootstrap's `data-bs-theme`) and the ski
 
 A key the tool does not know is an error, so an older tool cannot quietly ignore a newer config.
 
+A token of your own has no type to inherit, so say one. In a token file, set `$type` on the token or its group. In the flat map, write `"bash.band.start": { "type": "color", "value": "#10294a" }`.
+
 ### On a site that already uses the Jekyll theme
 
 The theme's stylesheet declares every token already, so a site's own file should carry only what the site changes:
@@ -122,6 +124,14 @@ Every generated stylesheet and script starts with one line naming the kit, the v
 ```
 
 `zer0-design check` reads it back. A file edited after it was generated is a fork, and the check says so. To change a value, change `src/` (or your own `zer0.design.json`) and build again.
+
+The format is one first line: `/*! <kit> v<major.minor.patch> | <file> | sha256:<hex> | <note> */`, where the checksum covers everything after that line and the kit name starts with `zer0-` or `fleet-`. Another kit can write the same stamp and `check` will verify it; the app shell's `fleet-shell` files do. `stamp` and `readStamp` are exported from `scripts/node.mjs`.
+
+### Known limits
+
+- With no skin, the base palette fails WCAG AA for text on the primary fill (3.98:1) and for the dark-mode link (3.94:1). These are the theme's values; the theme always renders under a skin.
+- Muted text on a raised, brand-tinted surface is between 4.0:1 and 4.45:1 in light mode in the base and in all seven palette skins, just under AA. `check` does not test that pair yet. Use full ink on raised surfaces.
+- There is no gradient token type and no scrim token.
 
 ## Library
 

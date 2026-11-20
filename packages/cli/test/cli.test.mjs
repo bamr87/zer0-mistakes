@@ -210,3 +210,33 @@ test("unknown keys inside bootstrap, contrast or an output are errors too", () =
   assert.equal(res.status, 1);
   assert.match(res.stderr, /bootstrap\.componets, outputs\.css\.emitt/);
 });
+
+test("a site adds a token of its own in the flat map by saying its type; a mistake reads as one line", () => {
+  const cwd = repo();
+  const config = {
+    skin: "aqua", against: "aqua", emit: "changes", layer: false, colorScheme: false,
+    tokens: { "bash.band.start": { type: "color", value: "#10294a" }, "radius.xl": "1rem" },
+    outputs: { css: "t.css" },
+  };
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify(config));
+  assert.equal(run(cwd, "build").status, 0);
+  assert.match(readFileSync(join(cwd, "t.css"), "utf8"), /--zer0-bash-band-start: #10294a;/);
+
+  config.tokens = { "bash.band.start": "#10294a" };
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify(config));
+  const res = run(cwd, "build");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /^zer0-design: bash\.band\.start: no \$type/);
+  assert.ok(!res.stderr.includes("    at "), "no stack trace");
+});
+
+test("--literals scans several folders", () => {
+  const cwd = repo();
+  mkdirSync(join(cwd, "a"));
+  mkdirSync(join(cwd, "b"));
+  writeFileSync(join(cwd, "a/x.css"), ".a { color: var(--zer0-color-ink); }\n");
+  writeFileSync(join(cwd, "b/y.css"), ".b { color: #123456; }\n");
+  const res = run(cwd, "check", "--literals", "a,b");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /y\.css:1 colour literal #123456/);
+});

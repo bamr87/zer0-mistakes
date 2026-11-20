@@ -47,7 +47,22 @@ function tree(value, baseDir) {
   if (typeof value === "string") return readJson(resolve(baseDir, value));
   const flat = Object.keys(value).some((k) => k.includes(".")) ||
     Object.values(value).every((v) => typeof v !== "object" || v === null);
-  return flat ? treeFromFlat(value) : value;
+  if (!flat) return value;
+  // A token of the site's own has no type to inherit, so a flat entry may say
+  // one: "bash.band.start": { "type": "color", "value": "#10294a" }.
+  const typed = {};
+  const plain = {};
+  for (const [path, v] of Object.entries(value)) {
+    if (v && typeof v === "object" && typeof v.type === "string" && "value" in v) typed[path] = v;
+    else plain[path] = v;
+  }
+  const out = treeFromFlat({ ...plain, ...Object.fromEntries(Object.entries(typed).map(([p, v]) => [p, v.value])) });
+  for (const [path, v] of Object.entries(typed)) {
+    let node = out;
+    for (const part of path.split(".")) node = node[part];
+    (node.$root ?? node).$type = v.type;
+  }
+  return out;
 }
 
 const CONFIG_KEYS = [
@@ -272,7 +287,8 @@ function check() {
   // 3. Colour literals belong in token files only.
   if (literals) {
     const hexColor = /#(?:[0-9a-fA-F]{3,4}){1,2}\b/g;
-    for (const file of walk(literals)) {
+    // --literals takes one folder or several, comma-separated.
+    for (const file of literals.split(",").filter(Boolean).flatMap((dir) => walk(dir))) {
       if (![".css", ".scss"].includes(extname(file))) continue;
       const rel = relative(process.cwd(), file);
       const text = readFileSync(file, "utf8");
@@ -311,4 +327,9 @@ if (!command || command === "--help" || command === "-h" || !commands[command]) 
   console.log(readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1, 13).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"));
   process.exit(command && !["--help", "-h"].includes(command) ? 1 : 0);
 }
-commands[command]();
+try {
+  commands[command]();
+} catch (err) {
+  // A mistake in a config or a token file is the user's to fix: say what, not where in this tool.
+  fail(err.message ?? String(err));
+}
