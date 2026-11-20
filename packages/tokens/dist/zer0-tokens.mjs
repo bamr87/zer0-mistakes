@@ -1,4 +1,4 @@
-/*! zer0-tokens v0.1.0 | zer0-tokens.mjs | sha256:8efc4dc59c620283aa6590241c0827f076dcc36c1bdb2d000914758fbae7483b | generated: change the token source, not this file */
+/*! zer0-tokens v0.1.0 | zer0-tokens.mjs | sha256:ad811638402a87e60387e877f54a8b9163697e47a63f00908fee5ed45a7a1da3 | generated: change the token source, not this file */
 // Colour maths for the token builder: parsing, CSS output, mixing and WCAG
 // contrast. Pure functions, no Node APIs, so the same file runs in a browser
 // (the zer0-CMS design workspace previews edits with it).
@@ -496,12 +496,16 @@ function context(theme, opts) {
   const prefix = opts.prefix ?? DEFAULT_PREFIX;
   const names = opts.names ?? {};
   const head = prefix ? `--${prefix}-` : "--";
+  const declared = (path) => {
+    const t = theme.get(path);
+    return Boolean(t) && !t.private && (!opts.only || names[path] !== undefined);
+  };
   return {
     name: (path) => (names[path] !== undefined ? `--${names[path]}` : `${head}${path.replaceAll(".", "-")}`),
-    emitted: (path) => {
-      const t = theme.get(path);
-      return Boolean(t) && !t.private && (!opts.only || names[path] !== undefined);
-    },
+    declared,
+    // `literal` prints every reference as its value, for a file that must not
+    // follow whatever else on the page redefines a token.
+    emitted: opts.literal ? () => false : declared,
   };
 }
 
@@ -513,7 +517,7 @@ export function declarations(theme, opts = {}) {
   const companions = opts.rgb ?? !opts.only;
   const out = [];
   for (const t of theme.values()) {
-    if (!ctx.emitted(t.path)) continue;
+    if (!ctx.declared(t.path)) continue;
     const name = ctx.name(t.path);
     out.push([name, t.css(ctx), t.type]);
     if (companions && t.rgb && t.type === "color") out.push([`${name}-rgb`, rgbTriplet(t.value), "rgb"]);
@@ -554,14 +558,28 @@ function emitBlocks(source, opts, declsFor) {
   const scheme = opts.colorScheme === false ? () => [] : (mode) => [`  color-scheme: ${mode};`];
   const themeFor = (skin, mode) =>
     resolveTheme(source, { skin, mode, tokens: opts.tokens, darkTokens: opts.darkTokens });
+  // emit: "changes" keeps only what differs from a reference theme (the bare
+  // base, or the skin named by `against`). A site that already loads the
+  // theme's stylesheet then declares its own values and nothing else.
+  const changesOnly = opts.emit === "changes";
+  const reference = new Map();
+  const declsOf = (skin, mode) => {
+    const decls = declsFor(themeFor(skin, mode));
+    if (!changesOnly) return decls;
+    if (!reference.has(mode)) {
+      reference.set(mode, toMap(declsFor(resolveTheme(source, { skin: opts.against ?? null, mode }))));
+    }
+    const ref = reference.get(mode);
+    return decls.filter(([n, v]) => ref.get(n) !== v);
+  };
 
-  const a = declsFor(themeFor(opts.skin, first));
+  const a = declsOf(opts.skin, first);
   const aMap = toMap(a);
   let css = block(second ? `:root, ${modeSelectors(first)}` : ":root", a, scheme(first));
 
   let bDiff = [];
   if (second) {
-    bDiff = diff(declsFor(themeFor(opts.skin, second)), aMap);
+    bDiff = diff(declsOf(opts.skin, second), aMap);
     css += block(modeSelectors(second), bDiff, scheme(second));
   }
   const bMap = toMap(bDiff);
@@ -569,7 +587,7 @@ function emitBlocks(source, opts, declsFor) {
 
   const skinIds = opts.skins === "all" ? Object.keys(source.skins ?? {}) : opts.skins ?? [];
   for (const id of skinIds) {
-    const sa = declsFor(themeFor(id, first));
+    const sa = declsOf(id, first);
     const saDiff = diff(sa, aMap);
     css += block(skinSelectors(id, first, false), saDiff);
     if (!second) continue;
@@ -580,7 +598,7 @@ function emitBlocks(source, opts, declsFor) {
     const saMap = toMap(saDiff);
     const sameElement = new Map([...aMap, ...bMap, ...saMap]);
     const descendant = new Map([...aMap, ...saMap, ...bMap]);
-    const sbDiff = declsFor(themeFor(id, second)).filter(
+    const sbDiff = declsOf(id, second).filter(
       ([n, v]) => sameElement.get(n) !== v || descendant.get(n) !== v,
     );
     css += block(skinSelectors(id, second, true), sbDiff);
@@ -592,6 +610,7 @@ function emitBlocks(source, opts, declsFor) {
 }
 
 function reducedMotion(source, opts) {
+  if (opts.emit === "changes") return "";
   const theme = resolveTheme(source, { skin: opts.skin, tokens: opts.tokens });
   const ctx = context(theme, opts);
   const decls = [...theme.values()]
@@ -610,7 +629,9 @@ const layered = (css, layer) => (layer ? `@layer ${layer} {\n${indent(css)}}\n` 
  * data-theme-skin: a list of ids, or "all"), modes, defaultMode
  * ("auto" | "light" | "dark"), layer (cascade layer name, or false), tokens and
  * darkTokens (overrides), names + only (rename, and emit only renamed tokens),
- * strategy ("attribute" | "light-dark").
+ * strategy ("attribute" | "light-dark"), emit ("all" | "changes") with against
+ * (the skin to compare with), literal (print values, never references),
+ * colorScheme (false omits the color-scheme declarations).
  */
 export function emitCss(source, opts = {}) {
   const layer = opts.layer === undefined ? "zer0.tokens" : opts.layer;
@@ -670,9 +691,10 @@ const BRIDGE = [
 function bridgeDeclarations(theme, opts) {
   const ctx = context(theme, opts);
   const out = [];
+  const wanted = opts.variables ? new Set(opts.variables) : null;
   for (const [bs, path, form] of BRIDGE) {
     const t = theme.get(path);
-    if (!t) continue;
+    if (!t || (wanted && !wanted.has(bs))) continue;
     if (form === "rgb") {
       out.push([bs, t.rgb && ctx.emitted(path) ? `var(${ctx.name(path)}-rgb)` : rgbTriplet(t.value), "rgb"]);
     } else {
@@ -749,8 +771,9 @@ function bridgeComponents(p) {
 
 /**
  * Bootstrap 5.3 driven by the tokens: sets `--bs-*` from them, and (unless
- * components is false) re-wires the primary components. Load it after
- * Bootstrap's CSS; it is never layered, because Bootstrap's own rules are not.
+ * components is false) re-wires the primary components. `variables` limits it
+ * to the listed `--bs-*` names. Load it after Bootstrap's CSS; it is never
+ * layered, because Bootstrap's own rules are not.
  */
 export function emitBootstrapBridge(source, opts = {}) {
   const vars = emitBlocks(source, { ...opts, colorScheme: false }, (theme) => bridgeDeclarations(theme, opts));

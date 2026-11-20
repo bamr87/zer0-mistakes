@@ -4,9 +4,11 @@
 //
 //   zer0-design init                      write a starter zer0.design.json
 //   zer0-design build [--config f]        build this repo's token files from its config
+//                     [--check]           write nothing; exit 1 if the files are out of date
 //   zer0-design vendor <dir> [files…]     copy stamped, ready-made files into <dir>
-//   zer0-design check [paths…]            verify stamps, the config's contrast, and
-//                                         (with --literals <dir>) stray colour literals
+//   zer0-design check [paths…]            verify stamps, the config's contrast (skip with
+//                                         --no-contrast), and stray colour literals with
+//                                         --literals <dir> [--allow a,b]
 //   zer0-design skins                     list the built-in skins
 //
 // The command is `zer0-design`, not `zer0`: zer0-CMS already owns `zer0 doctor`.
@@ -69,13 +71,18 @@ function loadConfig(file) {
       layer: config.layer,
       tokens: tree(config.tokens, baseDir),
       darkTokens: tree(config.darkTokens, baseDir),
+      emit: config.emit,
+      against: config.against,
+      literal: config.literal,
+      colorScheme: config.colorScheme,
     },
   };
 }
 
 const OUTPUTS = {
   css: { file: "zer0-tokens.css", build: (source, o) => emitCss(source, o) },
-  bootstrap: { file: "bootstrap-bridge.css", build: (source, o) => emitBootstrapBridge(source, o) },
+  // "bootstrap": { "components": false, "variables": ["--bs-primary", …] } in the config narrows the bridge.
+  bootstrap: { file: "bootstrap-bridge.css", build: (source, o, c) => emitBootstrapBridge(source, { ...o, ...(c.bootstrap ?? {}) }) },
   tailwind: { file: "tailwind.css", build: (source, o) => emitTailwind(source, o) },
   json: {
     file: "tokens.json",
@@ -94,10 +101,19 @@ const OUTPUTS = {
   },
 };
 
-function contrastReport(source, options) {
+/**
+ * Contrast for the repo's own theme. A pair listed under "contrast": { "accept": [...] }
+ * in the config, as "on-primary on primary" or "dark on-primary on primary", is
+ * reported as accepted instead of failing.
+ */
+function contrastReport(source, options, config = {}) {
+  const accept = new Set(config.contrast?.accept ?? []);
   const rows = [];
   for (const mode of options.modes ?? ["light", "dark"]) {
-    for (const pair of checkContrast(resolveTheme(source, { ...options, mode }))) rows.push({ mode, ...pair });
+    for (const pair of checkContrast(resolveTheme(source, { ...options, mode }))) {
+      const accepted = !pair.pass && (accept.has(pair.id) || accept.has(`${mode} ${pair.id}`));
+      rows.push({ mode, ...pair, accepted });
+    }
   }
   return rows;
 }
@@ -110,7 +126,7 @@ function init() {
     defaultMode: "auto",
     prefix: "zer0",
     tokens: {},
-    outputs: { css: "assets/css/zer0-tokens.css" },
+    outputs: { css: "assets/css/site-tokens.css" },
   };
   writeFileSync(CONFIG, JSON.stringify(starter, null, 2) + "\n");
   console.log(`wrote ${CONFIG}. Edit it, then run: zer0-design build`);
@@ -118,21 +134,33 @@ function init() {
 
 function build() {
   const file = flag("config") ?? CONFIG;
+  const checkOnly = args.includes("--check");
   const { config, baseDir, options } = loadConfig(file);
   const source = loadSource();
-  const outputs = config.outputs ?? { css: OUTPUTS.css.file };
+  const outputs = config.outputs ?? { css: "site-tokens.css" };
+  const stale = [];
   for (const [kind, target] of Object.entries(outputs)) {
     const output = OUTPUTS[kind];
     if (!output) fail(`unknown output "${kind}" (have: ${Object.keys(OUTPUTS).join(", ")})`);
     const dest = resolve(baseDir, target);
-    const body = output.build(source, options);
+    const body = output.build(source, options, config);
     const stamped = /\.(css|js|mjs)$/.test(dest)
       ? stamp(body, { version: source.version, file: relative(baseDir, dest) })
       : body;
+    if (checkOnly) {
+      if (!existsSync(dest) || readFileSync(dest, "utf8") !== stamped) stale.push(relative(process.cwd(), dest));
+      continue;
+    }
     writeFile(dest, stamped);
     console.log(`wrote ${relative(process.cwd(), dest)}`);
   }
-  const failing = contrastReport(source, options).filter((r) => !r.pass);
+  if (checkOnly) {
+    for (const rel of stale) console.error(`✗ ${rel} is out of date: run zer0-design build`);
+    if (stale.length) process.exit(1);
+    console.log("built files are current");
+    return;
+  }
+  const failing = contrastReport(source, options, config).filter((r) => !r.pass && !r.accepted);
   for (const r of failing) console.warn(`contrast: ${r.mode} ${r.id} is ${r.ratio}:1, below ${r.min}:1`);
   if (failing.length && args.includes("--strict")) process.exit(1);
 }
@@ -171,6 +199,8 @@ const walk = (path, out = []) => {
 function check() {
   const literals = flag("literals");
   const allow = (flag("allow") ?? "").split(",").filter(Boolean);
+  const skipContrast = args.includes("--no-contrast");
+  if (skipContrast) args.splice(args.indexOf("--no-contrast"), 1);
   let problems = 0;
   const problem = (message) => {
     problems++;
@@ -199,10 +229,11 @@ function check() {
   }
 
   // 2. This repo's own theme stays readable.
-  if (existsSync(CONFIG)) {
-    const { options } = loadConfig(CONFIG);
-    for (const r of contrastReport(loadSource(), options)) {
-      if (!r.pass) problem(`contrast: ${r.mode} ${r.id} is ${r.ratio}:1, below ${r.min}:1`);
+  if (existsSync(CONFIG) && !skipContrast) {
+    const { config, options } = loadConfig(CONFIG);
+    for (const r of contrastReport(loadSource(), options, config)) {
+      if (r.accepted) console.log(`~ contrast: ${r.mode} ${r.id} is ${r.ratio}:1 (accepted in ${CONFIG})`);
+      else if (!r.pass) problem(`contrast: ${r.mode} ${r.id} is ${r.ratio}:1, below ${r.min}:1`);
     }
   }
 

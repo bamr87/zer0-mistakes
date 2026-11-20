@@ -31,7 +31,7 @@
     "dtcg/bashos.dark.tokens.json": "73fe8711fd7f9543210e64ada94444791c2bbc42fd7cfe54b2a5ef68b9bcb806",
     "tokens.json": "0f799ef1e80e0bf8522192bb3de7c16530c6300fe236b49802410944015a891e",
     "catalog.json": "df60a42f94cd99a2c42866de7f27da85dfaba92415499dc9104c9d947fb7b2bb",
-    "zer0-tokens.mjs": "31a649c0b08b2bb3a605a5371bd46dcdc7056614875d2038fd3f9ae1065802f1",
-    "zer0-tokens.d.ts": "d3fce711cc84ef8b4c80f0c6b88123e91b6c1f43bdd75f6b2a49bf1e3f1cf5c3"
+    "zer0-tokens.mjs": "133c141bff2b2f1bd56253a63caa166b0d09c47c4edf8fbc471f6ce54b6e5732",
+    "zer0-tokens.d.ts": "c9bbabb29c32858fb10fc5986557eed872a0311e44001fc352e470119eae9563"
   }
 }

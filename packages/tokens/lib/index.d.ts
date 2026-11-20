@@ -65,6 +65,14 @@ export interface EmitOptions extends Omit<ThemeOptions, "mode"> {
   rgb?: boolean;
   /** Bootstrap bridge only: also re-wire the primary components. Default true. */
   components?: boolean;
+  /** Bootstrap bridge only: emit just these `--bs-*` variables. */
+  variables?: string[];
+  /** "changes" emits only what differs from the reference theme. Default "all". */
+  emit?: "all" | "changes";
+  /** With emit "changes": the skin the page already has. Default: the bare base. */
+  against?: string | null;
+  /** Print every reference as its value instead of var(). */
+  literal?: boolean;
 }
 
 export interface ContrastResult { id: string; fg: string; bg: string; ratio: number; min: number; pass: boolean }

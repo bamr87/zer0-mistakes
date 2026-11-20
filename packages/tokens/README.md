@@ -25,8 +25,10 @@ The command-line tool lives beside this package:
 ```bash
 node packages/cli/zer0-design.mjs init                 # write a starter zer0.design.json
 node packages/cli/zer0-design.mjs build                # build this repo's token files
+node packages/cli/zer0-design.mjs build --check        # exit 1 if they are out of date
 node packages/cli/zer0-design.mjs vendor vendor/zer0 zer0-tokens.css source.json
 node packages/cli/zer0-design.mjs check                # forks, contrast, and --literals <dir>
+node packages/cli/zer0-design.mjs check --no-contrast  # stamps only
 node packages/cli/zer0-design.mjs skins                # list the built-in skins
 ```
 
@@ -49,7 +51,7 @@ At runtime the mode is `data-theme` (or Bootstrap's `data-bs-theme`) and the ski
   "prefix": "zer0",
   "tokens": { "radius": "8px", "color.accent": "#f0a742" },
   "darkTokens": { "color.bg": "#0b0a1e" },
-  "outputs": { "css": "assets/css/zer0-tokens.css", "bootstrap": "assets/css/bootstrap-bridge.css" }
+  "outputs": { "css": "assets/css/site-tokens.css", "bootstrap": "assets/css/bootstrap-bridge.css" }
 }
 ```
 
@@ -62,7 +64,34 @@ At runtime the mode is `data-theme` (or Bootstrap's `data-bs-theme`) and the ski
 | `prefix` | The custom-property prefix. |
 | `layer` | Cascade layer name, default `zer0.tokens`. Use `false` when the file must outrank unlayered CSS such as the theme's own stylesheet. |
 | `tokens`, `darkTokens` | Overrides as a flat `"path": value` map, a token tree, or a path to a token file. |
+| `emit` | `"all"` (default) writes every token. `"changes"` writes only what differs from the bare base, or from the skin named by `against`. |
+| `against` | With `emit: "changes"`: the skin the page already has, for example the one the Jekyll theme applies. |
+| `literal` | `true` prints every value in full, never as a `var()` reference. |
+| `colorScheme` | `false` leaves out the `color-scheme` declarations. |
+| `bootstrap` | Narrows the bridge: `{ "components": false, "variables": ["--bs-primary", "--bs-link-color"] }`. |
+| `contrast` | `{ "accept": ["on-primary on primary", "dark link on bg"] }` records pairs you have accepted, so `check` reports them without failing. |
 | `outputs` | `css`, `bootstrap`, `tailwind`, `json`, `dtcg`, each with the file to write. |
+
+### On a site that already uses the Jekyll theme
+
+The theme's stylesheet declares every token already, so a site's own file should carry only what the site changes:
+
+```json
+{
+  "skin": "aqua",
+  "against": "aqua",
+  "emit": "changes",
+  "layer": false,
+  "colorScheme": false,
+  "tokens": "design/site.tokens.json",
+  "outputs": { "css": "assets/css/site-tokens.css" }
+}
+```
+
+- `layer: false`, because the theme's stylesheet is unlayered and a layered file would lose to it.
+- Do not name the output `zer0-tokens.css` in a path the theme might ship one day: a site file at a theme path shadows the theme's.
+- The theme's `_includes/core/tokens-inline.html` emits `theme_color.main`, `blue` and `purple` from `_config.yml` under a selector with higher specificity than `:root`. While those three keys are set and no palette skin is active, they win over a generated file for primary, link and accent. Remove the keys from `_config.yml` when the token file should decide.
+- The Bootstrap bridge repaints Bootstrap's own components. On a site already styled against Bootstrap's defaults, adopt it variable by variable with `bootstrap.variables`, and compare before and after.
 
 ## What the source adds to the standard format
 

@@ -38,7 +38,7 @@ test("check calls an edited generated file a fork", () => {
   const cwd = repo();
   run(cwd, "init");
   run(cwd, "build");
-  const file = join(cwd, "assets/css/zer0-tokens.css");
+  const file = join(cwd, "assets/css/site-tokens.css");
   writeFileSync(file, readFileSync(file, "utf8").replace("#6fa8dc", "#ff0000"));
   const res = run(cwd, "check");
   assert.equal(res.status, 1);
@@ -87,4 +87,65 @@ test("check --literals finds colours written outside the token files", () => {
   assert.match(res.stderr, /bad\.css:1 colour literal #ff00aa/);
   assert.ok(!res.stderr.includes("ok.css"));
   assert.equal(run(cwd, "check", "--literals", "css", "--allow", "bad.css").status, 0);
+});
+
+test("emit: changes writes only what the site adds on top of the skin the page already has", () => {
+  const cwd = repo();
+  writeFileSync(
+    join(cwd, "site.tokens.json"),
+    JSON.stringify({ bash: { band: { $type: "color", top: { $value: "#10294a" }, bottom: { $value: "#030811" } } }, radius: { xl: { $value: "1rem" } } }),
+  );
+  writeFileSync(
+    join(cwd, "zer0.design.json"),
+    JSON.stringify({ skin: "aqua", against: "aqua", emit: "changes", layer: false, colorScheme: false, tokens: "site.tokens.json", outputs: { css: "site-tokens.css" } }),
+  );
+  const built = run(cwd, "build");
+  assert.equal(built.status, 0, built.stderr);
+  const css = readFileSync(join(cwd, "site-tokens.css"), "utf8");
+  const names = [...css.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]);
+  assert.deepEqual([...new Set(names)].sort(), ["--zer0-bash-band-bottom", "--zer0-bash-band-top", "--zer0-radius-xl"]);
+  assert.ok(!css.includes("color-scheme"));
+});
+
+test("build --check notices a source change that was not rebuilt", () => {
+  const cwd = repo();
+  run(cwd, "init");
+  run(cwd, "build");
+  assert.equal(run(cwd, "build", "--check").status, 0);
+  const file = join(cwd, "zer0.design.json");
+  writeFileSync(file, readFileSync(file, "utf8").replace('"air"', '"mint"'));
+  const res = run(cwd, "build", "--check");
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /out of date/);
+});
+
+test("literal output never references another token, and the bridge can be narrowed", () => {
+  const cwd = repo();
+  writeFileSync(
+    join(cwd, "zer0.design.json"),
+    JSON.stringify({
+      skin: "aqua", modes: ["light"], literal: true,
+      bootstrap: { components: false, variables: ["--bs-primary", "--bs-link-color"] },
+      outputs: { css: "t.css", bootstrap: "b.css" },
+    }),
+  );
+  assert.equal(run(cwd, "build").status, 0);
+  assert.ok(!/var\(/.test(readFileSync(join(cwd, "t.css"), "utf8")));
+  const bridge = readFileSync(join(cwd, "b.css"), "utf8");
+  assert.deepEqual([...bridge.matchAll(/^\s*(--bs-[\w-]+):/gm)].map((m) => m[1]), ["--bs-primary", "--bs-link-color"]);
+  assert.ok(!bridge.includes(".btn-primary"));
+});
+
+test("an accepted contrast pair is reported but does not fail the check", () => {
+  const cwd = repo();
+  const config = { modes: ["light"], outputs: { css: "t.css" } };
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify(config));
+  run(cwd, "build");
+  assert.equal(run(cwd, "check").status, 1, "the bare base fails on-primary contrast");
+  assert.equal(run(cwd, "check", "--no-contrast").status, 0);
+  config.contrast = { accept: ["on-primary on primary", "on-primary on primary-hover", "light on-primary on primary-active"] };
+  writeFileSync(join(cwd, "zer0.design.json"), JSON.stringify(config));
+  const res = run(cwd, "check");
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /accepted in zer0\.design\.json/);
 });
