@@ -2060,6 +2060,20 @@ test_design_token_parity() {
         log_warning "Ruby not available for design-token parity check"
     fi
 
+    # The token package (packages/tokens) has to say what the theme says: its
+    # own tests compare its source with the mirror, the skins and the kit in
+    # studio/, and fail when the committed dist/ is stale.
+    if command -v node &>/dev/null; then
+        if node --test packages/tokens/test/ packages/cli/test/ >/dev/null 2>&1; then
+            log_success "Token package matches the theme and its dist/ is current"
+        else
+            log_error "Token package tests failed (run: node --test packages/tokens/test/ packages/cli/test/)"
+            return 1
+        fi
+    else
+        log_warning "Node not available for the token package tests"
+    fi
+
     return 0
 }
 

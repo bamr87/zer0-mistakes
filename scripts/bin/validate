@@ -370,7 +370,8 @@ required_exclusions = [
   'vendor/bundle/',
   'test/',
   'pages/_notes/_templates/',
-  'studio/'
+  'studio/',
+  'packages/'
 ]
 
 # Normalize trailing slashes so '.obsidian' and '.obsidian/' are treated the same;
