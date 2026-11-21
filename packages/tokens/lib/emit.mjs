@@ -109,16 +109,18 @@ function emitBlocks(source, opts, declsFor, nameFor) {
   // What the caller states itself is always written, even where it happens to
   // equal the reference: its overrides, and a skin given inline. A built-in
   // skin named by id is the reference's business, not the caller's.
-  const stated = (skin) => {
+  // Dark-only statements count in dark mode only.
+  const stated = (skin, mode) => {
     const paths = new Set();
     const add = (tree) => {
       if (tree) for (const path of flatten(tree).keys()) paths.add(path);
     };
+    const dark = mode !== "light";
     add(opts.tokens);
-    add(opts.darkTokens);
+    if (dark) add(opts.darkTokens);
     if (skin && typeof skin === "object") {
       add(skin.light);
-      add(skin.dark);
+      if (dark) add(skin.dark);
     }
     return paths;
   };
@@ -133,7 +135,7 @@ function emitBlocks(source, opts, declsFor, nameFor) {
     const keep = new Set();
     if (nameFor) {
       const name = nameFor(theme);
-      for (const path of stated(skin)) keep.add(name(path)).add(`${name(path)}-rgb`);
+      for (const path of stated(skin, mode)) keep.add(name(path)).add(`${name(path)}-rgb`);
     }
     return decls.filter(([n, v]) => keep.has(n) || ref.get(n) !== v);
   };

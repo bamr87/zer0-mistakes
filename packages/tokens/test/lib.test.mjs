@@ -206,3 +206,14 @@ test("the catalogue says which skins the Jekyll theme ships", () => {
   assert.equal(skins.primer, false);
   assert.equal(skins.bashos, false);
 });
+
+test("with emit: changes, a dark-only override is written in the dark block only", () => {
+  const css = emitCss(loadSource(), {
+    skin: "aqua", against: "aqua", emit: "changes", layer: false, colorScheme: false,
+    darkTokens: treeFromFlat({ "color.bg": "#0b0a1e" }),
+  });
+  const blocks = parseCss(css).filter((b) => b.at.length === 0);
+  const light = blocks.find((b) => b.selector.startsWith(":root"));
+  assert.ok(!light?.decls.has("--zer0-color-bg"), "the light block leaves the page colour to the theme");
+  assert.ok(blocks.some((b) => b.decls.get("--zer0-color-bg") === "#0b0a1e"));
+});
