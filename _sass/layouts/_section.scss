@@ -29,6 +29,14 @@
   max-width: 100%;
 }
 
+.section-card-title-link {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
 .sidebar-nav .nav-link {
   min-width: 0;
 }
