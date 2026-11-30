@@ -976,6 +976,9 @@ feature docs with captured screenshots of both the broken widget and the giscus.
 
 ### Fixed
 
+- **Accessibility: section cards expose one full-title link.** Card thumbnails are
+  decorative and section-card headings retain their complete title while the
+  visual label is clamped to two lines ([#657](https://github.com/bamr87/zer0-mistakes/issues/657)).
 - **Page-feedback no-JS links open the consumer's issue form**
   ([#636](https://github.com/bamr87/zer0-mistakes/issues/636)). The FAB, the
   intro "Improve" link and the 404 report link hard-coded
