@@ -81,6 +81,7 @@ If a component needs a token that doesn't exist yet, propose it in `_sass/tokens
 | `feature-card.html`      | Renders a single entry from `_data/features.yml`.    |
 | `preview-image.html`     | Responsive image with assets-prefix handling; lazy by default, optional `loading`/`fetchpriority`/`decoding` (pass `loading="eager" fetchpriority="high"` for an above-the-fold hero). |
 | `post-type-badge.html`   | Visual badge for post types (featured, opinion, …).  |
+| `tag-label.html`         | Display text for an authored tag: the tag as written, or its label from `_data/tag_labels.yml`. Never `capitalize` a tag (it turns "AI" into "Ai"); slugs for `data-filter`/`id`/`href` stay `tag \| slugify`. |
 
 ### Site chrome (rendered by layouts, not authors)
 
