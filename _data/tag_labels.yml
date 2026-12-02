@@ -1,0 +1,13 @@
+# Display labels for tags — read by _includes/components/tag-label.html.
+#
+# A tag renders exactly as it is written in a post's front matter unless it
+# is listed here. Map a tag (the key, as authored) to the label readers see;
+# filtering and anchors keep using the tag's slug, so a label never changes a
+# URL or a data-filter value.
+#
+#   ai: AI
+#   ci-cd: CI/CD
+#   macos: macOS
+ai: AI
+b2b: B2B
+edge-ai: Edge AI

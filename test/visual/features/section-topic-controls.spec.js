@@ -164,6 +164,72 @@ test.describe('Section topic controls', () => {
     expect(afterReset).toBe(totalCards);
   });
 
+  // Issue #658: topic labels were `{{ subcat | capitalize }}`, and Liquid's
+  // capitalize lowercases everything after the first letter, so "ai" read
+  // "Ai", "b2b" read "B2b" and "edge-ai" read "Edge-ai". A label is now the
+  // tag as authored, or its entry in _data/tag_labels.yml (the demo maps
+  // ai / b2b / edge-ai). The slug used for filtering must not change.
+  test('grid: topic labels come from tag_labels.yml or the tag as authored', async ({ page }) => {
+    await page.goto('/news/technology/');
+
+    const expected = { ai: 'AI', b2b: 'B2B', 'edge-ai': 'Edge AI', manufacturing: 'manufacturing' };
+
+    // The visible label text of a control, excluding its icon and count badge.
+    const labelOf = (loc) =>
+      loc.evaluate((el) =>
+        Array.from(el.childNodes)
+          .filter((n) => n.nodeType === Node.TEXT_NODE || n.classList?.contains('nav-text'))
+          .map((n) => n.textContent)
+          .join('')
+          .trim(),
+      );
+
+    for (const [slug, label] of Object.entries(expected)) {
+      // Filter pills: only the first 8 topics get one, so only assert those present.
+      const pill = page.locator(`.topic-filters button[data-filter="${slug}"]`);
+      if (await pill.count()) {
+        await expect(pill).toHaveText(label, { useInnerText: true });
+      }
+
+      // Desktop sidebar: visible, so innerText also catches a CSS text-transform.
+      const side = page.locator(`.section-sidebar-desktop button[data-filter="${slug}"] .nav-text`);
+      await expect(side).toHaveText(label, { useInnerText: true });
+
+      // Mobile offcanvas lists every topic.
+      const off = page.locator(`#sectionSidebar button[data-filter="${slug}"]`);
+      expect(await labelOf(off), `offcanvas label for ${slug}`).toBe(label);
+    }
+
+    // The mapped acronyms are among the first 8 topics, so their pills exist.
+    for (const slug of ['ai', 'b2b', 'edge-ai']) {
+      await expect(page.locator(`.topic-filters button[data-filter="${slug}"]`)).toHaveCount(1);
+    }
+
+    // Filtering still keys on the slug: the "AI" pill shows only ai-tagged cards.
+    await page.locator('.topic-filters button[data-filter="ai"]').click();
+    const visible = await page.locator('[data-tags]').evaluateAll((els) =>
+      els.filter((el) => el.style.display !== 'none').map((el) => el.dataset.tags),
+    );
+    expect(visible.length).toBeGreaterThan(0);
+    for (const tags of visible) {
+      expect(String(tags).split(' ').filter(Boolean)).toContain('ai');
+    }
+  });
+
+  test('magazine: section headings use the tag label, not capitalize', async ({ page }) => {
+    await page.goto('/news/tutorial/');
+    const sections = await page.locator('section.subcategory-section').evaluateAll((els) =>
+      els.map((el) => ({ id: el.id, heading: el.querySelector('h2').innerText.trim() })),
+    );
+    expect(sections.length).toBeGreaterThan(0);
+    // The demo's tutorial tags are lowercase single words, so each tag equals
+    // its slug and none is in tag_labels.yml: the heading is the tag itself
+    // ("css", where capitalize printed "Css").
+    for (const { id, heading } of sections) {
+      expect(heading, `heading of <section id="${id}">`).toBe(id);
+    }
+  });
+
   test('list sections expose data-tags so their topic buttons can filter', async ({ page }) => {
     await page.goto('/news/business/');
 

@@ -97,7 +97,7 @@
             {% assign subcat_posts = section_posts | where_exp: "post", "post.tags contains subcat" %}
             <a class="nav-link" href="#{{ subcat | slugify }}" data-section="{{ subcat | slugify }}">
               <i class="bi bi-tag me-2" aria-hidden="true"></i>
-              <span class="nav-text">{{ subcat | capitalize }}</span>
+              <span class="nav-text">{% include components/tag-label.html tag=subcat %}</span>
               <span class="badge bg-light text-dark ms-auto">{{ subcat_posts.size }}</span>
             </a>
           {% endfor %}
@@ -112,7 +112,7 @@
             {% if subcat_posts.size > 0 %}
             <button type="button" class="nav-link text-start" data-filter="{{ subcat | slugify }}">
               <i class="bi bi-tag me-2" aria-hidden="true"></i>
-              <span class="nav-text">{{ subcat | capitalize }}</span>
+              <span class="nav-text">{% include components/tag-label.html tag=subcat %}</span>
               <span class="badge bg-light text-dark ms-auto">{{ subcat_posts.size }}</span>
             </button>
             {% endif %}
@@ -178,7 +178,7 @@
       {% for subcat in _linkable_subcats %}
         {% assign subcat_posts = section_posts | where_exp: "post", "post.tags contains subcat" %}
         <a class="nav-link text-body-secondary py-3 border-bottom" href="#{{ subcat | slugify }}" data-bs-dismiss="offcanvas">
-          <i class="bi bi-tag me-2" aria-hidden="true"></i>{{ subcat | capitalize }}
+          <i class="bi bi-tag me-2" aria-hidden="true"></i>{% include components/tag-label.html tag=subcat %}
           <span class="badge bg-light text-dark float-end">{{ subcat_posts.size }}</span>
         </a>
       {% endfor %}
@@ -191,7 +191,7 @@
         {% assign subcat_posts = section_posts | where_exp: "post", "post.tags contains subcat" %}
         {% if subcat_posts.size > 0 %}
         <button type="button" class="nav-link text-start text-body-secondary py-3 border-bottom w-100" data-filter="{{ subcat | slugify }}" data-bs-dismiss="offcanvas">
-          <i class="bi bi-tag me-2" aria-hidden="true"></i>{{ subcat | capitalize }}
+          <i class="bi bi-tag me-2" aria-hidden="true"></i>{% include components/tag-label.html tag=subcat %}
           <span class="badge bg-light text-dark float-end">{{ subcat_posts.size }}</span>
         </button>
         {% endif %}

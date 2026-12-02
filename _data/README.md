@@ -14,6 +14,7 @@ This directory contains YAML data files that power the Zer0-Mistakes Jekyll them
 | `roadmap.yml` | Single source of truth for the project roadmap (drives the README mermaid diagram and the `/roadmap/` Jekyll page) | No |
 | `statistics_config.yml` | Statistics generation config | No |
 | `ui-text.yml` | Multilingual UI text labels | No |
+| `tag_labels.yml` | Display labels for tags (acronyms, product names) on section pages | No |
 | `prerequisites.yml` | Educational prerequisites | No |
 | `posts_organization.yml` | Post section mappings | No |
 | `generate_statistics.rb` | Statistics generator script | No |
@@ -258,6 +259,23 @@ en:
 {% assign ui = site.data.ui-text[site.lang | default: 'en'] %}
 <span>{{ ui.read_more }}</span>
 ```
+
+### `tag_labels.yml`
+
+Display labels for tags, read by `_includes/components/tag-label.html` wherever a section page shows a topic (the filter pills, the desktop sidebar, the mobile offcanvas and the magazine section headings).
+
+A tag renders **exactly as authored** in a post's front matter unless it is listed here. The theme no longer runs tags through Liquid's `capitalize`, which lowercases everything after the first letter (`AI` → "Ai", `ci-cd` → "Ci-cd", `macOS` → "Macos"). Map a tag (the key, as authored) to the label readers should see:
+
+```yaml
+# _data/tag_labels.yml
+ai: AI
+b2b: B2B
+edge-ai: Edge AI
+ci-cd: CI/CD
+macos: macOS
+```
+
+Only the visible text changes: `data-filter`, `id` and `href` values keep using the tag's slug (`tag | slugify`), so filtering and anchors are unaffected. The file is optional; with no entry, a tag such as `manufacturing` reads `manufacturing`.
 
 ---
 
