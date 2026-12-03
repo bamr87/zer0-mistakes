@@ -112,6 +112,36 @@ layout: root
 {% endfor %}
 {% assign sub_categories = sub_categories | sort %}
 
+{% comment %}
+  Topic controls for grid / list sections (the filter pills and the sidebar
+  filter buttons) show the busiest topics first: post count descending, then
+  name ascending. `sub_categories` itself stays alphabetical, because the
+  magazine branch and the sidebar's magazine anchors must iterate the SAME
+  list (the anchor/section-id invariant in section-topic-controls.spec.js).
+  Liquid cannot sort by a computed value, so each key is "<9999 - count>|tag":
+  one ascending string sort gives count-desc with a name-asc tie-break.
+  Caps: front matter `topics_limit`, else `section_topics.pill_limit` in
+  _config.yml, else 8 pills; `section_topics.sidebar_limit`, else 15, in the
+  desktop sidebar. The offcanvas always lists every topic.
+{% endcomment %}
+{% assign ranked_sub_categories = sub_categories %}
+{% if section_style != "magazine" %}
+  {% assign _rank_keys = "" | split: "" %}
+  {% for subcat in sub_categories %}
+    {% assign _rank_n = section_posts | where_exp: "post", "post.tags contains subcat" | size %}
+    {% assign _rank_pad = 9999 | minus: _rank_n %}
+    {% capture _rank_key %}{{ _rank_pad }}|{{ subcat }}{% endcapture %}
+    {% assign _rank_keys = _rank_keys | push: _rank_key %}
+  {% endfor %}
+  {% assign _rank_keys = _rank_keys | sort %}
+  {% assign ranked_sub_categories = "" | split: "" %}
+  {% for _rank_key in _rank_keys %}
+    {% assign _rank_tag = _rank_key | slice: 5, _rank_key.size %}
+    {% assign ranked_sub_categories = ranked_sub_categories | push: _rank_tag %}
+  {% endfor %}
+{% endif %}
+{% assign topic_pill_limit = page.topics_limit | default: site.section_topics.pill_limit | default: 8 | plus: 0 %}
+
 {% comment %} ================================ {% endcomment %}
 {% comment %} SECTION HEADER                   {% endcomment %}
 {% comment %} ================================ {% endcomment %}
@@ -183,6 +213,7 @@ layout: root
       {% include navigation/section-sidebar.html 
          section_posts=section_posts 
          sub_categories=sub_categories 
+         ranked_sub_categories=ranked_sub_categories
          page_title=page.title
          sidebar_id="sectionSidebar"
          section_style=section_style
@@ -410,11 +441,18 @@ layout: root
           <div class="d-flex flex-wrap gap-2 align-items-center">
             <span class="text-muted me-2">Filter:</span>
             <button class="btn btn-primary btn-sm active" data-filter="all">All</button>
-            {% for subcat in sub_categories limit: 8 %}
+            {% for subcat in ranked_sub_categories limit: topic_pill_limit %}
               <button class="btn btn-outline-secondary btn-sm" data-filter="{{ subcat | slugify }}">
                 {{ subcat | capitalize }}
               </button>
             {% endfor %}
+            {% if ranked_sub_categories.size > topic_pill_limit %}
+              {% assign _more_topics = ranked_sub_categories.size | minus: topic_pill_limit %}
+              {%- comment -%} No data-filter: this opens the full topic list, it does not filter. {%- endcomment -%}
+              <button type="button" class="btn btn-link btn-sm topic-filters-more" data-bs-toggle="offcanvas" data-bs-target="#sectionSidebar" aria-controls="sectionSidebar">
+                +{{ _more_topics }} more
+              </button>
+            {% endif %}
           </div>
         </div>
 

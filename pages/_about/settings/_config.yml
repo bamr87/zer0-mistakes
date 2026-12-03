@@ -196,6 +196,15 @@ navigation:
 #     endpoint    : ""           # form POST target; without one a mailto: on site.email is used
 #     heading     : "Stay Updated"
 #     lead        : "Subscribe to get the latest news and updates delivered to your inbox."
+#
+# Section topic controls (section.html, grid / list styles): topics are ranked
+# by post count (busiest first, ties by name); the caps below say how many
+# show. Topics past the pill cap are reached through a "+N more" button that
+# opens the full topic list. A section page can override the pill cap with
+# `topics_limit:` in its front matter. Magazine sections are unaffected.
+# section_topics:
+#   pill_limit    : 8            # filter pills above the cards
+#   sidebar_limit : 15           # topic buttons in the desktop sidebar (the mobile list shows all)
 
 # Newsletter signup (footer) -----------------------------------------------
 # The footer (core/footer.html) renders an email signup form ONLY when a
