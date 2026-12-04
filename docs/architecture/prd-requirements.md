@@ -649,6 +649,59 @@ translations_dir: _data/i18n/
 
 ---
 
+#### Feature 15: **Pinned Posts** 🔴
+
+**Priority**: Low  
+**Target Version**: unscheduled  
+**Catalog**: ZER0-090 (planned) · issue [#597](https://github.com/bamr87/zer0-mistakes/issues/597)  
+**User Stories**:
+
+- As a site owner, I want to keep an announcement or a cornerstone post at the top of my feed without faking its date
+
+**Acceptance Criteria**:
+
+- `pin: true` in a post's front matter sorts it ahead of date order on the home/news feed, section pages and the posts index
+- Pinned posts carry a visible, accessible "Pinned" badge; the order among pinned posts is by date
+- Works on GitHub Pages (Liquid only); RSS/Atom feed order is unchanged
+
+---
+
+#### Feature 16: **Offline-Ready PWA Mode** 🔴
+
+**Priority**: Low  
+**Target Version**: unscheduled  
+**Catalog**: ZER0-091 (planned) · issue [#596](https://github.com/bamr87/zer0-mistakes/issues/596)  
+**User Stories**:
+
+- As a reader, I want pages I have visited to open when I am offline
+- As a site owner, I want my site installable as an app without a build step
+
+**Acceptance Criteria**:
+
+- Opt-in (`pwa.enabled`, default off): a `manifest.webmanifest` built from `_config.yml` (name, icons from the favicon set, theme colour from the skin) and a service worker
+- Cache strategy: network-first for HTML, stale-while-revalidate for theme assets; a branded offline page; the cache is versioned by the theme version
+- No effect on sites that leave it off (byte-identical pages); passes Lighthouse installability
+
+---
+
+#### Feature 17: **llms.txt Generation** 🔴
+
+**Priority**: Medium  
+**Target Version**: unscheduled  
+**Catalog**: ZER0-092 (planned) · issue [#673](https://github.com/bamr87/zer0-mistakes/issues/673)  
+**User Stories**:
+
+- As an AI agent or LLM tool, I want a small Markdown index of a theme site's important pages so I can find them without crawling HTML
+- As a site owner, I want the AI-native theme to publish that index for me
+
+**Acceptance Criteria**:
+
+- `/llms.txt` follows the llms.txt proposal (H1 title, summary, H2 sections of `[title](url): description` links), built by a Liquid template on GitHub Pages
+- Respects `sitemap: false`, `published: false` and an opt-out `llms_txt.enabled`; optional `/llms-full.txt` behind `llms_txt.full` (default off)
+- A test asserts the file exists and every link resolves
+
+---
+
 ## Feature catalog
 
 <!-- markdownlint-disable MD036 MD059 -- generated block (hub governance_lint.py prd-sync) -->
@@ -746,6 +799,9 @@ Every user-facing capability has a stable id in the feature catalog [`_data/feat
 | [ZER0-087](../../_data/features.yml) | Bring-Your-Own AI Provider (Claude or Grok) and Open Site Builder Sessions | shipped | route `/setup/` · route `/docs/features/site-builder/` | TBD |
 | [ZER0-088](../../_data/features.yml) | zer0 studio — the Rails theme workbench | shipped | [link](https://github.com/bamr87/zer0-mistakes/tree/main/studio) · [docs](https://github.com/bamr87/zer0-mistakes/blob/main/studio/README.md) | Feature 13 |
 | [ZER0-089](../../_data/features.yml) | Fleet Assist Page Bridge | shipped | route `/` · [docs](https://github.com/bamr87/bamr87/blob/main/templates/assistant/README.md) | TBD |
+| [ZER0-090](../../_data/features.yml) | Pinned Posts | planned | route `/` · [docs](https://github.com/bamr87/zer0-mistakes/issues/597) | Feature 15 |
+| [ZER0-091](../../_data/features.yml) | Offline-Ready PWA Mode | planned | route `/` · [docs](https://github.com/bamr87/zer0-mistakes/issues/596) | Feature 16 |
+| [ZER0-092](../../_data/features.yml) | llms.txt Generation | planned | route `/llms.txt` · [docs](https://github.com/bamr87/zer0-mistakes/issues/673) | Feature 17 |
 
 **Requirement → feature trace**
 
@@ -762,6 +818,9 @@ Every user-facing capability has a stable id in the feature catalog [`_data/feat
 | Feature 6 | ZER0-016, ZER0-027 |
 | Feature 5 | ZER0-017 |
 | Feature 13 | ZER0-065, ZER0-088 |
+| Feature 15 | ZER0-090 |
+| Feature 16 | ZER0-091 |
+| Feature 17 | ZER0-092 |
 <!-- features:end -->
 <!-- markdownlint-enable MD036 MD059 -->
 
