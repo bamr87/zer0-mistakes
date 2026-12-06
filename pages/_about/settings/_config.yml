@@ -75,9 +75,9 @@ og_image                 : '/assets/images/wizard-on-journey.png'
 name                     : &name "Amr"
 email                    : "amr@zer0-mistakes.com"
 description              : >- # this means to ignore newlines until the next variable
-  "Jekyll and Bootstrap 5 theme for perfectionists.
+  Jekyll and Bootstrap 5 theme for perfectionists.
   Step-by-step instructions to build your blog, portfolio,
-  and documentation site with no mistakes, unless you're a n00b."
+  and documentation site with no mistakes, unless you're a n00b.
 level                    : 'n00b'
 
 ## Maintainer Information----------------------------------------------------------
