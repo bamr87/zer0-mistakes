@@ -2727,3 +2727,46 @@ features:
       - "Context — repo, branch, source, route, page title, base and environment come from site.repository, site.branch and the page (source is page.path, which for a collection document is relative to collections_dir); fleet_assist.broker names another loopback console"
       - "Vendored — the include and the payload come from the bamr87/bamr87 assistant kit (templates/assistant, spec UPS-AST); the hub holds assets/js/fleet-assist.js byte-identical, so scripts/tag-features leaves it untagged"
       - "Validation — test/test_fleet_assist_gate.rb renders the include for every switch and environment and holds the mount to one; fleet-assist.spec.js checks the default-off page and the payload in a browser"
+
+  # ============================================================================
+  # PLANNED (requested, not built — status: planned, UPS-WORK-15)
+  # ============================================================================
+
+  - id: ZER0-090
+    title: "Pinned Posts"
+    description: "Front-matter flag (pin: true) that keeps chosen posts at the top of the home/news feed, section pages and the posts index, ahead of date order, with a visible 'Pinned' badge"
+    implemented: false
+    status: planned
+    prd: ["Feature 15"]
+    version: "0.0.0"
+    link: "/"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/597"
+    tags: [content, posts, layouts, planned]
+    date: 2026-12-04
+    issue: 597
+
+  - id: ZER0-091
+    title: "Offline-Ready PWA Mode"
+    description: "Opt-in web app manifest and service worker so a theme site installs as an app and serves visited pages offline; off by default, GitHub Pages compatible"
+    implemented: false
+    status: planned
+    prd: ["Feature 16"]
+    version: "0.0.0"
+    link: "/"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/596"
+    tags: [pwa, offline, performance, planned]
+    date: 2026-12-04
+    issue: 596
+
+  - id: ZER0-092
+    title: "llms.txt Generation"
+    description: "Liquid-built /llms.txt (and opt-in /llms-full.txt) that indexes the site's important pages with one-line descriptions for LLM tools and IDE agents; Pages-safe, no custom plugin"
+    implemented: false
+    status: planned
+    prd: ["Feature 17"]
+    version: "0.0.0"
+    link: "/llms.txt"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/673"
+    tags: [ai, aieo, seo, agents, planned]
+    date: 2026-12-04
+    issue: 673

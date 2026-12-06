@@ -384,7 +384,7 @@ Complete feature registry for the zer0-mistakes Jekyll theme. All {{ site.data.f
           <br>
           <small class="text-muted">{{ feature.description | escape | truncate: 80 }}</small>
         </td>
-        <td><span class="badge bg-secondary">v{{ feature.version }}</span></td>
+        <td>{% if feature.status == "planned" %}<span class="badge text-bg-warning">planned</span>{% else %}<span class="badge bg-secondary">v{{ feature.version }}</span>{% endif %}</td>
         <td>
           {% for tag in feature.tags limit:3 %}
           <span class="badge bg-light text-dark">{{ tag }}</span>
