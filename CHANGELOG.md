@@ -12,6 +12,26 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.33.0](https://github.com/bamr87/zer0-mistakes/compare/v1.32.0...v1.33.0) (2026-12-08)
+
+
+### Features
+
+* **assist:** let an assistant session see and use this repo's pages ([#651](https://github.com/bamr87/zer0-mistakes/issues/651)) ([a3658e0](https://github.com/bamr87/zer0-mistakes/commit/a3658e079bf3789d5bee84d04222579643ac8828))
+
+
+### Bug Fixes
+
+* **a11y:** title the AI chat panel with an h2 sized as h6 ([178dd89](https://github.com/bamr87/zer0-mistakes/commit/178dd894234a1f640fa966972311f6c263cd2efb))
+* **ci:** bump Playwright to 1.65.1 so it installs on ubuntu-latest (26.04) ([#649](https://github.com/bamr87/zer0-mistakes/issues/649)) ([f90c402](https://github.com/bamr87/zer0-mistakes/commit/f90c40261b4dd37378ff9f67eb09fc444845af02))
+* **config:** drop the literal quotes from site.description; title AGENTS.md with the repo name ([#674](https://github.com/bamr87/zer0-mistakes/issues/674)) ([406a4da](https://github.com/bamr87/zer0-mistakes/commit/406a4da84c660a068bb8cf87f84982595f555cb6))
+* **features:** sync features/README.md count with the registry (92) ([#678](https://github.com/bamr87/zer0-mistakes/issues/678)) ([08901d3](https://github.com/bamr87/zer0-mistakes/commit/08901d3f271ec0ca42fed94a6adce54ba61c6e89))
+* **includes:** link the pagination template from pager pages ([e199c2d](https://github.com/bamr87/zer0-mistakes/commit/e199c2dd96f20db7834f26a3fa2fe9e2683e776b))
+* **page-feedback:** let consumers name the no-JS issue template ([ad06c2c](https://github.com/bamr87/zer0-mistakes/commit/ad06c2cd41a0d815ce2d26d1e6b45e275bcdb3c4))
+* **section:** rank topic pills by post count; configurable caps and +N more ([#665](https://github.com/bamr87/zer0-mistakes/issues/665)) ([0cc7c4d](https://github.com/bamr87/zer0-mistakes/commit/0cc7c4dccb4e0b80f5150d9470db64944153906a))
+* **section:** render topic labels as authored or from _data/tag_labels.yml ([#664](https://github.com/bamr87/zer0-mistakes/issues/664)) ([21b9b05](https://github.com/bamr87/zer0-mistakes/commit/21b9b05d364b83b510ed337b36b5b872390225bc))
+* **tests:** green the nightly tier — Playwright 1.65.1 and mask README prose in skin snapshots ([#653](https://github.com/bamr87/zer0-mistakes/issues/653)) ([97b7076](https://github.com/bamr87/zer0-mistakes/commit/97b7076f511b6e02b0cafb2e700ceb6a996a4284))
+
 ## [1.32.0](https://github.com/bamr87/zer0-mistakes/compare/v1.31.3...v1.32.0) (2026-11-18)
 
 
