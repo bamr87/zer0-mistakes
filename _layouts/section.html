@@ -289,7 +289,7 @@ layout: root
           <section id="{{ subcat | slugify }}" class="subcategory-section mb-5 pb-4 border-bottom scroll-mt-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
               <h2 class="h4 mb-0">
-                <i class="bi bi-tag text-primary me-2" aria-hidden="true"></i>{{ subcat | capitalize }}
+                <i class="bi bi-tag text-primary me-2" aria-hidden="true"></i>{% include components/tag-label.html tag=subcat %}
               </h2>
               {% if _tags_linkable %}
               <a href="{{ tags_base | relative_url }}#{{ subcat | slugify }}" class="btn btn-outline-secondary btn-sm">
@@ -412,7 +412,7 @@ layout: root
             <button class="btn btn-primary btn-sm active" data-filter="all">All</button>
             {% for subcat in sub_categories limit: 8 %}
               <button class="btn btn-outline-secondary btn-sm" data-filter="{{ subcat | slugify }}">
-                {{ subcat | capitalize }}
+                {% include components/tag-label.html tag=subcat %}
               </button>
             {% endfor %}
           </div>
