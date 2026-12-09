@@ -72,7 +72,8 @@ check_docker_installed_macos() {
 }
 
 check_ruby_macos() {
-    command -v ruby &>/dev/null && [[ "$(ruby -e 'puts RUBY_VERSION')" > "3.0" ]]
+    command -v ruby &>/dev/null &&
+        ruby -e 'exit(Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.0") ? 0 : 1)'
 }
 
 # -------------------------------------------------------------------------

@@ -180,7 +180,7 @@ set +e
     --consumer-path "$FIXTURES_DIR/consumer-gem" \
     --theme-path    "$REPO_ROOT" \
     --mode          gem \
-    --strict 2>&1 >/dev/null
+    --strict >/dev/null 2>&1
 strict_exit=$?
 set -e
 assert_exit_code "gem --strict exits non-zero" "1" "$strict_exit"
@@ -250,7 +250,7 @@ set +e
     --consumer-path "$FIXTURES_DIR/consumer-remote" \
     --theme-path    "$REPO_ROOT" \
     --mode          remote_theme \
-    --strict 2>&1 >/dev/null
+    --strict >/dev/null 2>&1
 remote_strict_exit=$?
 set -e
 assert_exit_code "remote --strict exits non-zero" "1" "$remote_strict_exit"
@@ -280,7 +280,7 @@ BEFORE=$(ls "$TMPDIR_FIX/_layouts/" 2>/dev/null | wc -l)
     --consumer-path "$TMPDIR_FIX" \
     --theme-path    "$REPO_ROOT" \
     --mode          gem \
-    --fix --dry-run 2>&1 >/dev/null || true
+    --fix --dry-run >/dev/null 2>&1 || true
 
 AFTER=$(ls "$TMPDIR_FIX/_layouts/" 2>/dev/null | wc -l)
 rm -rf "$TMPDIR_FIX"
@@ -302,7 +302,7 @@ cp -r "$FIXTURES_DIR/consumer-gem/." "$TMPDIR_FIX/"
     --consumer-path "$TMPDIR_FIX" \
     --theme-path    "$REPO_ROOT" \
     --mode          gem \
-    --fix 2>&1 >/dev/null || true
+    --fix >/dev/null 2>&1 || true
 
 if [[ ! -f "$TMPDIR_FIX/_layouts/default.html" ]]; then
     pass "--fix: deleted IDENTICAL _layouts/default.html"

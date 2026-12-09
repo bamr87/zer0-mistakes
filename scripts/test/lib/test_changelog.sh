@@ -93,7 +93,7 @@ echo -e "\nTesting update_changelog_file..."
 # Each case runs in a throwaway directory; CHANGELOG_FILE is the relative
 # default ("CHANGELOG.md"), so the function operates on the temp copy.
 _changelog_tmp=$(mktemp -d)
-pushd "$_changelog_tmp" >/dev/null
+pushd "$_changelog_tmp" >/dev/null || exit 1
 
 # Case 1: pending [Unreleased] notes are folded into the new entry and the
 # preamble stays at the top of the file.
@@ -161,7 +161,7 @@ _v101_line=$(grep -n '^## \[1.0.1\]' CHANGELOG.md | cut -d: -f1)
 assert_true "[[ -z \"\$(sed -n $((_v101_line - 1))p CHANGELOG.md)\" ]]" "Blank line separates entry from next release block"
 assert_true "[[ -n \"\$(sed -n $((_v101_line - 2))p CHANGELOG.md)\" ]]" "Exactly one blank line (no double spacing)"
 
-popd >/dev/null
+popd >/dev/null || exit 1
 rm -rf "$_changelog_tmp"
 
 echo -e "\n${GREEN}changelog.sh tests complete${NC}"

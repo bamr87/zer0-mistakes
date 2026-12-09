@@ -357,7 +357,7 @@ test_image_alt_text() {
         fi
     else
         # Check source files
-        find . -name "*.md" -o -name "*.html" | xargs grep -l '!\[' | while read -r file; do
+        find . \( -name "*.md" -o -name "*.html" \) -print0 | xargs -0 grep -l '!\[' | while read -r file; do
             # Check markdown images
             if grep '!\[\]' "$file" | head -1 | grep -q .; then
                 log_warning "Markdown images without alt text found in $(basename "$file")"
@@ -376,11 +376,11 @@ test_color_contrast() {
     cd "$TEST_SITE_DIR"
     
     # Basic check for color-related CSS
-    if find . -name "*.css" -o -name "*.scss" -exec grep -l 'color\|background' {} \; | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l 'color\|background' {} \; | head -1 | grep -q .; then
         log_success "Color definitions found in stylesheets"
         
         # Check for potential low-contrast combinations
-        if find . -name "*.css" -o -name "*.scss" -exec grep -l '#fff.*#000\|#000.*#fff\|white.*black\|black.*white' {} \; | head -1 | grep -q .; then
+        if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l '#fff.*#000\|#000.*#fff\|white.*black\|black.*white' {} \; | head -1 | grep -q .; then
             log_success "High contrast color combinations detected"
         else
             log_info "No obvious high-contrast combinations found - manual review recommended"
@@ -398,7 +398,7 @@ test_keyboard_navigation() {
     cd "$TEST_SITE_DIR"
     
     # Check for focus indicators in CSS
-    if find . -name "*.css" -o -name "*.scss" -exec grep -l 'focus\|:focus' {} \; | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l 'focus\|:focus' {} \; | head -1 | grep -q .; then
         log_success "Focus indicators found in stylesheets"
     else
         log_warning "No focus indicators found in stylesheets"
@@ -597,6 +597,42 @@ test_liquid_raw_balance() {
     fi
 }
 
+test_shell_lint() {
+    log_step "Checking shell scripts with ShellCheck (error severity)"
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v shellcheck &>/dev/null; then
+        log_warning "shellcheck not installed - skipping (pip install shellcheck-py)"
+        return 0
+    fi
+
+    # Every tracked shell script: *.sh / *.bash files plus extensionless
+    # files with a sh/bash shebang (scripts/bin/*, scripts/utils/*, ...).
+    local -a shell_files=()
+    local f
+    while IFS= read -r -d '' f; do
+        [[ -f "$f" ]] || continue
+        case "$f" in
+            node_modules/*|vendor/*|*.md) continue ;;
+            *.sh|*.bash) shell_files+=("$f"); continue ;;
+        esac
+        if head -n 1 "$f" 2>/dev/null | grep -qE '^#!.*\b(ba)?sh\b'; then
+            shell_files+=("$f")
+        fi
+    done < <(git ls-files -z)
+
+    local lint_output
+    if lint_output=$(shellcheck -S error -f gcc "${shell_files[@]}" 2>&1); then
+        log_success "ShellCheck clean at error severity (${#shell_files[@]} scripts)"
+        return 0
+    else
+        log_error "ShellCheck errors found"
+        echo "$lint_output"
+        return 1
+    fi
+}
+
 #
 # COMPATIBILITY TESTS
 #
@@ -705,7 +741,7 @@ test_browser_compatibility() {
     cd "$TEST_SITE_DIR"
     
     # Check for modern CSS features that might need fallbacks
-    if find . -name "*.css" -o -name "*.scss" | xargs grep -l 'grid\|flex\|css-variables\|--' 2>/dev/null | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -print0 | xargs -0 grep -l 'grid\|flex\|css-variables\|--' 2>/dev/null | head -1 | grep -q .; then
         log_info "Modern CSS features detected - ensure browser compatibility"
     fi
     
@@ -717,7 +753,7 @@ test_browser_compatibility() {
     fi
     
     # Check for responsive design indicators
-    if find . -name "*.css" -o -name "*.scss" | xargs grep -l 'media.*query\|@media' 2>/dev/null | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -print0 | xargs -0 grep -l 'media.*query\|@media' 2>/dev/null | head -1 | grep -q .; then
         log_success "Responsive design indicators found"
     else
         log_info "No responsive design indicators found"
@@ -914,6 +950,7 @@ run_quality_tests() {
     run_test "Preview Image URLs" "test_preview_image_urls" "content"
     run_test "Frontmatter Schema Validation" "test_frontmatter_lint" "content"
     run_test "Liquid Raw Block Balance" "test_liquid_raw_balance" "content"
+    run_test "Shell Script Lint" "test_shell_lint" "content"
     
     # Compatibility Tests
     log_info "=== COMPATIBILITY TESTS ==="

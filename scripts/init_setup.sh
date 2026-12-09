@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # AI-Powered Self-Healing Jekyll Theme Setup Script
 # Part of the IT-Journey AI Evolution Engine Seed
