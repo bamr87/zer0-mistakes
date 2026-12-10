@@ -290,3 +290,95 @@ test.describe('Section topic controls', () => {
     await expect(page.locator('[data-tags]').first()).toBeAttached();
   });
 });
+
+// Issue #655 (WCAG 4.1.2 / 4.1.3): the topic filters are toggle buttons, but
+// their selection lived only in `.active` and colour classes, and filtering the
+// grid changed card `display` silently. Every [data-filter] control — the grid
+// pills, the desktop sidebar and the offcanvas copies — now carries
+// aria-pressed, kept in sync by the one [data-filter] handler, and a polite
+// status region reports what the filter left on screen.
+test.describe('Section topic filters expose state to assistive tech (#655)', () => {
+  const PAGE = '/news/science/';
+
+  const pressedByFilter = (page) =>
+    page.locator('[data-filter]').evaluateAll((els) =>
+      els.map((el) => ({ filter: el.dataset.filter, pressed: el.getAttribute('aria-pressed') })),
+    );
+
+  const visibleCards = (page) =>
+    page.locator('[data-tags]').evaluateAll((els) => els.filter((el) => el.style.display !== 'none').length);
+
+  test('every filter control has aria-pressed, and only "all" is pressed on load', async ({ page }) => {
+    await page.goto(PAGE);
+    const controls = await pressedByFilter(page);
+    expect(controls.length).toBeGreaterThan(1);
+    for (const { filter, pressed } of controls) {
+      expect(pressed, `aria-pressed on [data-filter="${filter}"]`).toBe(filter === 'all' ? 'true' : 'false');
+    }
+    // The grid pills are real buttons that never submit.
+    const pillTypes = await page
+      .locator('.topic-filters button[data-filter]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('type')));
+    expect(pillTypes.length).toBeGreaterThan(1);
+    expect(new Set(pillTypes)).toEqual(new Set(['button']));
+  });
+
+  test('aria-pressed follows a click across pills, sidebar and offcanvas', async ({ page }) => {
+    await page.goto(PAGE);
+
+    const pill = page.locator('.topic-filters button[data-filter]:not([data-filter="all"])').first();
+    const topic = await pill.getAttribute('data-filter');
+    await pill.click();
+
+    let controls = await pressedByFilter(page);
+    // The topic has a control in more than one group (pill + sidebar + offcanvas).
+    expect(controls.filter((c) => c.filter === topic).length).toBeGreaterThan(1);
+    for (const { filter, pressed } of controls) {
+      expect(pressed, `aria-pressed on [data-filter="${filter}"]`).toBe(filter === topic ? 'true' : 'false');
+    }
+
+    // A sidebar button updates the pills the same way.
+    const sidebarBtn = page
+      .locator(`.section-sidebar-desktop button[data-filter]:not([data-filter="all"]):not([data-filter="${topic}"])`)
+      .first();
+    const other = await sidebarBtn.getAttribute('data-filter');
+    await sidebarBtn.click();
+    controls = await pressedByFilter(page);
+    for (const { filter, pressed } of controls) {
+      expect(pressed, `aria-pressed on [data-filter="${filter}"]`).toBe(filter === other ? 'true' : 'false');
+    }
+    const otherPill = page.locator(`.topic-filters button[data-filter="${other}"]`);
+    if (await otherPill.count()) await expect(otherPill).toHaveAttribute('aria-pressed', 'true');
+    await expect(pill).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('filtering is announced through one polite status region', async ({ page }) => {
+    await page.goto(PAGE);
+
+    const status = page.locator('[data-filter-status]');
+    await expect(status).toHaveCount(1);
+    await expect(status).toHaveAttribute('role', 'status');
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+
+    const total = await page.locator('[data-tags]').count();
+    const pill = page.locator('.topic-filters button[data-filter]:not([data-filter="all"])').first();
+    const label = (await pill.innerText()).trim();
+    await pill.click();
+    const shown = await visibleCards(page);
+    expect(shown).toBeLessThanOrEqual(total);
+    await expect(status).toHaveText(`Showing ${shown} of ${total} ${total === 1 ? 'article' : 'articles'} tagged ${label}`);
+
+    await page.locator('.topic-filters button[data-filter="all"]').click();
+    await expect(status).toHaveText(`Showing all ${total} ${total === 1 ? 'article' : 'articles'}`);
+  });
+});
+
+test.describe('Section topic filters pass axe after filtering (#655)', () => {
+  test('/news/science/ has no WCAG A/AA violations with a topic selected', async ({ page }) => {
+    const AxeBuilder = require('@axe-core/playwright').default;
+    await page.goto('/news/science/');
+    await page.locator('.topic-filters button[data-filter]:not([data-filter="all"])').first().click();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+});
