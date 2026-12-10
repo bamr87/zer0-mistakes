@@ -107,7 +107,7 @@
             </a>
           {% endfor %}
           {% else %}
-          <button type="button" class="nav-link text-start active" data-filter="all">
+          <button type="button" class="nav-link text-start active" data-filter="all" aria-pressed="true">
             <i class="bi bi-grid me-2" aria-hidden="true"></i>
             <span class="nav-text">All Articles</span>
             <span class="badge bg-secondary ms-auto">{{ section_posts.size }}</span>
@@ -115,7 +115,7 @@
           {% for subcat in ranked_sub_categories limit: topic_sidebar_limit %}
             {% assign subcat_posts = section_posts | where_exp: "post", "post.tags contains subcat" %}
             {% if subcat_posts.size > 0 %}
-            <button type="button" class="nav-link text-start" data-filter="{{ subcat | slugify }}">
+            <button type="button" class="nav-link text-start" data-filter="{{ subcat | slugify }}" aria-pressed="false">
               <i class="bi bi-tag me-2" aria-hidden="true"></i>
               <span class="nav-text">{% include components/tag-label.html tag=subcat %}</span>
               <span class="badge bg-light text-dark ms-auto">{{ subcat_posts.size }}</span>
@@ -188,14 +188,14 @@
         </a>
       {% endfor %}
       {% else %}
-      <button type="button" class="nav-link text-start active bg-light py-3 border-bottom w-100" data-filter="all" data-bs-dismiss="offcanvas">
+      <button type="button" class="nav-link text-start active bg-light py-3 border-bottom w-100" data-filter="all" data-bs-dismiss="offcanvas" aria-pressed="true">
         <i class="bi bi-grid me-2" aria-hidden="true"></i>All Articles
         <span class="badge bg-secondary float-end">{{ section_posts.size }}</span>
       </button>
       {% for subcat in ranked_sub_categories %}
         {% assign subcat_posts = section_posts | where_exp: "post", "post.tags contains subcat" %}
         {% if subcat_posts.size > 0 %}
-        <button type="button" class="nav-link text-start text-body-secondary py-3 border-bottom w-100" data-filter="{{ subcat | slugify }}" data-bs-dismiss="offcanvas">
+        <button type="button" class="nav-link text-start text-body-secondary py-3 border-bottom w-100" data-filter="{{ subcat | slugify }}" data-bs-dismiss="offcanvas" aria-pressed="false">
           <i class="bi bi-tag me-2" aria-hidden="true"></i>{% include components/tag-label.html tag=subcat %}
           <span class="badge bg-light text-dark float-end">{{ subcat_posts.size }}</span>
         </button>
