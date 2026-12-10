@@ -30,9 +30,9 @@ The button is injected automatically into every fenced code block — there's no
 ## Overview
 
 - **Automatic Injection**: Buttons added to all code blocks
-- **Clipboard API**: Modern async clipboard access
-- **Visual Feedback**: "Copied!" confirmation
-- **Accessible**: ARIA labels and keyboard support
+- **Clipboard API**: Modern async clipboard access, with an `execCommand('copy')` fallback where `navigator.clipboard` is undefined (an insecure origin or an older browser)
+- **Visual Feedback**: "Copied!" or "Copy failed" confirmation
+- **Accessible**: keyboard support, decorative icons hidden from assistive tech, and the outcome announced through a polite `role="status"` region
 
 ## Implementation
 
@@ -169,9 +169,11 @@ navigator.clipboard.writeText(text)
 
 ### Fallback for Older Browsers
 
+`navigator.clipboard` is `undefined` on an insecure origin (any `http://` host other than `localhost`) and in older browsers, so calling `writeText` on it throws before any `.catch()` can run. The theme's `code-copy.js` checks for it first and falls back to `execCommand('copy')`, the same way `table-copy.js` does; if both fail the button reads **Copy failed**.
+
 ```javascript
 function copyToClipboard(text) {
-  if (navigator.clipboard) {
+  if (navigator.clipboard && window.isSecureContext) {
     return navigator.clipboard.writeText(text);
   }
   
@@ -189,12 +191,13 @@ function copyToClipboard(text) {
 
 ## Accessibility
 
-### ARIA Labels
+### Name and Icons
+
+The button's accessible name is its visible text — **Copy**, **Copied!** or **Copy failed** — so it never carries a static `aria-label` (one would hide the outcome from a screen reader). The `title` stays as its description and tooltip, and every icon is `aria-hidden="true"` in every state.
 
 ```html
-<button aria-label="Copy code to clipboard"
-        title="Copy code to clipboard">
-  Copy
+<button type="button" class="copy" title="Copy code to clipboard">
+  <i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy
 </button>
 ```
 
@@ -213,12 +216,12 @@ pre .copy:focus-visible {
 
 ### Screen Reader Feedback
 
-```javascript
-// Announce copy success
-button.setAttribute('aria-label', 'Copied to clipboard');
-setTimeout(() => {
-  button.setAttribute('aria-label', 'Copy code to clipboard');
-}, 2000);
+A change to a focused button's `aria-label` is not reliably announced, so the outcome goes to one shared, visually hidden live region (WCAG 4.1.3 Status Messages), created on the first copy:
+
+```html
+<div class="visually-hidden" role="status" aria-live="polite" data-code-copy-status>
+  Copied to clipboard
+</div>
 ```
 
 ## Language-Specific
@@ -252,7 +255,7 @@ if (lang) {
 ### Copy Not Working
 
 1. Check browser clipboard permissions
-2. Verify HTTPS (required for Clipboard API)
+2. Verify HTTPS (required for the Clipboard API; over plain HTTP the `execCommand` fallback is used, and some browsers refuse it, which shows **Copy failed**)
 3. Test fallback method
 4. Check for JavaScript errors
 
