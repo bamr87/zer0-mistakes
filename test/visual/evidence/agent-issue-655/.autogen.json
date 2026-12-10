@@ -2,8 +2,8 @@
   "schema": "visual-autogen-manifest/v1",
   "slug": "agent-issue-655",
   "generator": "test/visual/pr-evidence.mjs",
-  "rendered_from": "031a47cdde61a6a925aa33adf8cc9306040fabf8",
+  "rendered_from": "9b0594c2a3efdc825150b3651a4503a994d543e9",
   "base_ref": "origin/main",
   "before_site": true,
-  "generated_at": "2026-12-10T08:26:11+00:00"
+  "generated_at": "2026-12-10T08:34:13+00:00"
 }
