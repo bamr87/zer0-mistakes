@@ -1,5 +1,5 @@
 ---
-lastmod: 2026-04-18T19:30:02.000Z
+lastmod: 2026-12-11T00:00:00.000Z
 title: Sitemap Generation
 description: Automatic XML sitemap and JSON search index generation for search engine discovery and site search.
 preview: /images/previews/sitemap-generation.png
@@ -74,7 +74,7 @@ layout: null
   {% for page in site.pages %}
     {% unless page.sitemap == false %}
     <url>
-      <loc>{{ page.url | absolute_url }}</loc>
+      <loc>{{ page.url | absolute_url | xml_escape }}</loc>
       <lastmod>{{ page.last_modified_at | default: site.time | date_to_xmlschema }}</lastmod>
       <changefreq>{{ page.sitemap.changefreq | default: 'monthly' }}</changefreq>
       <priority>{{ page.sitemap.priority | default: '0.5' }}</priority>
@@ -83,6 +83,8 @@ layout: null
   {% endfor %}
 </urlset>{% endraw %}
 ```
+
+The `xml_escape` filter keeps the file valid when a page URL contains a character such as `&`. The template of `jekyll-sitemap` uses the same filter.
 
 ## JSON Search Index
 
@@ -236,6 +238,8 @@ defaults:
 ### XML Validation
 
 Test at [XML Sitemap Validator](https://www.xml-sitemaps.com/validate-xml-sitemap.html)
+
+To check a local `_site/sitemap.xml` before you deploy, paste it into the [aarrange XML Validator](https://aarrange.com/xml-validator). It shows each syntax error with its line and column, and it runs in the browser.
 
 ### Google Search Console
 
