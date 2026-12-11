@@ -1,5 +1,5 @@
 ---
-lastmod: 2026-06-15T00:00:00.000Z
+lastmod: 2026-12-11T00:00:00.000Z
 title: Code Copy Button
 description: One-click copy functionality for code blocks with visual feedback and clipboard API integration.
 preview: /images/previews/code-copy-button.png
@@ -32,7 +32,7 @@ The button is injected automatically into every fenced code block — there's no
 - **Automatic Injection**: Buttons added to all code blocks
 - **Clipboard API**: Modern async clipboard access, with an `execCommand('copy')` fallback where `navigator.clipboard` is undefined (an insecure origin or an older browser)
 - **Visual Feedback**: "Copied!" or "Copy failed" confirmation
-- **Accessible**: keyboard support, decorative icons hidden from assistive tech, and the outcome announced through a polite `role="status"` region
+- **Accessible**: Keyboard support, decorative icons hidden from assistive tech, and the outcome announced through a polite `role="status"` region
 
 ## Implementation
 
@@ -172,20 +172,29 @@ navigator.clipboard.writeText(text)
 `navigator.clipboard` is `undefined` on an insecure origin (any `http://` host other than `localhost`) and in older browsers, so calling `writeText` on it throws before any `.catch()` can run. The theme's `code-copy.js` checks for it first and falls back to `execCommand('copy')`, the same way `table-copy.js` does; if both fail the button reads **Copy failed**.
 
 ```javascript
-function copyToClipboard(text) {
+function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
     return navigator.clipboard.writeText(text);
   }
-  
-  // Fallback
-  var textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  document.body.appendChild(textarea);
-  textarea.select();
-  document.execCommand('copy');
-  document.body.removeChild(textarea);
-  return Promise.resolve();
+  // Fallback: a hidden, read-only textarea and execCommand('copy'),
+  // whose false return (or a throw) is reported as a failure.
+  return new Promise(function (resolve, reject) {
+    try {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (ok) resolve();
+      else reject(new Error('Copy command failed'));
+    } catch (err) {
+      reject(err);
+    }
+  });
 }
 ```
 

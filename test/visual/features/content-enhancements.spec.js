@@ -110,6 +110,31 @@ test.describe('Code copy button', { tag: '@critical' }, () => {
       await expect(page.getByRole('status').filter({ hasText: /Copied|Copy failed/ })).toHaveCount(1);
       expect(errors).toEqual([]);
     });
+
+    // The failed state, forced: no Clipboard API and execCommand('copy')
+    // returning false. The button must say so, keep its icon decorative, and
+    // announce the failure.
+    test('when every copy path fails the button reads "Copy failed" and announces it', async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => undefined, configurable: true });
+        Document.prototype.execCommand = () => false;
+      });
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await gotoOrSkip(page, DOC);
+
+      const copyBtn = page.locator('button.copy').first();
+      await expect(copyBtn).toBeVisible();
+      await expect(copyBtn.locator('i.bi')).toHaveAttribute('aria-hidden', 'true');
+
+      await copyBtn.click();
+      await expect(copyBtn).toContainText('Copy failed');
+      await expect(copyBtn).not.toHaveClass(/copied/);
+      await expect(copyBtn.locator('i.bi')).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.getByRole('status').filter({ hasText: 'Copy failed' })).toHaveCount(1);
+      expect(errors).toEqual([]);
+    });
   });
 
   test('rouge blocks get header bar and line gutter after JS', async ({ page }) => {
