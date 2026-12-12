@@ -43,6 +43,12 @@ jobs:
   # success). Upstream-dependency drift is NOT this workflow's job: the daily
   # test-latest.yml canary covers that with unpinned deps. Manual dispatches
   # always run.
+  #
+  # The same holds for a RED main: comparing only against the last green run
+  # re-ran one unchanged failing SHA every night (a3658e07 failed eight nights
+  # running, 11/28–12/05, ~20 min each) while the sticky issue already carried
+  # the signal. So skip when HEAD equals the last run that actually tested
+  # (success or failure); a dispatch still re-tests a suspected flake.
   preflight:
     name: Skip if main is unchanged
     runs-on: ubuntu-latest
@@ -52,7 +58,7 @@ jobs:
     outputs:
       go: ${{ steps.check.outputs.go }}
     steps:
-      - name: Compare HEAD with the last green nightly
+      - name: Compare HEAD with the last nightly that tested
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,13 +67,16 @@ jobs:
             echo "manual dispatch — always run."
             echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly-extended.yml/runs?status=success&branch=main&per_page=1" \
-                   --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
-          if [ -n "$last" ] && [ "$last" = "$GITHUB_SHA" ]; then
-            echo "::notice::main unchanged since the last green nightly ($last) — skipping the extended tier."
+          # Last completed run that reached a verdict (cancelled runs tested
+          # nothing). This run is still in progress, so it is not listed.
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly-extended.yml/runs?status=completed&branch=main&per_page=20" \
+                   --jq '[.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure")][0] | "\(.head_sha) \(.conclusion)"' 2>/dev/null || true)
+          last_sha=${last%% *}; last_result=${last#* }
+          if [ -n "$last_sha" ] && [ "$last_sha" != "null" ] && [ "$last_sha" = "$GITHUB_SHA" ]; then
+            echo "::notice::main unchanged since the last nightly ($last_sha, $last_result) — skipping the extended tier."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
-            echo "main moved (last green: ${last:-none}, now: $GITHUB_SHA) — running."
+            echo "main moved (last tested: ${last_sha:-none}, now: $GITHUB_SHA) — running."
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
