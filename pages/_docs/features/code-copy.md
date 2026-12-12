@@ -1,7 +1,7 @@
 ---
 lastmod: 2026-12-11T00:00:00.000Z
 title: Code Copy Button
-description: One-click copy functionality for code blocks with visual feedback and clipboard API integration.
+description: One-click copy buttons on code blocks, with a clipboard fallback for insecure origins, Copied! and Copy failed feedback, and screen-reader announcements.
 preview: /images/previews/code-copy-button.png
 layout: default
 categories:
@@ -38,35 +38,41 @@ The button is injected automatically into every fenced code block — there's no
 
 ### JavaScript
 
+A condensed view of `assets/js/code-copy.js` (the shipped file also adds the language header, line numbers and the `zer0:code-block-ready` event). `copyText()` is the helper under [Fallback for Older Browsers](#fallback-for-older-browsers), and `announceCopy()` writes to the status region under [Screen Reader Feedback](#screen-reader-feedback).
+
 ```javascript
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('pre.highlight, pre code').forEach(function(pre) {
-    // Skip if already has button
-    if (pre.querySelector('.copy')) return;
-    
-    var preElement = pre.tagName === 'PRE' ? pre : pre.closest('pre');
-    if (!preElement) return;
-    
-    var button = document.createElement('button');
-    button.className = 'copy';
-    button.type = 'button';
-    button.setAttribute('aria-label', 'Copy code to clipboard');
-    button.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy';
-    
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      var code = preElement.querySelector('code');
-      if (!code) return;
-      
-      navigator.clipboard.writeText(code.textContent).then(function() {
-        button.innerHTML = '<i class="bi bi-check me-1"></i>Copied!';
-        setTimeout(function() {
-          button.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copy';
-        }, 2000);
-      });
-    });
-    
-    preElement.appendChild(button);
+var COPY_ICONS = { idle: 'bi-clipboard', copied: 'bi-check-circle', failed: 'bi-x-circle' };
+
+// The icon is decorative; the visible text is the button's accessible name.
+function setCopyState(button, label, state) {
+  button.innerHTML =
+    '<i class="bi ' + COPY_ICONS[state] + ' me-1" aria-hidden="true"></i>' + label;
+  button.classList.toggle('copied', state === 'copied');
+}
+
+var button = document.createElement('button');
+var idleLabel = 'Copy';
+var revertTimer = null;
+button.className = 'copy';
+button.type = 'button';
+button.setAttribute('title', 'Copy code to clipboard'); // a description, never an aria-label
+setCopyState(button, idleLabel, 'idle');
+
+function showOutcome(label, state, message) {
+  setCopyState(button, label, state);
+  announceCopy(message);
+  clearTimeout(revertTimer);
+  revertTimer = setTimeout(function () {
+    setCopyState(button, idleLabel, 'idle');
+  }, 2000);
+}
+
+button.addEventListener('click', function (e) {
+  e.preventDefault();
+  copyText(getCopyableCode(codeElement)).then(function () {
+    showOutcome('Copied!', 'copied', 'Copied to clipboard');
+  }).catch(function () {
+    showOutcome('Copy failed', 'failed', 'Copy failed');
   });
 });
 ```
@@ -115,22 +121,27 @@ pre .copy.copied {
 
 ### Button Text
 
+The idle label is `idleLabel`; the outcome labels and their announcements are the arguments to `showOutcome()`:
+
 ```javascript
-var copyText = 'Copy';
-var copiedText = 'Copied!';
+var idleLabel = 'Copy';
+showOutcome('Copied!', 'copied', 'Copied to clipboard');
+showOutcome('Copy failed', 'failed', 'Copy failed');
 ```
 
 ### Icons
 
+Icons live in `COPY_ICONS` and are rendered by `setCopyState()`. Whatever you use, keep it `aria-hidden="true"` so it never becomes part of the button's name:
+
 ```javascript
 // Bootstrap Icons
-button.innerHTML = '<i class="bi bi-clipboard"></i>';
+button.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i>Copy';
 
 // Text only
 button.textContent = 'Copy';
 
 // SVG icon
-button.innerHTML = '<svg>...</svg>';
+button.innerHTML = '<svg aria-hidden="true" focusable="false">...</svg>Copy';
 ```
 
 ### Always Visible
@@ -161,6 +172,8 @@ pre .copy {
 
 ### Modern Approach
 
+A minimal example of the async Clipboard API. It is not what the theme ships: on its own it throws where `navigator.clipboard` is undefined.
+
 ```javascript
 navigator.clipboard.writeText(text)
   .then(() => console.log('Copied!'))
@@ -169,7 +182,7 @@ navigator.clipboard.writeText(text)
 
 ### Fallback for Older Browsers
 
-`navigator.clipboard` is `undefined` on an insecure origin (any `http://` host other than `localhost`) and in older browsers, so calling `writeText` on it throws before any `.catch()` can run. The theme's `code-copy.js` checks for it first and falls back to `execCommand('copy')`, the same way `table-copy.js` does; if both fail the button reads **Copy failed**.
+`navigator.clipboard` is `undefined` on an insecure origin (any `http://` host other than `localhost`) and in older browsers, so calling `writeText` on it throws before any `.catch()` can run. The theme's `code-copy.js` uses it only when `navigator.clipboard && window.isSecureContext` holds, and otherwise falls back to `execCommand('copy')`, the same way `table-copy.js` does; if both fail the button reads **Copy failed**.
 
 ```javascript
 function copyText(text) {
@@ -225,7 +238,7 @@ pre .copy:focus-visible {
 
 ### Screen Reader Feedback
 
-A change to a focused button's `aria-label` is not reliably announced, so the outcome goes to one shared, visually hidden live region (WCAG 4.1.3 Status Messages), created on the first copy:
+A change to a focused button's `aria-label` is not reliably announced, so the outcome goes to one shared, visually hidden live region (WCAG 4.1.3 Status Messages), created on the first copy. It reads **Copied to clipboard** or **Copy failed**; the region is emptied and refilled 50 ms later, so the same message twice in a row is announced twice:
 
 ```html
 <div class="visually-hidden" role="status" aria-live="polite" data-code-copy-status>
@@ -245,10 +258,12 @@ if (pre.classList.contains('language-console')) return;
 
 ### Custom Label by Language
 
+Change the tooltip (`title`) or the visible idle label, never `aria-label`: an `aria-label` overrides the visible text, and a screen reader would no longer hear **Copied!** or **Copy failed**.
+
 ```javascript
 var lang = pre.className.match(/language-(\w+)/);
 if (lang) {
-  button.setAttribute('aria-label', `Copy ${lang[1]} code`);
+  button.setAttribute('title', `Copy ${lang[1]} code`);
 }
 ```
 
@@ -265,7 +280,7 @@ if (lang) {
 
 1. Check browser clipboard permissions
 2. Verify HTTPS (required for the Clipboard API; over plain HTTP the `execCommand` fallback is used, and some browsers refuse it, which shows **Copy failed**)
-3. Test fallback method
+3. Test in a secure context (`localhost` or HTTPS) to rule out the `execCommand` fallback
 4. Check for JavaScript errors
 
 ### Styling Issues
