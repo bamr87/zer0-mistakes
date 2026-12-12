@@ -81,12 +81,3 @@
   }
 }
 
-// Suppress the first <h1> inside the markdown body region of the landing
-// layout. The hero already exposes the page title as an <h1>, and many
-// homepage source files (notably README-as-homepage) ship their own first
-// H1 for non-Jekyll renders (GitHub, npm). `display: none` removes the
-// duplicate from the accessibility tree as well, which is what we want.
-.landing-content-body > h1:first-of-type {
-  display: none;
-}
-

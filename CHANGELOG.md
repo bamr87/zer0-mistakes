@@ -996,6 +996,16 @@ feature docs with captured screenshots of both the broken widget and the giscus.
 
 ### Fixed
 
+- **fix(layouts): the home page HTML has one `<h1>`** (a11y,
+  [#669](https://github.com/bamr87/zer0-mistakes/issues/669)). The landing
+  layout hid the README's `# Title` with
+  `.landing-content-body > h1:first-of-type { display: none }`, so `/` shipped
+  two `<h1>`s to crawlers, validators and the heading-outline spec. The body's
+  first `<h1>` is now rewritten in Liquid, as `default.html` does since #593:
+  dropped (its `id` kept on an empty `<span>`) when it repeats `page.title`,
+  demoted to `<h2>` otherwise; the CSS rule is gone. No visible change on `/`
+  (evidence: [`test/visual/evidence/agent-issue-669/`](test/visual/evidence/agent-issue-669/README.md)
+  — before/after identical at 6 widths, 9 skin baselines unchanged).
 - **Page-feedback no-JS links open the consumer's issue form**
   ([#636](https://github.com/bamr87/zer0-mistakes/issues/636)). The FAB, the
   intro "Improve" link and the 404 report link hard-coded
