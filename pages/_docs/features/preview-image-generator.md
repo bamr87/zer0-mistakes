@@ -150,6 +150,15 @@ preview: /images/previews/ai-preview-image-generator.png
 ---
 ```
 
+For an SVG cover, set `preview_raster` to an existing PNG, JPEG, WebP, or GIF for social previews. The page continues to display the cover in `preview`.
+
+```yaml
+preview: /images/previews/my-cover.svg
+preview_raster: /images/previews/my-cover.png
+```
+
+For an SVG selected by the theme, it checks `preview_raster`, `og_image`, and `preview` on the page, then `og_image_raster` and `og_image` in the site config. The theme uses the first raster it finds. If none is configured, it omits the social image tags it normally adds. Pages that set the standard `image` key continue to use jekyll-seo-tag.
+
 ## Claude Orchestration
 
 Claude never draws the image — it directs it. Two stages wrap every raster renderer (both default-on; both skip gracefully without a Claude credential):

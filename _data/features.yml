@@ -1348,6 +1348,7 @@ features:
       issue: null
     tests:
       - "test/test_quality.sh"
+      - "test/test_social_preview_image.rb"
     references:
       includes:
         - "_includes/content/seo.html"
