@@ -12,6 +12,13 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.33.1](https://github.com/bamr87/zer0-mistakes/compare/v1.33.0...v1.33.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** stop content review failing on fork PRs ([#692](https://github.com/bamr87/zer0-mistakes/issues/692)) ([3639857](https://github.com/bamr87/zer0-mistakes/commit/36398579aa389e1be22e85a39572574a19149d8e))
+
 ## [1.33.0](https://github.com/bamr87/zer0-mistakes/compare/v1.32.0...v1.33.0) (2026-12-08)
 
 
