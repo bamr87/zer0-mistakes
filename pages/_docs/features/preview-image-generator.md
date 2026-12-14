@@ -157,7 +157,7 @@ preview: /images/previews/my-cover.svg
 preview_raster: /images/previews/my-cover.png
 ```
 
-For an SVG selected by the theme, it checks `preview_raster`, `og_image`, and `preview` on the page, then `og_image_raster` and `og_image` in the site config. The theme uses the first raster it finds. If none is configured, it omits the social image tags it normally adds. Pages that set the standard `image` key continue to use jekyll-seo-tag.
+For an SVG selected by the theme, it checks `preview_raster`, `og_image`, and `preview` on the page, then `og_image_raster` and `og_image` in the site config. It uses the first configured URL with a supported raster extension. If none has a supported extension, the theme omits its supplemental social image tags. After publishing, open the chosen URL to confirm it serves the image. Pages that set the standard `image` key continue to use jekyll-seo-tag.
 
 ## Claude Orchestration
 
