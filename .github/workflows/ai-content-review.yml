@@ -125,7 +125,7 @@ jobs:
         if: >-
           github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: ai-content-review
           path: /tmp/content-review.md
@@ -236,7 +236,7 @@ jobs:
 
       - name: Post agent review
         if: always()
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: ai-content-review-agent
           path: /tmp/agent-review-final.md
