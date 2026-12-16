@@ -297,6 +297,8 @@ test/
 │   ├── features/            # ✅ One file per feature/cluster (15 files, matches the
 │   │                        #    feature registry's tests: links — search, admin, …)
 │   ├── fixtures.js          # Shared helpers (SKINS, VIEWPORTS, UI_ROUTES, setSkin, …)
+│   │                        #    waitForJekyll/gotoOrSkip bound the `load` wait to 10 s so a
+│   │                        #    stalled third-party request cannot stall a spec (core/load-wait.spec.js)
 │   ├── *-evidence.mjs       # Visual-evidence generators (test/visual/evidence/<slug>/)
 │   ├── pr-evidence.mjs      # Generic base-vs-head evidence (no bespoke spec needed)
 │   ├── snapshot-diff-montage.mjs  # expected | actual | diff montage of a snapshot run

@@ -137,16 +137,38 @@ const UI_ROUTES = {
 };
 
 /**
+ * Wait for the `load` event, but never longer than 10 s.
+ *
+ * `load` waits for every subresource, including third-party ones the theme
+ * does not control (GTM, giscus, CDNs). One stalled request used to hold the
+ * wait until the 45 s per-test timeout, failing unrelated specs
+ * (bamr87/bamr87#1160).
+ * Only a TimeoutError is tolerated: the DOM is already parsed and first-party
+ * assets are vendored, so the test proceeds. Any other error (page closed,
+ * navigation aborted) still fails the test. A spec that needs a third-party
+ * script waits on its own explicit condition.
+ * @param {import('@playwright/test').Page} page
+ */
+async function waitForLoadBounded(page) {
+  try {
+    await page.waitForLoadState('load', { timeout: 10000 });
+  } catch (err) {
+    if (!err || err.name !== 'TimeoutError') throw err;
+  }
+}
+
+/**
  * Wait for a Jekyll-served page to be ready.
  *
  * We deliberately avoid `networkidle` here: it's flaky on pages with
  * analytics, mermaid CDNs, or long-running fetches. Instead we wait for
- * `domcontentloaded` and then for `document.readyState === 'complete'`,
- * which is sufficient for the assertions in our specs.
+ * `domcontentloaded` and then for the `load` event, bounded to 10 s by
+ * waitForLoadBounded() so a third-party subresource that never answers
+ * cannot stall the test.
  */
 async function waitForJekyll(page, url = '/') {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForLoadState('load');
+  await waitForLoadBounded(page);
 }
 
 /**
@@ -237,7 +259,7 @@ async function gotoOrSkip(page, url) {
     const { test } = require('@playwright/test');
     test.skip(true, `Route ${url} not available (status=${response?.status() ?? 'no response'})`);
   }
-  await page.waitForLoadState('load');
+  await waitForLoadBounded(page);
 }
 
 /**
