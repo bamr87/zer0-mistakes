@@ -267,6 +267,9 @@ test.describe('Article hero — LCP image loading (issue #485)', () => {
   });
 });
 
+/** A page with the docs sidebar (#bdSidebar), so `b` has something to toggle. */
+const SHORTCUTS_ROUTE = '/docs/installation/';
+
 test.describe('Keyboard shortcuts help modal', () => {
   test('pressing ? opens the shortcuts modal', async ({ page }) => {
     await waitForJekyll(page, '/');
@@ -290,6 +293,57 @@ test.describe('Keyboard shortcuts help modal', () => {
       document.dispatchEvent(ev);
     });
     await expect(modal).toHaveClass(/show/, { timeout: 2000 });
+  });
+
+  // WCAG 2.1.4 Character Key Shortcuts (issue #684): a visitor can turn the
+  // single-key shortcuts off, and then `b` and `?` must do nothing.
+  test('with the Keyboard shortcuts switch off, b and ? take no action', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('zer0-shortcuts', 'off'));
+    await waitForJekyll(page, SHORTCUTS_ROUTE);
+    // KeyboardShortcuts is installed in navigation init phase 1.
+    await page.waitForFunction(() => !!window.zer0Navigation?.getModule?.('keyboard'));
+
+    const sidebarState = () => page.evaluate(() => {
+      const el = document.getElementById('bdSidebar');
+      const wrapper = el?.closest('.bd-sidebar');
+      return {
+        present: !!el,
+        className: el?.className ?? null,
+        wrapperClass: wrapper?.className ?? null,
+        prefHidden: document.documentElement.classList.contains('bd-sidebar-pref-hidden'),
+      };
+    });
+    const before = await sidebarState();
+    expect(before.present, `#bdSidebar on ${SHORTCUTS_ROUTE}`).toBe(true);
+
+    const prevented = await page.evaluate(() => {
+      document.body.focus();
+      const fire = (init) => {
+        const ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+        document.body.dispatchEvent(ev);
+        return ev.defaultPrevented;
+      };
+      return {
+        b: fire({ key: 'b', code: 'KeyB' }),
+        help: fire({ key: '?', code: 'Slash', shiftKey: true }),
+      };
+    });
+    expect(prevented, 'no preventDefault while shortcuts are off').toEqual({ b: false, help: false });
+    // Give a (wrongly) handled toggle time to apply before comparing.
+    await page.waitForTimeout(400);
+    expect(await sidebarState()).toEqual(before);
+    await expect(page.locator('#zer0-shortcuts-modal')).not.toHaveClass(/show/);
+
+    // Switching back on (as the Settings switch does) re-enables `?` without a reload.
+    await page.evaluate(() => window.zer0Navigation.getModule('keyboard').setEnabled(true));
+    expect(await page.evaluate(() => localStorage.getItem('zer0-shortcuts'))).toBe('on');
+    await expect(page.locator('[data-zer0-shortcuts-toggle]').first()).toBeChecked();
+    await page.evaluate(() => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', {
+        key: '?', code: 'Slash', shiftKey: true, bubbles: true, cancelable: true,
+      }));
+    });
+    await expect(page.locator('#zer0-shortcuts-modal')).toHaveClass(/show/, { timeout: 2000 });
   });
 });
 

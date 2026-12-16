@@ -9,9 +9,15 @@
   Triggered by pressing `?` (see assets/js/modules/navigation/keyboard.js).
   Labels are i18n via _data/ui-text.yml so a fork can localise them.
 
-  Visible only when site.navigation.keyboard_shortcuts != false; the modal
-  itself is always in the DOM so the `?` handler can find it. The handler
-  is a no-op when the element is absent.
+  Rendered only when site.navigation.keyboard_shortcuts != false (the gate
+  is in _layouts/root.html, which also sets <html data-zer0-shortcuts>).
+  With the key false there is no modal and keyboard.js installs no handler.
+  The `?` handler is a no-op when the element is absent.
+
+  The "Keyboard shortcuts" switch below ([data-zer0-shortcuts-toggle], also
+  in Settings → Appearance) lets a visitor turn the single-key shortcuts
+  off or back on (WCAG 2.1.4). keyboard.js wires it and stores the choice
+  in localStorage['zer0-shortcuts'] = 'off' | 'on'; it applies at once.
   ===================================================================
 {%- endcomment -%}
 {%- include core/i18n.html lang=include.lang -%}
@@ -48,6 +54,10 @@
           <dt class="col-4 col-sm-3 text-end"><kbd>?</kbd></dt>
           <dd class="col-8 col-sm-9 mb-0">{{ ui.shortcuts_show_help | default: "Show this help" }}</dd>
         </dl>
+        <div class="form-check form-switch mt-3 mb-0 pt-3 border-top">
+          <input class="form-check-input" type="checkbox" role="switch" id="zer0-shortcuts-toggle-modal" data-zer0-shortcuts-toggle checked>
+          <label class="form-check-label small" for="zer0-shortcuts-toggle-modal">{{ ui.shortcuts_toggle | default: "Keyboard shortcuts" }}</label>
+        </div>
       </div>
     </div>
   </div>

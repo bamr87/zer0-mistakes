@@ -77,8 +77,15 @@ export const config = {
     // KEYBOARD SHORTCUTS
     // ===================================================================
     keyboard: {
-        // Enable/disable keyboard shortcuts
+        // Enable/disable keyboard shortcuts in code. The site owner turns them
+        // off with `navigation.keyboard_shortcuts: false` (rendered as
+        // <html data-zer0-shortcuts="false">) and a visitor with the
+        // "Keyboard shortcuts" switch (localStorage['zer0-shortcuts']);
+        // see shortcutsEnabled() below. WCAG 2.1.4 Character Key Shortcuts.
         enabled: true,
+
+        // localStorage key holding the visitor's choice: 'on' | 'off'
+        storageKey: 'zer0-shortcuts',
         
         // Key mappings
         keys: {
@@ -178,6 +185,31 @@ export function isBelowBreakpoint(breakpoint) {
  */
 export function isAtOrAboveBreakpoint(breakpoint) {
     return window.innerWidth >= config.breakpoints[breakpoint];
+}
+
+/**
+ * True unless the site owner turned single-key shortcuts off
+ * (`navigation.keyboard_shortcuts: false` → <html data-zer0-shortcuts="false">).
+ * @returns {boolean}
+ */
+export function shortcutsSiteEnabled() {
+    return document.documentElement.getAttribute('data-zer0-shortcuts') !== 'false';
+}
+
+/**
+ * True when single-key shortcuts should act right now: the site allows them
+ * and the visitor has not switched them off. Read on every keydown so the
+ * Settings / shortcuts-modal switch takes effect without a reload.
+ * @returns {boolean}
+ */
+export function shortcutsEnabled() {
+    if (!config.keyboard.enabled || !shortcutsSiteEnabled()) return false;
+    try {
+        return localStorage.getItem(config.keyboard.storageKey) !== 'off';
+    } catch (error) {
+        // Storage blocked (privacy mode): fall back to the site default.
+        return true;
+    }
 }
 
 export default config;

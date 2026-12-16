@@ -93,6 +93,7 @@ en: &DEFAULT_EN
   shortcuts_toggle_sidebar   : "Toggle sidebar"
   shortcuts_toggle_toc       : "Toggle table of contents"
   shortcuts_show_help        : "Show this help"
+  shortcuts_toggle           : "Keyboard shortcuts"
   # Header / navbar chrome (ZER0-078)
   home_label                 : "Home"
   main_nav_label             : "Main Navigation"

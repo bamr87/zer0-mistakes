@@ -181,6 +181,12 @@ _posts_file_structure    : "year-month-day-title.md"
 # disrupting existing forks. See _includes/navigation/unified-drawer.html.
 navigation:
   unified_mobile_drawer  : false  # true to opt into the single-drawer pattern
+  # Single-key shortcuts ([ ] / b t ?, assets/js/modules/navigation/keyboard.js).
+  # false = no handler and no `?` help modal. When true, each visitor can still
+  # turn them off with the "Keyboard shortcuts" switch in Settings → Appearance
+  # or in the `?` modal (stored in localStorage 'zer0-shortcuts'), per
+  # WCAG 2.1.4 Character Key Shortcuts. Cmd/Ctrl+K search is unaffected.
+  keyboard_shortcuts     : true
 
 # News layouts (news.html / section.html) ----------------------------------
 # Every key optional; the layouts also work with NO _data/navigation/posts.yml

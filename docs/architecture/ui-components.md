@@ -402,12 +402,27 @@ The fixed top header (brand, primary menubar, utility controls, mobile/tablet sh
 ### Keyboard Shortcuts Module
 
 - **Purpose:** Global keyboard navigation: prev/next section (`[`/`]`), focus search (`/`), toggle sidebar (`b`), toggle TOC (`t`), and open the shortcuts help modal (`?`).
-- **Capabilities:** Ignores keystrokes in inputs/textareas/contenteditable (with a `typeof matches` guard against Document-target TypeErrors); `?` checked before `/` fallback so Shift+/ opens the modal not search; routes sidebar/TOC toggles through the visibility modules when present, else Bootstrap offcanvas; dispatches `navigation:keyboardNav`/`searchRequest`/`sidebarToggle`; `getShortcuts()` for the help modal.
+- **Capabilities:** Can be turned off, per WCAG 2.1.4 Character Key Shortcuts (#684):
+  - *Site owner:* `navigation.keyboard_shortcuts: false` in `_config.yml` (default `true`) renders `<html data-zer0-shortcuts="false">`. No handler is installed, and neither the `?` modal nor the Settings switch is rendered.
+  - *Visitor:* the **Keyboard shortcuts** switch (`[data-zer0-shortcuts-toggle]`, `role="switch"`) sits in Settings → Appearance and in the `?` modal. It stores `localStorage['zer0-shortcuts']` = `'off'`/`'on'`.
+  - The handler re-reads that value on every keydown, so the switch applies without a reload. While it is off, none of the six keys acts or calls `preventDefault()`.
+  - `search-modal.js` honours the same switch for its `/` fallback; Cmd/Ctrl+K is unaffected.
+
+  It ignores keystrokes in inputs/textareas/contenteditable (with a `typeof matches` guard against Document-target TypeErrors); `?` checked before `/` fallback so Shift+/ opens the modal not search; routes sidebar/TOC toggles through the visibility modules when present, else Bootstrap offcanvas; dispatches `navigation:keyboardNav`/`searchRequest`/`sidebarToggle`; `getShortcuts()` for the help modal.
 - **Source:**
   - JS: `assets/js/modules/navigation/keyboard.js`
   - Markup: `_includes/components/shortcuts-modal.html` (`#zer0-shortcuts-modal`)
-- **API surface:** class `KeyboardShortcuts` (`.getShortcuts()`, `.destroy()`); events `navigation:keyboardNav`, `navigation:searchRequest`, `navigation:sidebarToggle`; id `#zer0-shortcuts-modal`; config `keyboard.keys` (`[`, `]`, `/`, `b`, `t`)
-- **Tests:** `test/visual/layouts.spec.js` — "pressing ? opens the shortcuts modal" (dispatches a synthetic `?` keydown and asserts `#zer0-shortcuts-modal` gets `.show`).
+- **API surface:**
+  - class `KeyboardShortcuts` (`.getShortcuts()`, `.setEnabled(on)`, `.destroy()`)
+  - events `navigation:keyboardNav`, `navigation:searchRequest`, `navigation:sidebarToggle`, `navigation:shortcutsChange`
+  - id `#zer0-shortcuts-modal`
+  - config `keyboard.keys` (`[`, `]`, `/`, `b`, `t`), `keyboard.storageKey` (`zer0-shortcuts`)
+  - `shortcutsEnabled()` / `shortcutsSiteEnabled()` in `config.js`
+  - site key `navigation.keyboard_shortcuts`
+  - `<html data-zer0-shortcuts>`
+- **Tests:** `test/visual/features/layouts.spec.js`:
+  - "pressing ? opens the shortcuts modal" dispatches a synthetic `?` keydown and asserts that `#zer0-shortcuts-modal` gets `.show`.
+  - "with the Keyboard shortcuts switch off, b and ? take no action" seeds `zer0-shortcuts=off` and asserts that neither key calls `preventDefault`, that `#bdSidebar` is unchanged and that the modal stays hidden. It then switches the shortcuts back on and asserts that `?` opens the modal without a reload.
 - **Gaps / improvement ideas:** Only the `?` shortcut is tested. `[`/`]` section nav, `/` search focus, and `b`/`t` toggles are untested. The input-field guard (don't hijack `b`/`t` while typing) is also unverified.
 
 ### Swipe Gestures Module
