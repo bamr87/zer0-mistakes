@@ -4,7 +4,7 @@
   "base": "http://localhost:4000",
   "before": "http://localhost:4001",
   "beforeLabel": "BEFORE — origin/main",
-  "afterLabel": "AFTER — PR #701 @ ac989af",
+  "afterLabel": "AFTER — PR #701 @ fab7ba9",
   "routes": [
     {
       "route": "/",
