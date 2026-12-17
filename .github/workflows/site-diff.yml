@@ -1,0 +1,235 @@
+# Site diff: build the site twice and report what a pull request changed.
+#
+# One job builds the site at the pull request's base and at its head, compares
+# the two output trees with scripts/ci/site_diff.py, and reports which pages
+# changed (text, markup or head metadata), which other files changed, and what
+# evidence a reviewer needs: none, the changed pages, or one page per template
+# when a stylesheet or script changed. The answer comes from the built HTML, so
+# it is right whatever source file caused the change: a layout, an include, a
+# data file, a config key or the post itself.
+#
+# It reports and never fails a pull request for what it finds. It fails only
+# when a build fails, since then there is nothing to compare.
+#
+# The base is the first parent of GitHub's merge commit (refs/pull/N/merge), so
+# the comparison is "main now" against "main with this pull request merged" and
+# commits that landed on main after the branch was cut do not show up as changes.
+#
+# Reuse from a fleet site (bash-365.com, lifehacker.dev, ai-world-view,
+# year-of-ai): call this file with the site's own build command. The caller
+# grants the permissions; pull-requests: write is only needed for the comment.
+#
+#   jobs:
+#     site-diff:
+#       uses: bamr87/zer0-mistakes/.github/workflows/site-diff.yml@main
+#       permissions: { contents: read, pull-requests: write }   # write: the comment job only
+#       with:
+#         build-command: bundle exec jekyll build --config _config.yml,_config_dev.yml
+#         base-url: https://example.com
+#
+# Docs: docs/systems/site-diff.md
+name: Site diff
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      build-command:
+        description: Shell command that builds the site into site-dir, run from the repository root.
+        type: string
+        default: bundle exec jekyll build --config _config.yml
+      site-dir:
+        description: Where build-command writes the site, relative to the repository root.
+        type: string
+        default: _site
+      ruby-version:
+        description: Ruby for ruby/setup-ruby. 'default' reads .ruby-version or .tool-versions.
+        type: string
+        default: '3.3'
+      setup-command:
+        description: Optional command run once in each checkout before its build (npm ci, a theme clone, …).
+        type: string
+        default: ''
+      base-url:
+        description: Live site URL, used to turn changed pages into links in the report.
+        type: string
+        default: ''
+      ignore:
+        description: Extra build-noise regexes, one per line, normalised away before comparing.
+        type: string
+        default: ''
+      comment:
+        description: Post or update one report comment on the pull request.
+        type: boolean
+        default: true
+      tool-ref:
+        description: The zer0-mistakes ref to take scripts/ci/site_diff.py from.
+        type: string
+        default: main
+    outputs:
+      evidence-level:
+        description: none, pages or global.
+        value: ${{ jobs.site-diff.outputs.evidence-level }}
+      changed-pages:
+        description: Number of pages whose output changed (added, removed, text, markup or metadata).
+        value: ${{ jobs.site-diff.outputs.changed-pages }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs the pull request's own build command, so it gets a read-only token.
+  site-diff:
+    name: Build twice and compare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    concurrency:
+      group: site-diff-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    outputs:
+      evidence-level: ${{ steps.diff.outputs.evidence-level }}
+      changed-pages: ${{ steps.diff.outputs.changed-pages }}
+      report: ${{ steps.diff.outputs.report }}
+    env:
+      # On a direct pull_request run the inputs context is empty, so every
+      # input falls back to the theme repository's own defaults here.
+      BUILD_COMMAND: ${{ inputs.build-command || 'bundle exec jekyll build --config _config.yml' }}
+      SITE_DIR: ${{ inputs.site-dir || '_site' }}
+      SETUP_COMMAND: ${{ inputs.setup-command }}
+      BASE_URL: ${{ inputs.base-url || (github.repository == 'bamr87/zer0-mistakes' && 'https://zer0-mistakes.com' || '') }}
+      IGNORE: ${{ inputs.ignore }}
+      # Both checkouts share one gem directory, so the base build reuses the
+      # head build's cached gems and installs only what its lockfile adds.
+      BUNDLE_PATH: ${{ github.workspace }}/head/vendor/bundle
+      # Needed by the github-pages metadata plugin and the theme's UTF-8 SCSS.
+      PAGES_REPO_NWO: ${{ github.repository }}
+      JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Check out the merge commit
+        uses: actions/checkout@v7
+        with:
+          path: head
+          fetch-depth: 2
+
+      - name: Check out the base (first parent of the merge commit)
+        id: base
+        working-directory: head
+        run: |
+          set -euo pipefail
+          base_sha=$(git rev-parse HEAD^1)
+          echo "sha=$base_sha" >> "$GITHUB_OUTPUT"
+          git worktree add --detach "$GITHUB_WORKSPACE/base" "$base_sha"
+          echo "base $base_sha, head $(git rev-parse HEAD)"
+
+      # The theme repository runs its own copy, so a change to the script is
+      # tested by the pull request that makes it. Fleet sites take it from
+      # zer0-mistakes at tool-ref.
+      - name: Get the comparison script
+        env:
+          TOOL_REF: ${{ inputs.tool-ref || 'main' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/site-diff"
+          if [ -f head/scripts/ci/site_diff.py ] && [ "$GITHUB_REPOSITORY" = "bamr87/zer0-mistakes" ]; then
+            cp head/scripts/ci/site_diff.py "$RUNNER_TEMP/site-diff/"
+          else
+            curl -fsSL "https://raw.githubusercontent.com/bamr87/zer0-mistakes/${TOOL_REF}/scripts/ci/site_diff.py" \
+              -o "$RUNNER_TEMP/site-diff/site_diff.py"
+          fi
+
+      - name: Unit-test the comparison script
+        if: github.repository == 'bamr87/zer0-mistakes'
+        run: python3 head/scripts/ci/test_site_diff.py
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ inputs.ruby-version || '3.3' }}
+          working-directory: head
+          bundler-cache: true
+
+      - name: Build the pull request
+        working-directory: head
+        run: |
+          set -euo pipefail
+          [ -n "$SETUP_COMMAND" ] && eval "$SETUP_COMMAND"
+          eval "$BUILD_COMMAND"
+          test -d "$SITE_DIR" || { echo "::error::the build wrote no $SITE_DIR"; exit 1; }
+          mv "$SITE_DIR" "$RUNNER_TEMP/site-head"
+
+      - name: Build the base
+        working-directory: base
+        run: |
+          set -euo pipefail
+          bundle install --jobs 4
+          [ -n "$SETUP_COMMAND" ] && eval "$SETUP_COMMAND"
+          if ! eval "$BUILD_COMMAND"; then
+            echo "::error::the base (${{ steps.base.outputs.sha }}) does not build, so there is nothing to compare against"
+            exit 1
+          fi
+          test -d "$SITE_DIR" || { echo "::error::the base build wrote no $SITE_DIR"; exit 1; }
+          mv "$SITE_DIR" "$RUNNER_TEMP/site-base"
+
+      - name: Compare
+        id: diff
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/site-diff"
+          args=()
+          while IFS= read -r pattern; do
+            [ -n "$pattern" ] && args+=(--ignore "$pattern")
+          done <<< "$IGNORE"
+          python3 "$out/site_diff.py" "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head" \
+            --json "$out/report.json" --markdown "$out/report.md" \
+            --base-url "$BASE_URL" "${args[@]}"
+          cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "evidence-level=$(jq -r .evidence.level "$out/report.json")" >> "$GITHUB_OUTPUT"
+          echo "changed-pages=$(jq '.pages | length' "$out/report.json")" >> "$GITHUB_OUTPUT"
+          { echo "report<<SITE_DIFF_EOF"; cat "$out/report.md"; echo "SITE_DIFF_EOF"; } >> "$GITHUB_OUTPUT"
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-diff-report
+          path: |
+            ${{ runner.temp }}/site-diff/report.json
+            ${{ runner.temp }}/site-diff/report.md
+          retention-days: 14
+
+  # One comment per pull request, updated in place on every push. A separate
+  # job so the write token never shares a runner with the pull request's build.
+  # Skipped for forks (their token cannot write) and when the caller opts out.
+  comment:
+    name: Comment the report
+    needs: site-diff
+    if: >-
+      github.event.pull_request.number &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      inputs.comment != false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post or update the comment
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT: ${{ needs.site-diff.outputs.report }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$REPORT" > "$RUNNER_TEMP/body.md"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq '[.[] | select(.body | contains("<!-- site-diff-report -->"))][0].id // empty')
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@"$RUNNER_TEMP/body.md" > /dev/null
+            echo "updated comment $existing"
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/body.md" > /dev/null
+            echo "posted a new comment"
+          fi
