@@ -203,13 +203,15 @@ jobs:
   # One comment per pull request, updated in place on every push. A separate
   # job so the write token never shares a runner with the pull request's build.
   # Skipped for forks (their token cannot write) and when the caller opts out.
+  # The format() matters: on a direct pull_request run inputs.comment is null,
+  # and Actions coerces null == false, so `inputs.comment != false` skips it.
   comment:
     name: Comment the report
     needs: site-diff
     if: >-
       github.event.pull_request.number &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      inputs.comment != false
+      format('{0}', inputs.comment) != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
