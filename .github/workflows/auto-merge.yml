@@ -23,13 +23,24 @@ name: Auto-merge low-risk PRs
 #   - Branch protection on `main` with the CI checks (incl. `evidence-gate`)
 #     marked as required.
 # Without these, this job is a safe no-op and the PR simply waits for a human.
+#
+# Trigger: `pull_request`, not `pull_request_target`. Since 2026-12-02 GitHub
+# blocks `pull_request_target` by default in public repositories, and every run
+# of this workflow ended in `startup_failure` with no jobs. Under `pull_request`
+# a same-repo PR (an agent branch, or Dependabot with the `permissions:` below)
+# still gets a write token. A fork PR gets a read-only token, so the job skips
+# forks: they are never auto-merge candidates and wait for a human.
+# Under `pull_request` the job runs the PR's own copy of this file, so a PR
+# that edits it could drop the denylist guard. That is why the guard is the
+# second line, not the first: the hard gate is CODEOWNERS (`.github/workflows/`
+# is owned) plus "Require review from Code Owners" on `main`.
 
 permissions:
   contents: write
   pull-requests: write
 
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled, opened, reopened, synchronize]
 
 concurrency:
@@ -40,12 +51,16 @@ jobs:
   enable-auto-merge:
     # Only act on PRs carrying the auto-merge label. Guard against the label
     # being applied to risky changes: bail if the PR touches version/release or
-    # dependency-manifest files that must never auto-merge.
-    if: contains(github.event.pull_request.labels.*.name, 'auto-merge')
+    # dependency-manifest files that must never auto-merge. Fork PRs are
+    # skipped: their token is read-only, so the job could neither remove the
+    # label nor enable auto-merge.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'auto-merge') &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      # Note: we never check out the PR head (untrusted code under
-      # pull_request_target). The file list comes from the REST API via `gh api`
+      # Note: we never check out the PR head; nothing here needs the code. The
+      # file list comes from the REST API via `gh api`
       # (gh pr diff --name-only internally invokes git and fails without a repo).
       # GH_REPO: with no checkout, `gh pr edit` below has no git remote to infer
       # the repo from and dies with "fatal: not a git repository" — leaving the
@@ -78,9 +93,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NODE: ${{ github.event.pull_request.node_id }}
           PR: ${{ github.event.pull_request.number }}
-        # Enable via the GraphQL mutation, NOT `gh pr merge --auto`: this
-        # pull_request_target job intentionally does not check out the (untrusted)
-        # PR, and `gh pr merge` shells out to git, failing with "not a git
+        # Enable via the GraphQL mutation, NOT `gh pr merge --auto`: this job
+        # intentionally does not check out the PR, and `gh pr merge` shells out to git, failing with "not a git
         # repository". mergeMethod SQUASH matches the repo's squash-only setting.
         run: |
           # shellcheck disable=SC2016  # $id/$pullRequestId are GraphQL variables (value passed via -F id=), intentionally NOT shell-expanded.
