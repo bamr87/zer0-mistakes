@@ -1542,12 +1542,12 @@ Floating/embedded widgets and third-party integrations layered onto the theme: t
 - **Purpose:** Static, i18n-able modal that documents the keyboard shortcuts, opened by pressing `?`.
 - **Capabilities:** Bootstrap centered modal listing `/`, `[`, `]`, `b`, `t`, `?` with localized descriptions from `_data/ui-text.yml`; always present in the DOM (the `?` handler is a no-op if absent); labelled heading + close button.
 - **Source:**
-  - Markup: `_includes/components/shortcuts-modal.html` (in `_layouts/root.html:73`)
+  - Markup: `_includes/components/shortcuts-modal.html` (in `_layouts/root.html:131`)
   - JS: opened by `assets/js/modules/navigation/keyboard.js`
   - Plugin/data: `_data/ui-text.yml` (`shortcuts_*` keys); gate `site.navigation.keyboard_shortcuts`
 - **API surface:** ID `#zer0-shortcuts-modal` (title `#zer0-shortcuts-modal-title`); uses Bootstrap `.modal`/`data-bs-dismiss`; i18n keys `ui.shortcuts_title/_search/_prev_section/_next_section/_toggle_sidebar/_toggle_toc/_show_help`
-- **Tests:** No automated tests.
-- **Gaps / improvement ideas:** The hard-coded `<kbd>` list can drift from `config.keyboard.keys` (e.g. if a fork remaps keys) — generate from config or assert parity in a test. No Playwright test that `?` opens this modal. The comment says it renders only when `keyboard_shortcuts != false`, but the markup has no visible `{% if %}` guard in this file — verify the gate lives in the include site.
+- **Tests:** `test/visual/features/layouts.spec.js` → "Keyboard shortcuts help modal" (`?` opens it; with the visitor switch off, none of the six keys acts or calls `preventDefault`).
+- **Gaps / improvement ideas:** The hard-coded `<kbd>` list can drift from `config.keyboard.keys` (e.g. if a fork remaps keys) — generate from config or assert parity in a test. The `navigation.keyboard_shortcuts == false` gate lives at the include site in `_layouts/root.html`, not in this file.
 
 ### cheetsheet.js (Bootstrap component demos)
 

@@ -323,12 +323,19 @@ test.describe('Keyboard shortcuts help modal', () => {
         document.body.dispatchEvent(ev);
         return ev.defaultPrevented;
       };
+      // All six single-key shortcuts: [ ] / b t ?
       return {
+        prev: fire({ key: '[', code: 'BracketLeft' }),
+        next: fire({ key: ']', code: 'BracketRight' }),
+        search: fire({ key: '/', code: 'Slash' }),
         b: fire({ key: 'b', code: 'KeyB' }),
+        t: fire({ key: 't', code: 'KeyT' }),
         help: fire({ key: '?', code: 'Slash', shiftKey: true }),
       };
     });
-    expect(prevented, 'no preventDefault while shortcuts are off').toEqual({ b: false, help: false });
+    expect(prevented, 'no preventDefault while shortcuts are off').toEqual({
+      prev: false, next: false, search: false, b: false, t: false, help: false,
+    });
     // Give a (wrongly) handled toggle time to apply before comparing.
     await page.waitForTimeout(400);
     expect(await sidebarState()).toEqual(before);
