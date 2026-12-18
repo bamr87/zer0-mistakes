@@ -1,5 +1,5 @@
 ---
-lastmod: 2026-07-13T00:00:00.000Z
+lastmod: 2026-12-18T00:00:00.000Z
 title: AI Preview Image Generator for Jekyll Posts
 description: Generate social preview images automatically for Jekyll posts — Claude analyzes the article and reviews the render; OpenAI, xAI, Stability, Gemini, or a free local template produces it.
 keywords: [preview image, claude, dall-e, gemini, stability ai, open graph image, jekyll social images]
@@ -150,14 +150,14 @@ preview: /images/previews/ai-preview-image-generator.png
 ---
 ```
 
-For an SVG cover, set `preview_raster` to an existing PNG, JPEG, WebP, or GIF for social previews. The page continues to display the cover in `preview`.
+For an SVG cover, add a raster companion to the page front matter. Social previews use the PNG, JPEG, WebP, or GIF, and the page keeps displaying the SVG in `preview`:
 
 ```yaml
 preview: /images/previews/my-cover.svg
 preview_raster: /images/previews/my-cover.png
 ```
 
-For an SVG selected by the theme, it checks `preview_raster`, `og_image`, and `preview` on the page, then `og_image_raster` and `og_image` in the site config. It uses the first configured URL with a supported raster extension. If none has a supported extension, the theme omits its supplemental social image tags. After publishing, open the chosen URL to confirm it serves the image. Pages that set the standard `image` key continue to use jekyll-seo-tag.
+When the selected cover is an SVG, the theme looks for a raster image in this order: `preview_raster`, `og_image`, and `preview` on the page, then `og_image_raster` and `og_image` in `_config.yml`. The cover can come from `header.og_image`, `header.overlay_image`, `header.image`, `preview`, or the site's `og_image`. The theme uses the first URL whose file name ends in `.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif`, and a local path gets the same `assets_prefix` handling as `preview`. If none qualifies, the theme omits its own social image tags. After publishing, open the chosen URL to confirm it serves the image. Pages that set the standard `image` key keep using jekyll-seo-tag; see [SEO meta tags](/docs/seo/meta-tags/).
 
 ## Claude Orchestration
 
