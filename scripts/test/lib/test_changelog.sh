@@ -48,7 +48,8 @@ test_categorization() {
     local expected="$2"
     
     # Create temporary test function that returns category based on patterns
-    local subject_lower=$(echo "$subject" | tr '[:upper:]' '[:lower:]')
+    local subject_lower
+    subject_lower=$(echo "$subject" | tr '[:upper:]' '[:lower:]')
     local category="other"
     
     case "$subject_lower" in

@@ -102,7 +102,8 @@ run_test() {
     log_test "Running: $test_name"
     TESTS_TOTAL=$((TESTS_TOTAL + 1))
     
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local test_result="FAIL"
     local error_message=""
     
@@ -124,11 +125,13 @@ run_test() {
         log_error "$test_name - $error_message"
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record test result
-    local result_file="$TEST_RESULTS_DIR/quality_test_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/quality_test_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "name": "$test_name",
@@ -318,10 +321,10 @@ test_html_semantic_structure() {
         fi
         
         # Check for proper heading structure
-        local heading_issues=0
         find "_site" -name "*.html" | while read -r file; do
             # Check for h1 tags (multiple h1s are valid in HTML5 sectioning)
-            local h1_count=$(grep -c '<h1' "$file" 2>/dev/null || echo "0")
+            local h1_count
+            h1_count=$(grep -c '<h1' "$file" 2>/dev/null) || h1_count=0
             if [[ $h1_count -eq 0 ]]; then
                 log_info "No h1 tag found in $(basename "$file")"
             fi
@@ -345,7 +348,8 @@ test_image_alt_text() {
         local images_without_alt=0
         find "_site" -name "*.html" -exec grep -l '<img' {} \; | while read -r file; do
             # Count images without alt attributes
-            local img_without_alt=$(grep -o '<img[^>]*>' "$file" | grep -v 'alt=' | wc -l)
+            local img_without_alt
+            img_without_alt=$(grep -o '<img[^>]*>' "$file" | { grep -v 'alt=' || true; } | wc -l)
             if [[ $img_without_alt -gt 0 ]]; then
                 log_warning "Images without alt text found in $(basename "$file"): $img_without_alt"
                 images_without_alt=$((images_without_alt + img_without_alt))
@@ -598,7 +602,7 @@ test_liquid_raw_balance() {
 }
 
 test_shell_lint() {
-    log_step "Checking shell scripts with ShellCheck (error severity)"
+    log_step "Checking shell scripts with ShellCheck (warning severity)"
 
     cd "$PROJECT_ROOT"
 
@@ -623,11 +627,11 @@ test_shell_lint() {
     done < <(git ls-files -z)
 
     local lint_output
-    if lint_output=$(shellcheck -S error -f gcc "${shell_files[@]}" 2>&1); then
-        log_success "ShellCheck clean at error severity (${#shell_files[@]} scripts)"
+    if lint_output=$(shellcheck -S warning -f gcc "${shell_files[@]}" 2>&1); then
+        log_success "ShellCheck clean at warning severity (${#shell_files[@]} scripts)"
         return 0
     else
-        log_error "ShellCheck errors found"
+        log_error "ShellCheck findings (warning or worse)"
         echo "$lint_output"
         return 1
     fi
@@ -788,7 +792,8 @@ test_build_performance() {
     
     if command -v bundle &>/dev/null && command -v jekyll &>/dev/null; then
         # Create temporary test site
-        local temp_site=$(mktemp -d -t jekyll-perf-test-XXXXXX)
+        local temp_site
+        temp_site=$(mktemp -d -t jekyll-perf-test-XXXXXX)
         cp -r . "$temp_site/"
         cd "$temp_site"
         
@@ -796,9 +801,11 @@ test_build_performance() {
         rm -rf _site
         
         # Measure build time
-        local start_time=$(date +%s)
+        local start_time
+        start_time=$(date +%s)
         if bundle exec jekyll build --quiet; then
-            local end_time=$(date +%s)
+            local end_time
+            end_time=$(date +%s)
             local build_time=$((end_time - start_time))
             
             log_info "Jekyll build completed in ${build_time} seconds"
@@ -978,11 +985,11 @@ generate_test_report() {
           timestamp: (.[0].timestamp // now | strftime("%Y-%m-%dT%H:%M:%SZ")),
           test_suite: "zer0-mistakes Quality Assurance Tests",
           environment: {
-            os: "'$(uname -s)'",
-            arch: "'$(uname -m)'",
-            ruby_available: '$(command -v ruby &>/dev/null && echo "true" || echo "false")',
-            jekyll_available: '$(command -v jekyll &>/dev/null && echo "true" || echo "false")',
-            bundle_available: '$(command -v bundle &>/dev/null && echo "true" || echo "false")'
+            os: "'"$(uname -s)"'",
+            arch: "'"$(uname -m)"'",
+            ruby_available: '"$(command -v ruby &>/dev/null && echo "true" || echo "false")"',
+            jekyll_available: '"$(command -v jekyll &>/dev/null && echo "true" || echo "false")"',
+            bundle_available: '"$(command -v bundle &>/dev/null && echo "true" || echo "false")"'
           },
           summary: {
             total: '"$TESTS_TOTAL"',

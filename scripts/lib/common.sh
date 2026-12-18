@@ -166,7 +166,8 @@ prepare_rubygems_api_key() {
 get_script_dir() {
     local script_path="${BASH_SOURCE[0]}"
     while [[ -L "$script_path" ]]; do
-        local dir="$(cd -P "$(dirname "$script_path")" && pwd)"
+        local dir
+        dir="$(cd -P "$(dirname "$script_path")" && pwd)" || true
         script_path="$(readlink "$script_path")"
         [[ "$script_path" != /* ]] && script_path="$dir/$script_path"
     done

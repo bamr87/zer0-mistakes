@@ -159,7 +159,8 @@ create_github_release() {
     fi
     
     # Save release notes to temp file
-    local notes_file=$(mktemp)
+    local notes_file
+    notes_file=$(mktemp)
     echo "$release_notes" > "$notes_file"
     
     # Create release

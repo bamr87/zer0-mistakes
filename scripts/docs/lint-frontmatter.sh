@@ -126,13 +126,12 @@ author: bamr87
 parse_args "$@"
 
 total_files=0
-for f in $(list_docs_files); do total_files=$((total_files + 1)); done
+for _ in $(list_docs_files); do total_files=$((total_files + 1)); done
 log "Checking $total_files docs files for required front matter..."
 echo ""
 
 for filepath in $(list_docs_files); do
     relpath="${filepath#$REPO_ROOT/}"
-    missing=()
 
     # Check if front matter exists at all
     local_first_line=""

@@ -86,6 +86,7 @@ validate_theme_connection() {
             return 0
         fi
         if grep -q 'jekyll-theme-zer0' "$site_dir/Gemfile" 2>/dev/null; then
+            # shellcheck disable=SC2034  # documented output global, read by scripts/migrate.sh
             THEME_CONNECTION_TYPE="gem"
             debug "Theme connection: Gemfile gem"
             return 0

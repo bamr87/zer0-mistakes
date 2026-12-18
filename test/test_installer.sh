@@ -20,6 +20,7 @@ VERBOSE=0
 # Auto-enable AI tier when an OpenAI key is in scope (skip otherwise).
 [[ -n "${OPENAI_API_KEY:-}" ]] && WITH_AI=1
 
+# shellcheck disable=SC2034  # --verbose sets VERBOSE for CLI compatibility only
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --ai)        WITH_AI=1 ;;
@@ -37,7 +38,7 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-c_red=$'\033[31m'; c_grn=$'\033[32m'; c_dim=$'\033[2m'; c_off=$'\033[0m'
+c_red=$'\033[31m'; c_grn=$'\033[32m'; c_off=$'\033[0m'
 pass() { printf "  %s✓%s %s\n" "$c_grn" "$c_off" "$1"; PASS=$((PASS+1)); }
 fail() { printf "  %s✗%s %s\n" "$c_red" "$c_off" "$1"; FAIL=$((FAIL+1)); }
 

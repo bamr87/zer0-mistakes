@@ -344,6 +344,7 @@ run_install_script() {
     set -e
     
     # Capture output
+    # shellcheck disable=SC2034  # documented output global (see header)
     INSTALL_STDOUT=$(cat "$stdout_file")
     INSTALL_STDERR=$(cat "$stderr_file")
     
@@ -416,7 +417,6 @@ run_test() {
     start_time=$(date +%s)
     
     local test_result="FAIL"
-    local error_message=""
     
     # Run the test function
     set +e
@@ -441,7 +441,8 @@ run_test() {
     local results_dir
     results_dir="$(dirname "${BASH_SOURCE[0]}")/../results"
     if [[ -d "$results_dir" ]]; then
-        local result_file="$results_dir/install_test_$(date +%s%N).json"
+        local result_file
+        result_file="$results_dir/install_test_$(date +%s%N).json"
         cat > "$result_file" << EOF
 {
   "name": "$test_name",

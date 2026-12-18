@@ -41,7 +41,6 @@ TOTAL_FILES=0
 TOTAL_ERRORS=0
 TOTAL_WARNINGS=0
 TOTAL_FIXED=0
-TOTAL_SKIPPED=0
 
 # Schema cache (populated once per run by load_schema_cache)
 SCHEMA_DATETIME_PATTERN=""
