@@ -75,3 +75,12 @@
 @import "core/code-copy";
 @import "core/syntax";
 
+// 10. Styles moved out of inline <style> blocks in includes/layouts. Imported
+//     LAST, where the inline blocks sat in the cascade (after all of main.css),
+//     so equal-specificity ties resolve exactly as before. Layout-only rules
+//     are scoped with :where(.zer0-layout-<name>), which adds no specificity.
+@import "components/ai-chat";
+@import "components/cookie-consent-modal";
+@import "layouts/section-page";
+@import "layouts/news";
+@import "layouts/sitemap";
