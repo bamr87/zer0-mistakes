@@ -1675,7 +1675,7 @@ features:
     references:
       data: "_data/roadmap.yml"
       page: "pages/roadmap.md"
-      script: "scripts/generate-roadmap.sh"
+      script: "scripts/generate-roadmap.rb"
 
   - id: ZER0-053
     title: "Vendored Bootstrap & Icon Assets"
