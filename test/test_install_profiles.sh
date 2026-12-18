@@ -16,9 +16,13 @@ INSTALL_BIN="$PROJECT_ROOT/scripts/bin/install"
 source "$SCRIPT_DIR/lib/install_test_utils.sh"
 setup_cleanup_trap
 
+# shellcheck disable=SC2034  # read via ${!expected_var} indirection
 EXPECTED_minimal="Gemfile _config.yml index.md INSTALLATION.md"
+# shellcheck disable=SC2034  # read via ${!expected_var} indirection
 EXPECTED_full="Gemfile _config.yml _data index.md pages/_about pages/_docs pages/blog.md docker-compose.yml"
+# shellcheck disable=SC2034  # read via ${!expected_var} indirection
 EXPECTED_github="Gemfile _config.yml"
+# shellcheck disable=SC2034  # read via ${!expected_var} indirection
 EXPECTED_fork="Gemfile _config.yml"
 
 run_profile_test() {

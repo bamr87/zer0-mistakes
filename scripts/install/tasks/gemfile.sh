@@ -19,7 +19,6 @@ task_gemfile_run() {
 
     local tmpl
     local profile="${SPEC_PROFILE:-default}"
-    local theme_source="${SPEC_THEME_SOURCE:-${THEME_SOURCE:-gem}}"
 
     case "$profile" in
         github-pages)

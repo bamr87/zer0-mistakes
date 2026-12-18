@@ -73,7 +73,8 @@ test_file_permissions() {
     )
 
     for script in "${scripts[@]}"; do
-        local script_name=$(basename "$script")
+        local script_name
+        script_name=$(basename "$script")
         run_test "$script_name is executable" "test -x '$script'"
     done
 }
@@ -87,7 +88,8 @@ test_commit_analysis() {
 
     # Test with sample commit ranges (if we have git history)
     if git rev-list --count HEAD >/dev/null 2>&1; then
-        local commit_count=$(git rev-list --count HEAD)
+        local commit_count
+        commit_count=$(git rev-list --count HEAD)
 
         if [[ $commit_count -gt 1 ]]; then
             # Test analyzing last commit (through the wrapper, like the workflow)
@@ -133,7 +135,8 @@ test_integration() {
 
     # Validate that the commit-analysis wrapper returns a usable bump type
     if git rev-list --count HEAD >/dev/null 2>&1; then
-        local commit_count=$(git rev-list --count HEAD)
+        local commit_count
+        commit_count=$(git rev-list --count HEAD)
         if [[ $commit_count -gt 0 ]]; then
             run_test "Integration: commit analysis returns valid output" "$ANALYZE_WRAPPER HEAD~1..HEAD | grep -E '^(patch|minor|major|none)$'"
         fi

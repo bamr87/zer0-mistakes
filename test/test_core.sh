@@ -17,7 +17,6 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 PURPLE='\033[0;35m'
-CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 # Test configuration
@@ -102,7 +101,8 @@ run_test() {
     log_test "Running: $test_name"
     TESTS_TOTAL=$((TESTS_TOTAL + 1))
     
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local test_result="FAIL"
     local error_message=""
     
@@ -124,11 +124,13 @@ run_test() {
         log_error "$test_name - $error_message"
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record test result
-    local result_file="$TEST_RESULTS_DIR/core_test_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/core_test_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "name": "$test_name",

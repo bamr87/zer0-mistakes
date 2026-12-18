@@ -70,13 +70,15 @@ deploy_slug_var() {
 deploy_load_module() {
     local slug="$1"
     local repo_root="${2:-$(deploy_repo_root)}"
-    local module="$(deploy_modules_dir "$repo_root")/${slug}.sh"
+    local module
+    module="$(deploy_modules_dir "$repo_root")/${slug}.sh"
     if [ ! -f "$module" ]; then
         log_error "Deploy module not found: $module"
         return 1
     fi
     # shellcheck disable=SC1090
     . "$module"
+    # shellcheck disable=SC2034  # documented output global for callers
     DEPLOY_LAST_LOADED="$slug"
 }
 

@@ -58,7 +58,8 @@ analyze_commit() {
     fi
     
     # Check commit message patterns for conventional commits
-    local subject_line=$(echo "$commit_message" | head -1)
+    local subject_line
+    subject_line=$(echo "$commit_message" | head -1)
     
     # Conventional Commits "!" breaking-change marker (MAJOR)
     # Matches: feat!:, fix!:, feat(scope)!:, refactor(api)!:, etc.
@@ -128,7 +129,8 @@ analyze_commit() {
         # Determine bump level based on file analysis
         if [[ $critical_files -gt 0 ]]; then
             # But only if there are significant changes to critical files
-            local lines_changed=$(git diff --shortstat "$commit_hash^" "$commit_hash" 2>/dev/null | grep -oE '[0-9]+ insertion|[0-9]+ deletion' | grep -oE '[0-9]+' | paste -sd+ | bc 2>/dev/null || echo "0")
+            local lines_changed
+            lines_changed=$(git diff --shortstat "$commit_hash^" "$commit_hash" 2>/dev/null | grep -oE '[0-9]+ insertion|[0-9]+ deletion' | grep -oE '[0-9]+' | paste -sd+ | bc 2>/dev/null || echo "0")
             if [[ $lines_changed -gt 10 ]]; then
                 echo "minor"  # Significant changes to critical files = minor
                 return 0
