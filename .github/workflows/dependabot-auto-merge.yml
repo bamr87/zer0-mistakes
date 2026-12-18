@@ -13,6 +13,12 @@
 # GitHub Actions bumps are never labelled: they edit .github/workflows/, which
 # auto-merge.yml's guard always rejects, so labelling them only turned that
 # job red on every Dependabot rebase.
+#
+# Trigger: `pull_request`, not `pull_request_target`. Since 2026-12-02 GitHub
+# blocks `pull_request_target` by default in public repositories, and every run
+# ended in `startup_failure`. On `pull_request`, a Dependabot run gets a
+# read-only token unless `permissions:` raises it, which the block below does.
+# This is the trigger dependabot/fetch-metadata documents.
 
 name: Dependabot auto-merge
 
@@ -21,7 +27,7 @@ permissions:
   pull-requests: write
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 jobs:
@@ -35,8 +41,8 @@ jobs:
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 
-      # NOTE: this job deliberately does not check out the repo (it runs under
-      # pull_request_target, so the PR head is untrusted). Without a checkout
+      # NOTE: this job deliberately does not check out the repo; it needs only
+      # the API. Without a checkout
       # `gh` has no git remote to infer the repository from and fails with
       # "fatal: not a git repository" — GH_REPO gives it the target explicitly.
       # Same class of gotcha as the `gh pr diff`/`gh pr merge` notes in

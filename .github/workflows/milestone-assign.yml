@@ -7,15 +7,18 @@ name: Assign merged PRs to milestone
 # release-please PR remains the source of truth for the pending version; the
 # milestone is the human-readable intent overlay.
 #
-# Safe pattern (mirrors auto-merge.yml): pull_request_target with NO checkout of
-# untrusted PR head — it only calls the REST API with the repo token.
+# Trigger: `pull_request` (closed), not `pull_request_target`. Since 2026-12-02
+# GitHub blocks `pull_request_target` by default in public repositories, and
+# every run ended in `startup_failure`. No checkout: it only calls the REST API
+# with the repo token. A fork PR's token is read-only, so fork PRs are skipped
+# and a maintainer sets their milestone by hand.
 
 permissions:
   issues: write
   pull-requests: write
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 
 concurrency:
@@ -26,12 +29,15 @@ jobs:
   assign:
     if: >-
       github.event.pull_request.merged == true &&
-      github.event.pull_request.milestone == null
+      github.event.pull_request.milestone == null &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Assign to the sole open milestone (if exactly one)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No checkout, so `gh pr edit` has no git remote to infer the repo from.
+          GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           mapfile -t titles < <(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open" --jq '.[].title')

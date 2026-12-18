@@ -171,7 +171,7 @@ Squash-merges same-repo `auto:issue` PRs once all checks are green, with a merge
 
 ### `auto-merge.yml` — Auto-merge low-risk PRs
 
-**Triggers:** `pull_request_target` on labeled/updated PRs
+**Triggers:** `pull_request` on labeled/updated same-repo PRs (GitHub blocks `pull_request_target` by default in public repos since 2026-12-02)
 
 Enables GitHub native auto-merge for PRs labeled `auto-merge`, after a denylist check that blocks version/release/CI/plugin/script files. Required checks (including `evidence-gate`) remain the actual gate.
 
@@ -183,7 +183,7 @@ For failed PR runs where the PR opted in via the `auto-fix` label: runs Claude C
 
 ### `milestone-assign.yml` — Milestone assignment
 
-**Triggers:** `pull_request_target` (closed)
+**Triggers:** `pull_request` (closed), same-repo PRs only
 
 Assigns merged PRs to the milestone when exactly one is open; otherwise no-op.
 
