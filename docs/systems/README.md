@@ -14,6 +14,7 @@ Infrastructure, CI/CD, release automation, and dependency management for the Zer
 | [Dependency Management](dependency-management.md) | Zero Pin + Lockfile + weekly automated update strategy |
 | [Ruby Version Management](ruby-version-management.md) | Why Ruby 3.3, upgrade path, CI matrix |
 | [GitHub Secrets Setup](github-secrets-setup.md) | Required GitHub Actions secrets (Docker Hub, RubyGems) |
+| [Site Diff](site-diff.md) | Build-twice PR job that reports changed pages and the evidence a reviewer needs; reusable by fleet sites |
 | [Zero Pin Strategy](ZERO_PIN_STRATEGY.md) | Rationale for unpinned Gemfile with committed lockfile |
 
 ## Quick Reference
