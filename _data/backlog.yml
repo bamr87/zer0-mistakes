@@ -84,7 +84,7 @@ tasks:
       completed, v1.10/v1.11 recorded, v1.12 active.
     acceptance:
       - "Roadmap version line and gem version no longer contradict (either remapped or an explicit mapping note added to `_data/roadmap.yml` and `pages/roadmap.md`)."
-      - "`./scripts/generate-roadmap.sh --check` passes after the change."
+      - "`./scripts/generate-roadmap.rb --check` passes after the change."
       - "No edit to `lib/jekyll-theme-zer0/version.rb`."
     links: { issue: null, pr: null, roadmap: null }
     created: 2026-05-31
@@ -106,7 +106,7 @@ tasks:
     acceptance:
       - "`meta.updated` set to the current date."
       - "Active/planned statuses reviewed against shipped work."
-      - "`./scripts/generate-roadmap.sh --check` passes."
+      - "`./scripts/generate-roadmap.rb --check` passes."
     links: { issue: null, pr: null, roadmap: null }
     created: 2026-05-31
     updated: 2026-06-10
