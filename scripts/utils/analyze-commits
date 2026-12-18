@@ -212,6 +212,8 @@ main() {
     
     # Get list of commits in range
     local commits
+    # shellcheck disable=SC2207  # rev-list emits whitespace-free SHAs; the
+    # assignment keeps git's exit status so a bad range is still detected.
     if ! commits=($(git rev-list --reverse "$commit_range" 2>/dev/null)); then
         log_warning "No commits found in range: $commit_range"
         echo "none"

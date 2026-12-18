@@ -399,6 +399,7 @@ scan_collection() {
     fi
 
     if [[ -d "$REPO_ROOT/$dir_part" ]]; then
+        # shellcheck disable=SC2086  # $find_depth_flag is intentionally empty-or-one-flag
         while IFS= read -r -d '' filepath; do
             # Skip Obsidian/Jekyll template directories — these contain
             # placeholder front matter ({{title}}, {{date}}) that is never
@@ -408,7 +409,6 @@ scan_collection() {
             esac
             validate_file "$filepath" "$collection"
             files_found=$((files_found + 1))
-        # shellcheck disable=SC2086
         done < <(find "$REPO_ROOT/$dir_part" $find_depth_flag -name "*.md" -print0 2>/dev/null)
     fi
 

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # =========================================================================
 # Zer0-Mistakes Theme — Migration Utility
@@ -94,7 +94,7 @@ while [[ $# -gt 0 ]]; do
         --force)          FORCE=true; shift ;;
         --verify)         ACTION="verify"; shift ;;
         --dry-run)        DRY_RUN=true; shift ;;
-        --verbose)        VERBOSE=true; shift ;;
+        --verbose)        VERBOSE=true; export VERBOSE; shift ;;
         --non-interactive) INTERACTIVE=false; shift ;;
         -h|--help)        usage ;;
         -*)               error "Unknown option: $1" ;;

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Feature: ZER0-053
 
 # Vendor asset installer for zer0-mistakes Jekyll theme
