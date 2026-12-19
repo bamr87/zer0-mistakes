@@ -9,6 +9,16 @@
 (function() {
     'use strict';
 
+    /** Mirrors shortcutsEnabled() in modules/navigation/config.js (classic script, no import). */
+    function singleKeyShortcutsOn() {
+        if (document.documentElement.getAttribute('data-zer0-shortcuts') === 'false') return false;
+        try {
+            return localStorage.getItem('zer0-shortcuts') !== 'off';
+        } catch (e) {
+            return true;
+        }
+    }
+
     /**
      * If modal is visible, hide it and run next() on hidden.bs.modal; else run next() now.
      */
@@ -151,7 +161,10 @@
             if (event.target.matches('input, textarea, select, [contenteditable="true"]')) {
                 return;
             }
-            const isSearchSlash = event.key === '/' || event.code === 'Slash';
+            // "/" is a single-character shortcut (WCAG 2.1.4): honour the
+            // site/visitor switch (see modules/navigation/config.js). The
+            // Cmd/Ctrl+K chord carries a modifier and stays available.
+            const isSearchSlash = (event.key === '/' || event.code === 'Slash') && singleKeyShortcutsOn();
             const isSearchShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
             if (isSearchSlash || isSearchShortcut) {
                 event.preventDefault();
