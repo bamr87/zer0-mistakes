@@ -601,6 +601,29 @@ test_liquid_raw_balance() {
     fi
 }
 
+test_no_inline_style() {
+    log_step "Checking includes/layouts for static inline <style> blocks"
+
+    cd "$PROJECT_ROOT"
+
+    # Sass rule 4 (.github/instructions/sass.instructions.md): styles live in
+    # _sass/ partials compiled into main.css. The only blocks allowed inline
+    # are the ones generated from _config.yml values at build time.
+    local allowed='id="nanobar-theme"|data-zer0-bg-overrides|id="zer0-tokens-inline"'
+    local found
+    found=$(git grep -nE '<style([[:space:]>]|$)' -- '_includes/*' '_layouts/*' \
+        | grep -vE "$allowed" \
+        | grep -vE '^[^:]+:[0-9]+:.*(comment|Inline <style|inline <style|<style> block)' || true)
+
+    if [[ -z "$found" ]]; then
+        log_success "No static inline <style> blocks in _includes/ or _layouts/"
+        return 0
+    fi
+    log_error "Static inline <style> found; move it into a _sass/ partial:"
+    echo "$found"
+    return 1
+}
+
 test_shell_lint() {
     log_step "Checking shell scripts with ShellCheck (warning severity)"
 
@@ -958,6 +981,7 @@ run_quality_tests() {
     run_test "Frontmatter Schema Validation" "test_frontmatter_lint" "content"
     run_test "Liquid Raw Block Balance" "test_liquid_raw_balance" "content"
     run_test "Shell Script Lint" "test_shell_lint" "content"
+    run_test "No Inline Style Blocks" "test_no_inline_style" "content"
     
     # Compatibility Tests
     log_info "=== COMPATIBILITY TESTS ==="
