@@ -20,7 +20,8 @@ categorize_commit() {
     local subject
     
     subject=$(get_commit_subject "$commit_hash")
-    local subject_lower=$(echo "$subject" | tr '[:upper:]' '[:lower:]')
+    local subject_lower
+    subject_lower=$(echo "$subject" | tr '[:upper:]' '[:lower:]')
     
     debug "Categorizing: $subject"
     
@@ -121,7 +122,6 @@ generate_changelog() {
     
     # Parse and categorize commits using parallel indexed arrays (Bash 3.2 compatible)
     # Category names in order
-    local category_names=("breaking" "added" "changed" "deprecated" "removed" "fixed" "security" "other")
     
     # Initialize category content arrays
     local cat_breaking=""
@@ -134,7 +134,7 @@ generate_changelog() {
     local cat_other=""
     
     local commit_count=0
-    while IFS='|' read -r hash subject author date; do
+    while IFS='|' read -r hash subject _author date; do
         [[ -z "$hash" ]] && continue
         
         commit_count=$((commit_count + 1))

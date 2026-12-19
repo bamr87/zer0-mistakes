@@ -226,8 +226,10 @@ version_less_than() {
     local v2="$2"
     
     # Convert versions to comparable format
-    local v1_comparable=$(echo "$v1" | awk -F. '{ printf("%d%03d%03d\n", $1,$2,$3); }')
-    local v2_comparable=$(echo "$v2" | awk -F. '{ printf("%d%03d%03d\n", $1,$2,$3); }')
+    local v1_comparable
+    v1_comparable=$(echo "$v1" | awk -F. '{ printf("%d%03d%03d\n", $1,$2,$3); }')
+    local v2_comparable
+    v2_comparable=$(echo "$v2" | awk -F. '{ printf("%d%03d%03d\n", $1,$2,$3); }')
     
     [[ $v1_comparable -lt $v2_comparable ]]
 }

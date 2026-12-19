@@ -31,7 +31,8 @@ _FS_VERBOSE="${_FS_VERBOSE:-0}"
 fs_backup_file() {
     local file="$1"
     [ -e "$file" ] || return 0
-    local bak="${file}.backup.$(date +%Y%m%d_%H%M%S)"
+    local bak
+    bak="${file}.backup.$(date +%Y%m%d_%H%M%S)"
     if [[ "${_FS_DRY_RUN:-0}" == "1" ]]; then
         log_debug "[dry-run] would backup: $file → $bak"
         return 0
@@ -85,7 +86,8 @@ fs_copy_dir() {
 
     if [[ -d "$dest" ]]; then
         if [[ "${_FS_BACKUP:-1}" == "1" ]]; then
-            local bak="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
+            local bak
+            bak="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
             cp -a "$dest" "$bak"
             log_warning "Backed up dir: $(basename "$dest") → $(basename "$bak")"
         fi

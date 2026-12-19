@@ -10,7 +10,7 @@ This directory contains the CI/CD workflows for the zer0-mistakes Jekyll theme.
 ├───────────────────────────────────────────────────────────────────────┤
 │                                                                       │
 │  Pull request ──────► ci.yml, evidence-gate.yml, secret-scan.yml,    │
-│                       governance.yml,                                │
+│                       governance.yml, site-diff.yml,                 │
 │                       visual-evidence-autogen.yml (same-repo UI PRs),│
 │                       ai-content-review.yml*, codeql.yml*,           │
 │                       install-matrix.yml*, sync.yml* (path-filtered*)│
@@ -69,6 +69,12 @@ Requires any PR that touches UI paths (`_sass/`, `_includes/`, `_layouts/`,
 **Triggers:** Pull Requests from this repo (never forks) — `opened`, `synchronize`, `reopened`, `ready_for_review`, and `unlabeled` (only when the label removed is `skip-evidence` / `no-visual-change`). Deliberately **not** `labeled`: adding a label can only suppress this lane, so a `labeled` event has no work to do, and each one used to start a run that cancelled the render already in flight.
 
 The **producer** behind the evidence gate and the pixel tier. A Python orchestrator (`scripts/ci/visual_evidence_autogen.py`) plans from the PR's diff, brings Jekyll up with `docker compose`, runs the PR's own `test/visual/<slug>-evidence.mjs` generators — or the generic base-vs-head generator `test/visual/pr-evidence.mjs`, which renders the base branch and the head side by side — and verifies the 9-skin baselines, all inside the same jammy Playwright image `ci.yml` compares with. The `visual-evidence-reviewer` agent then views the expected | actual | diff montage and writes a verdict; **only an `intentional` verdict lets code regenerate the baselines** (#417: a blessed regression and a green check are indistinguishable). Generated folders and, when blessed, `test/visual/snapshots/` are committed to the PR branch with a `[visual-autogen]` marker; one sticky comment shows the images. Loop guard + three-commit budget per PR; kill switch `VISUAL_EVIDENCE_AUTOGEN_ENABLED=false`; per-PR opt-out via the gate's labels. Born from PR #454, which sat red with nine legitimately stale baselines that no Docker-less agent could refresh. `ci-self-repair.yml` stands down when `Visual Snapshots` is the only red job.
+
+### `site-diff.yml` — Site diff (report-only, reusable)
+
+**Triggers:** Pull Requests (all); `workflow_call` for fleet sites.
+
+Builds the site at the PR's base (the merge commit's first parent) and at its head, compares the two output trees with `scripts/ci/site_diff.py`, and reports which pages changed (`text`, `markup`, `metadata`, `added`, `removed`), which other files changed, and the evidence a reviewer needs (`none`, `pages`, or `global` with one page per template). Build noise (timestamps, cache busters, build stamps) is normalised away. Report in the job summary, a `site-diff-report` artifact, and one sticky PR comment posted by a separate job that holds the only write token. Never fails on what it finds; fails only when a build fails. Fleet sites call it with their own `build-command`. See [`docs/systems/site-diff.md`](../../docs/systems/site-diff.md).
 
 ### `secret-scan.yml` — Secret scan
 
@@ -171,7 +177,7 @@ Squash-merges same-repo `auto:issue` PRs once all checks are green, with a merge
 
 ### `auto-merge.yml` — Auto-merge low-risk PRs
 
-**Triggers:** `pull_request_target` on labeled/updated PRs
+**Triggers:** `pull_request` on labeled/updated same-repo PRs (GitHub blocks `pull_request_target` by default in public repos since 2026-12-02)
 
 Enables GitHub native auto-merge for PRs labeled `auto-merge`, after a denylist check that blocks version/release/CI/plugin/script files. Required checks (including `evidence-gate`) remain the actual gate.
 
@@ -183,7 +189,7 @@ For failed PR runs where the PR opted in via the `auto-fix` label: runs Claude C
 
 ### `milestone-assign.yml` — Milestone assignment
 
-**Triggers:** `pull_request_target` (closed)
+**Triggers:** `pull_request` (closed), same-repo PRs only
 
 Assigns merged PRs to the milestone when exactly one is open; otherwise no-op.
 

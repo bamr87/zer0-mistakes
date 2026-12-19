@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # =========================================================================
 # Zer0-Mistakes Fork Cleanup Script

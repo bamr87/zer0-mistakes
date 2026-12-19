@@ -102,7 +102,8 @@ run_test() {
     log_test "Running: $test_name"
     TESTS_TOTAL=$((TESTS_TOTAL + 1))
     
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local test_result="FAIL"
     local error_message=""
     
@@ -124,11 +125,13 @@ run_test() {
         log_error "$test_name - $error_message"
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record test result
-    local result_file="$TEST_RESULTS_DIR/quality_test_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/quality_test_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "name": "$test_name",
@@ -318,10 +321,10 @@ test_html_semantic_structure() {
         fi
         
         # Check for proper heading structure
-        local heading_issues=0
         find "_site" -name "*.html" | while read -r file; do
             # Check for h1 tags (multiple h1s are valid in HTML5 sectioning)
-            local h1_count=$(grep -c '<h1' "$file" 2>/dev/null || echo "0")
+            local h1_count
+            h1_count=$(grep -c '<h1' "$file" 2>/dev/null) || h1_count=0
             if [[ $h1_count -eq 0 ]]; then
                 log_info "No h1 tag found in $(basename "$file")"
             fi
@@ -345,7 +348,8 @@ test_image_alt_text() {
         local images_without_alt=0
         find "_site" -name "*.html" -exec grep -l '<img' {} \; | while read -r file; do
             # Count images without alt attributes
-            local img_without_alt=$(grep -o '<img[^>]*>' "$file" | grep -v 'alt=' | wc -l)
+            local img_without_alt
+            img_without_alt=$(grep -o '<img[^>]*>' "$file" | { grep -v 'alt=' || true; } | wc -l)
             if [[ $img_without_alt -gt 0 ]]; then
                 log_warning "Images without alt text found in $(basename "$file"): $img_without_alt"
                 images_without_alt=$((images_without_alt + img_without_alt))
@@ -357,7 +361,7 @@ test_image_alt_text() {
         fi
     else
         # Check source files
-        find . -name "*.md" -o -name "*.html" | xargs grep -l '!\[' | while read -r file; do
+        find . \( -name "*.md" -o -name "*.html" \) -print0 | xargs -0 grep -l '!\[' | while read -r file; do
             # Check markdown images
             if grep '!\[\]' "$file" | head -1 | grep -q .; then
                 log_warning "Markdown images without alt text found in $(basename "$file")"
@@ -376,11 +380,11 @@ test_color_contrast() {
     cd "$TEST_SITE_DIR"
     
     # Basic check for color-related CSS
-    if find . -name "*.css" -o -name "*.scss" -exec grep -l 'color\|background' {} \; | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l 'color\|background' {} \; | head -1 | grep -q .; then
         log_success "Color definitions found in stylesheets"
         
         # Check for potential low-contrast combinations
-        if find . -name "*.css" -o -name "*.scss" -exec grep -l '#fff.*#000\|#000.*#fff\|white.*black\|black.*white' {} \; | head -1 | grep -q .; then
+        if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l '#fff.*#000\|#000.*#fff\|white.*black\|black.*white' {} \; | head -1 | grep -q .; then
             log_success "High contrast color combinations detected"
         else
             log_info "No obvious high-contrast combinations found - manual review recommended"
@@ -398,7 +402,7 @@ test_keyboard_navigation() {
     cd "$TEST_SITE_DIR"
     
     # Check for focus indicators in CSS
-    if find . -name "*.css" -o -name "*.scss" -exec grep -l 'focus\|:focus' {} \; | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -exec grep -l 'focus\|:focus' {} \; | head -1 | grep -q .; then
         log_success "Focus indicators found in stylesheets"
     else
         log_warning "No focus indicators found in stylesheets"
@@ -597,6 +601,42 @@ test_liquid_raw_balance() {
     fi
 }
 
+test_shell_lint() {
+    log_step "Checking shell scripts with ShellCheck (warning severity)"
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v shellcheck &>/dev/null; then
+        log_warning "shellcheck not installed - skipping (pip install shellcheck-py)"
+        return 0
+    fi
+
+    # Every tracked shell script: *.sh / *.bash files plus extensionless
+    # files with a sh/bash shebang (scripts/bin/*, scripts/utils/*, ...).
+    local -a shell_files=()
+    local f
+    while IFS= read -r -d '' f; do
+        [[ -f "$f" ]] || continue
+        case "$f" in
+            node_modules/*|vendor/*|*.md) continue ;;
+            *.sh|*.bash) shell_files+=("$f"); continue ;;
+        esac
+        if head -n 1 "$f" 2>/dev/null | grep -qE '^#!.*\b(ba)?sh\b'; then
+            shell_files+=("$f")
+        fi
+    done < <(git ls-files -z)
+
+    local lint_output
+    if lint_output=$(shellcheck -S warning -f gcc "${shell_files[@]}" 2>&1); then
+        log_success "ShellCheck clean at warning severity (${#shell_files[@]} scripts)"
+        return 0
+    else
+        log_error "ShellCheck findings (warning or worse)"
+        echo "$lint_output"
+        return 1
+    fi
+}
+
 #
 # COMPATIBILITY TESTS
 #
@@ -705,7 +745,7 @@ test_browser_compatibility() {
     cd "$TEST_SITE_DIR"
     
     # Check for modern CSS features that might need fallbacks
-    if find . -name "*.css" -o -name "*.scss" | xargs grep -l 'grid\|flex\|css-variables\|--' 2>/dev/null | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -print0 | xargs -0 grep -l 'grid\|flex\|css-variables\|--' 2>/dev/null | head -1 | grep -q .; then
         log_info "Modern CSS features detected - ensure browser compatibility"
     fi
     
@@ -717,7 +757,7 @@ test_browser_compatibility() {
     fi
     
     # Check for responsive design indicators
-    if find . -name "*.css" -o -name "*.scss" | xargs grep -l 'media.*query\|@media' 2>/dev/null | head -1 | grep -q .; then
+    if find . \( -name "*.css" -o -name "*.scss" \) -print0 | xargs -0 grep -l 'media.*query\|@media' 2>/dev/null | head -1 | grep -q .; then
         log_success "Responsive design indicators found"
     else
         log_info "No responsive design indicators found"
@@ -752,7 +792,8 @@ test_build_performance() {
     
     if command -v bundle &>/dev/null && command -v jekyll &>/dev/null; then
         # Create temporary test site
-        local temp_site=$(mktemp -d -t jekyll-perf-test-XXXXXX)
+        local temp_site
+        temp_site=$(mktemp -d -t jekyll-perf-test-XXXXXX)
         cp -r . "$temp_site/"
         cd "$temp_site"
         
@@ -760,9 +801,11 @@ test_build_performance() {
         rm -rf _site
         
         # Measure build time
-        local start_time=$(date +%s)
+        local start_time
+        start_time=$(date +%s)
         if bundle exec jekyll build --quiet; then
-            local end_time=$(date +%s)
+            local end_time
+            end_time=$(date +%s)
             local build_time=$((end_time - start_time))
             
             log_info "Jekyll build completed in ${build_time} seconds"
@@ -914,6 +957,7 @@ run_quality_tests() {
     run_test "Preview Image URLs" "test_preview_image_urls" "content"
     run_test "Frontmatter Schema Validation" "test_frontmatter_lint" "content"
     run_test "Liquid Raw Block Balance" "test_liquid_raw_balance" "content"
+    run_test "Shell Script Lint" "test_shell_lint" "content"
     
     # Compatibility Tests
     log_info "=== COMPATIBILITY TESTS ==="
@@ -941,11 +985,11 @@ generate_test_report() {
           timestamp: (.[0].timestamp // now | strftime("%Y-%m-%dT%H:%M:%SZ")),
           test_suite: "zer0-mistakes Quality Assurance Tests",
           environment: {
-            os: "'$(uname -s)'",
-            arch: "'$(uname -m)'",
-            ruby_available: '$(command -v ruby &>/dev/null && echo "true" || echo "false")',
-            jekyll_available: '$(command -v jekyll &>/dev/null && echo "true" || echo "false")',
-            bundle_available: '$(command -v bundle &>/dev/null && echo "true" || echo "false")'
+            os: "'"$(uname -s)"'",
+            arch: "'"$(uname -m)"'",
+            ruby_available: '"$(command -v ruby &>/dev/null && echo "true" || echo "false")"',
+            jekyll_available: '"$(command -v jekyll &>/dev/null && echo "true" || echo "false")"',
+            bundle_available: '"$(command -v bundle &>/dev/null && echo "true" || echo "false")"'
           },
           summary: {
             total: '"$TESTS_TOTAL"',

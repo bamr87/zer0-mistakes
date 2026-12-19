@@ -192,7 +192,8 @@ install_file() {
     fi
     
     # Create directory if needed
-    local dir=$(dirname "$dest_path")
+    local dir
+    dir=$(dirname "$dest_path")
     if [[ ! -d "$dir" ]]; then
         mkdir -p "$dir"
     fi
@@ -414,7 +415,8 @@ EOF
     ]'
     
     # Merge tasks
-    local temp_file=$(mktemp)
+    local temp_file
+    temp_file=$(mktemp)
     jq --argjson new "$new_tasks" '.tasks += $new' "$tasks_file" > "$temp_file" && mv "$temp_file" "$tasks_file"
     
     log "Added VS Code tasks"

@@ -12,6 +12,13 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.33.1](https://github.com/bamr87/zer0-mistakes/compare/v1.33.0...v1.33.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** stop content review failing on fork PRs ([#692](https://github.com/bamr87/zer0-mistakes/issues/692)) ([3639857](https://github.com/bamr87/zer0-mistakes/commit/36398579aa389e1be22e85a39572574a19149d8e))
+
 ## [1.33.0](https://github.com/bamr87/zer0-mistakes/compare/v1.32.0...v1.33.0) (2026-12-08)
 
 
@@ -1006,6 +1013,13 @@ feature docs with captured screenshots of both the broken widget and the giscus.
   demoted to `<h2>` otherwise; the CSS rule is gone. No visible change on `/`
   (evidence: [`test/visual/evidence/agent-issue-669/`](test/visual/evidence/agent-issue-669/README.md)
   — before/after identical at 6 widths, 9 skin baselines unchanged).
+- **Raster social previews for SVG covers**
+  ([#696](https://github.com/bamr87/zer0-mistakes/issues/696)). The theme uses a
+  configured raster companion for Open Graph and Twitter Cards and keeps the
+  original SVG on the page (evidence:
+  [`test/visual/evidence/social-preview-raster/`](test/visual/evidence/social-preview-raster/README.md)
+  — og:image moves from SVG to a raster image on 2 of 3 routes; the raster
+  control is unchanged).
 - **Page-feedback no-JS links open the consumer's issue form**
   ([#636](https://github.com/bamr87/zer0-mistakes/issues/636)). The FAB, the
   intro "Improve" link and the 404 report link hard-coded

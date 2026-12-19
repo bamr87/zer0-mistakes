@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # DEPLOY_<SLUG>_TITLE/SUMMARY are read via eval in registry.sh
 # scripts/lib/install/deploy/azure-swa.sh
 #
 # Deploy module: Azure Static Web Apps. Replaces the legacy

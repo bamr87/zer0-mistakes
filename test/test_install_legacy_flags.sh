@@ -36,7 +36,7 @@ run_legacy() {
 run_stdin_bootstrap() {
     local ws="$1"
     (
-        cd "$ws"
+        cd "$ws" || exit 1
         # Simulate README one-liner behavior: script executed from stdin.
         # Use stdin redirection (not a pipe) to avoid pipefail false negatives.
         bash -s -- --minimal "$ws" < "$INSTALL_SH" >/dev/null 2>&1

@@ -37,7 +37,7 @@ ok()      { echo -e "  ${GREEN}✓${NC} $1"; }
 bad()     { echo -e "  ${RED}✗${NC} $1"; OVERALL_STATUS=1; }
 note()    { echo -e "  ${YELLOW}…${NC} $1"; }
 
-cd "$PROJECT_ROOT"
+cd "$PROJECT_ROOT" || exit 1
 
 # The registry checker needs only the Ruby stdlib (yaml, date) — no project
 # gems — so we call `ruby` directly. It is written to tolerate both the macOS

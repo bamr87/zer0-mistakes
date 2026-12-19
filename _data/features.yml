@@ -1348,6 +1348,8 @@ features:
       issue: null
     tests:
       - "test/test_quality.sh"
+      - "test/test_social_preview_image.rb"
+      - "test/visual/features/social-preview-raster.spec.js"
     references:
       includes:
         - "_includes/content/seo.html"
@@ -1675,7 +1677,7 @@ features:
     references:
       data: "_data/roadmap.yml"
       page: "pages/roadmap.md"
-      script: "scripts/generate-roadmap.sh"
+      script: "scripts/generate-roadmap.rb"
 
   - id: ZER0-053
     title: "Vendored Bootstrap & Icon Assets"

@@ -82,7 +82,7 @@ EOF
 fi
 
 # Create .gitignore additions for gem development
-if ! grep -q "*.gem" .gitignore 2>/dev/null; then
+if ! grep -qF "*.gem" .gitignore 2>/dev/null; then
     log "Adding gem development entries to .gitignore..."
     cat >> .gitignore << 'EOF'
 

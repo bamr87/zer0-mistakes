@@ -207,10 +207,10 @@ All routines can also be run on demand from an interactive session, and the work
 ruby scripts/sync-backlog.rb --check
 
 # Preview the GitHub Issue calls without making changes
-./scripts/sync-backlog.sh --dry-run
+./scripts/sync-backlog.rb --dry-run
 
 # Actually sync (needs gh authenticated with issues: write)
-./scripts/sync-backlog.sh
+./scripts/sync-backlog.rb
 ```
 
 To **pause** the loop: disable the routines (and/or set tasks to `blocked`). To **remove a task from pickup**: set `status: blocked` or add the `agent-hold` label to its issue.

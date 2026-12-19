@@ -22,7 +22,7 @@ source "$LIB_DIR/common.sh"
 log_info() { info "$@"; }
 log_success() { success "$@"; }
 log_warning() { warn "$@"; }
-log_error() { echo -e "${RED}[ERROR]${NC} $@" >&2; }
+log_error() { echo -e "${RED}[ERROR]${NC} $*" >&2; }
 
 # Show usage
 show_usage() {
