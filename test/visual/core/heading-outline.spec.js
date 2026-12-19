@@ -207,8 +207,8 @@ test.describe('heading outline does not skip levels', { tag: '@critical' }, () =
 // pages that render the intro exposed two <h1>s (the docs index and nearly
 // every doc page among them). default.html now rewrites the body's first <h1>:
 // dropped (its id kept on an empty span) when it leads the body and repeats
-// the title, demoted to <h2> otherwise. The landing layout behind `/` already
-// hid its body <h1> in CSS; it is asserted here so it stays that way.
+// the title, demoted to <h2> otherwise. The landing layout behind `/` is
+// asserted here too; its own rewrite is pinned in the #669 block below.
 const SINGLE_H1_ROUTES = [
   { path: UI_ROUTES.home, why: 'home: landing layout' },
   { path: '/docs/', why: 'docs index: body heading differs from the title' },
@@ -256,5 +256,46 @@ test.describe('one h1 per page (#593)', { tag: '@critical' }, () => {
     await expect(heading).toBeVisible();
     expect(await heading.evaluate((el) => el.tagName)).toBe('H2');
     await expect(heading).toHaveText('Zer0-Mistakes Documentation');
+  });
+});
+
+// Regression: #669. The landing layout behind `/` hid the README's `# Title`
+// with `.landing-content-body > h1:first-of-type { display: none }`, so the
+// accessibility tree had one <h1> while the HTML had two (hero + README) --
+// what crawlers, validators and outline() see. The layout now rewrites the
+// body's first <h1> in Liquid. These count hidden headings on purpose.
+test.describe('one h1 in the HTML on the landing page (#669)', { tag: '@critical' }, () => {
+  test('exactly one <h1> in the DOM on the home page, hidden ones included', async ({ page }) => {
+    await waitForJekyll(page, UI_ROUTES.home);
+    test.skip((await page.locator('.landing-content-body').count()) === 0,
+      `${UI_ROUTES.home} is not the landing layout on this site`);
+    const h1s = (await outline(page)).filter((h) => h.level === 1);
+    expect(
+      h1s.map((h) => h.text),
+      `${UI_ROUTES.home} ships ${h1s.length} <h1> elements. The hero prints page.title; ` +
+      `the body's first <h1> is dropped when it repeats it, an <h2> otherwise (issue #669).`
+    ).toHaveLength(1);
+    await expect(page.locator('.landing-hero h1')).toHaveCount(1);
+  });
+
+  test('the landing body keeps its content and the dropped heading keeps its anchor', async ({ page }) => {
+    await waitForJekyll(page, UI_ROUTES.home);
+    const body = page.locator('.landing-content-body');
+    test.skip((await body.count()) === 0, `${UI_ROUTES.home} is not the landing layout on this site`);
+    await expect(body.locator('h1'), 'no <h1> left in the landing body').toHaveCount(0);
+    // Nothing else hides a body heading any more: every heading in the body is visible.
+    const hidden = await body.evaluate((root) =>
+      [...root.querySelectorAll('h2,h3,h4,h5,h6')]
+        .filter((el) => getComputedStyle(el).display === 'none')
+        .map((el) => (el.textContent || '').trim().slice(0, 40)));
+    expect(hidden, 'body headings hidden by CSS').toEqual([]);
+    // README-as-homepage: kramdown gave the README `# zer0-mistakes` id="zer0-mistakes";
+    // its id survives on an empty span so #zer0-mistakes links still land.
+    const title = await page.locator('.landing-hero h1').innerText();
+    const slug = title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    test.skip(slug === '', 'page title does not slugify');
+    const anchor = body.locator(`[id="${slug}"]`);
+    test.skip((await anchor.count()) === 0, 'the home page body does not open with a heading that repeats the title');
+    expect(await anchor.evaluate((el) => el.tagName)).toBe('SPAN');
   });
 });
