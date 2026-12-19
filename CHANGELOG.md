@@ -12,6 +12,18 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.33.2](https://github.com/bamr87/zer0-mistakes/compare/v1.33.1...v1.33.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **a11y:** code-copy falls back without navigator.clipboard and announces the outcome ([#687](https://github.com/bamr87/zer0-mistakes/issues/687)) ([780f98d](https://github.com/bamr87/zer0-mistakes/commit/780f98d24dcfba06220840217cf7062d69bee84e))
+* **a11y:** let site owners and visitors turn off single-key shortcuts (WCAG 2.1.4) ([#701](https://github.com/bamr87/zer0-mistakes/issues/701)) ([017456d](https://github.com/bamr87/zer0-mistakes/commit/017456d2613438ada26ce382b890090bf3434469))
+* **a11y:** section topic filters expose aria-pressed and announce the filtered count ([#688](https://github.com/bamr87/zer0-mistakes/issues/688)) ([55dbb01](https://github.com/bamr87/zer0-mistakes/commit/55dbb0181e668b1650dd336e757ee0ce43a7009a))
+* **ci:** move auto-merge workflows off pull_request_target ([#702](https://github.com/bamr87/zer0-mistakes/issues/702)) ([5f98171](https://github.com/bamr87/zer0-mistakes/commit/5f9817161df8cc8e524b7a083abbfc43cb6114c6))
+* **includes:** use raster images for SVG social previews ([#707](https://github.com/bamr87/zer0-mistakes/issues/707)) ([efb7f63](https://github.com/bamr87/zer0-mistakes/commit/efb7f63ebda93718d07f441034d187775f804d70))
+* **layouts:** one &lt;h1&gt; in the landing page HTML (a11y) ([#691](https://github.com/bamr87/zer0-mistakes/issues/691)) ([650e9aa](https://github.com/bamr87/zer0-mistakes/commit/650e9aa122070f845fdbd1cce1e3f32f612ffff7))
+
 ## [1.33.1](https://github.com/bamr87/zer0-mistakes/compare/v1.33.0...v1.33.1) (2026-12-14)
 
 

@@ -3,7 +3,7 @@
 # Regenerated automatically during each release (scripts/bin/release).
 # Consumers use this file via scripts/bin/audit-consumer to detect drift.
 
-version: "1.33.1" # x-release-please-version
+version: "1.33.2" # x-release-please-version
 generated_at: "2026-12-08T02:53:05Z"
 
 # Directories owned by this theme.  A consumer file in any of these paths

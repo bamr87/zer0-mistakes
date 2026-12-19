@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    jekyll-theme-zer0 (1.33.1)
+    jekyll-theme-zer0 (1.33.2)
       jekyll
 
 GEM
