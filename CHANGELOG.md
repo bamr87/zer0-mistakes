@@ -1003,6 +1003,13 @@ feature docs with captured screenshots of both the broken widget and the giscus.
 
 ### Fixed
 
+- **Raster social previews for SVG covers**
+  ([#696](https://github.com/bamr87/zer0-mistakes/issues/696)). The theme uses a
+  configured raster companion for Open Graph and Twitter Cards and keeps the
+  original SVG on the page (evidence:
+  [`test/visual/evidence/social-preview-raster/`](test/visual/evidence/social-preview-raster/README.md)
+  — og:image moves from SVG to a raster image on 2 of 3 routes; the raster
+  control is unchanged).
 - **Page-feedback no-JS links open the consumer's issue form**
   ([#636](https://github.com/bamr87/zer0-mistakes/issues/636)). The FAB, the
   intro "Improve" link and the 404 report link hard-coded

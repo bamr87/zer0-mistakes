@@ -1540,6 +1540,37 @@ test_section_topic_limits() {
     fi
 }
 
+test_social_preview_image() {
+    log_info "Testing SVG covers share a raster og:image/twitter:image (issue #696)..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v ruby &>/dev/null; then
+        log_warning "ruby not available for the social preview image check"
+        return 0
+    fi
+
+    # Builds fixture sites through jekyll-seo-tag and content/seo.html, so it
+    # needs the bundle (same load-path caveat as test_newsletter_gate).
+    local ruby_run=(ruby)
+    if ruby -e 'require "jekyll"; require "jekyll-seo-tag"' >/dev/null 2>&1; then
+        :
+    elif command -v bundle &>/dev/null && bundle exec ruby -e 'require "jekyll"; require "jekyll-seo-tag"' >/dev/null 2>&1; then
+        ruby_run=(bundle exec ruby)
+    else
+        log_warning "jekyll/jekyll-seo-tag not loadable; skipping the social preview image check"
+        return 0
+    fi
+
+    if "${ruby_run[@]}" test/test_social_preview_image.rb; then
+        log_success "SVG covers share a raster companion; raster covers and page.image are unchanged"
+        return 0
+    else
+        log_error "social preview image check failed (see above)"
+        return 1
+    fi
+}
+
 test_build_overlay_recipe() {
     log_info "Testing the documented safe-mode build overlay is Pages-faithful (issue #565)..."
 
@@ -2229,6 +2260,7 @@ run_core_tests() {
     run_test "Source Links (pager template, collections_dir)" "test_source_links" "unit"
     run_test "Newsletter Gate" "test_newsletter_gate" "unit"
     run_test "Section Topic Limits" "test_section_topic_limits" "unit"
+    run_test "Social Preview Image (SVG → raster)" "test_social_preview_image" "unit"
     run_test "Build Overlay Recipe" "test_build_overlay_recipe" "unit"
     run_test "Content Liquid Raw-Protected" "test_content_liquid_is_raw_protected" "unit"
     run_test "Preview Generator Unit Specs" "test_preview_generator_unit_specs" "unit"

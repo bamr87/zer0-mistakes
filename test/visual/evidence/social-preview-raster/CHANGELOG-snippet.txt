@@ -1,0 +1,2 @@
+<!-- CHANGELOG snippet — evidence: test/visual/evidence/social-preview-raster/ -->
+  (evidence: [`test/visual/evidence/social-preview-raster/`](test/visual/evidence/social-preview-raster/README.md) — og:image moves from SVG to a raster image on 2 of 3 routes)
