@@ -2787,7 +2787,7 @@ features:
     provenance:
       introduced_in: "1.34.0"
       pr: null
-      commit: null
+      commit: "e40aba0"
       issue: null
     tests:
       - "test/visual/features/theme-designs.spec.js"
