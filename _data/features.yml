@@ -2786,7 +2786,7 @@ features:
     date: 2026-12-22
     provenance:
       introduced_in: "1.34.0"
-      pr: null
+      pr: 712
       commit: "e40aba0"
       issue: null
     tests:
