@@ -61,6 +61,14 @@
   --bs-link-hover-color: #{$_llh};
   --zer0-color-link-hover: #{$_llh};
 
+  // The dark-mode link colours, published in BOTH modes for bands that are
+  // always dark (data-bs-theme="dark" on an element inside a light page, such as
+  // the marketing layout's page header). Bootstrap resets links there to its own
+  // blue; a component that opts in reads these instead. Additive: nothing else
+  // reads them, so no page changes colour.
+  --zer0-color-link-on-dark: #{$_ld};
+  --zer0-color-link-on-dark-hover: #{$_ldh};
+
   --zer0-color-border: rgba(#{$brand-rgb}, 0.28);
   --zer0-shadow-focus: 0 0 0 0.2rem rgba(#{$brand-rgb}, 0.25);
 

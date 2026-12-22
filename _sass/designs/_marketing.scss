@@ -1,0 +1,112 @@
+// ==========================================================================
+// Design: marketing — `theme_design: marketing` (ZER0-093)
+// ==========================================================================
+// A consulting-site look for pages a reader sees before they buy: heavy,
+// tight headings; cards with a hairline edge that lift when they are links;
+// rounder, bolder buttons; and a footer that leads with the site's own details
+// and puts the "Powered by" credits on a quiet line beneath them. Pair it with
+// the `marketing` layout (_layouts/marketing.html) for service, about and
+// contact pages; docs and posts keep their layouts and pick up the type.
+//
+// Form only: no rule here sets a colour token. Colour is the skin's
+// (_sass/theme/_skins.scss), so every skin works in light and dark mode.
+// Every rule is scoped to [data-theme-design="marketing"] on <html>, so other
+// designs never see it. Ported from bash-365.com's redesign.
+// ==========================================================================
+
+[data-theme-design="marketing"] {
+  --zer0-design-radius: var(--zer0-radius-xl, 0.75rem);
+  --zer0-design-hairline: var(--bs-border-color-translucent, rgba(128, 128, 128, 0.2));
+
+  // ---------- Type ---------------------------------------------------------------
+
+  h1,
+  .h1 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h2,
+  .h2,
+  h3,
+  .h3 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: var(--bs-secondary-color);
+  }
+
+  // ---------- Cards ----------------------------------------------------------------
+
+  .card {
+    --bs-card-border-color: var(--zer0-design-hairline);
+    --bs-card-border-radius: var(--zer0-design-radius);
+    --bs-card-inner-border-radius: calc(var(--zer0-design-radius) - 1px);
+    overflow: hidden;
+    transition:
+      transform var(--zer0-motion-duration-fast, 150ms) ease,
+      border-color var(--zer0-motion-duration-fast, 150ms) ease,
+      box-shadow var(--zer0-motion-duration-fast, 150ms) ease;
+  }
+
+  // A card that is one big link lifts and takes the accent edge; a card that is
+  // only a panel stays still, so motion always means "this goes somewhere".
+  .card:has(.stretched-link):hover,
+  .card:has(.stretched-link):focus-within {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--bs-link-color) 55%, transparent);
+    box-shadow: var(--zer0-shadow-md, 0 0.5rem 1.25rem rgba(0, 0, 0, 0.18));
+  }
+
+  .card-title a {
+    text-decoration: none;
+  }
+
+  // ---------- Buttons ------------------------------------------------------------
+
+  .btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: var(--zer0-radius-lg, 0.5rem);
+  }
+
+  .btn-lg {
+    --bs-btn-border-radius: var(--zer0-radius-lg, 0.5rem);
+  }
+
+  // ---------- Footer ---------------------------------------------------------------
+  // The credits are the theme footer's top row. On a site that sells something,
+  // its own contact details and links come first, so the credits move under the
+  // dark block as a quiet line. Order only: the markup and links are unchanged.
+
+  .bd-footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bd-footer > .footer-powered-by {
+    order: 2;
+    padding-block: 0.75rem;
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+
+  .bd-footer > .footer-dark-block {
+    order: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-design="marketing"] .card {
+    transition: none;
+  }
+
+  [data-theme-design="marketing"] .card:has(.stretched-link):hover,
+  [data-theme-design="marketing"] .card:has(.stretched-link):focus-within {
+    transform: none;
+  }
+}

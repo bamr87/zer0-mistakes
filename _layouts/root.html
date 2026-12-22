@@ -50,7 +50,7 @@
 {%- else -%}
   {%- assign _shortcuts = 'true' -%}
 {%- endif -%}
-<html lang="{{ page.lang | default: site.locale | slice: 0, 2 | default: 'en' }}" class="no-js" data-bs-theme="{{ _bs_theme }}" data-color-mode-default="{{ _cm }}" data-color-mode-lock="{{ site.color_mode_lock | default: false }}" data-theme-skin="{{ site.theme_skin | default: 'air' }}" data-zer0-bg="{{ site.theme_background.enabled | default: true }}" data-zer0-shortcuts="{{ _shortcuts }}">
+<html lang="{{ page.lang | default: site.locale | slice: 0, 2 | default: 'en' }}" class="no-js" data-bs-theme="{{ _bs_theme }}" data-color-mode-default="{{ _cm }}" data-color-mode-lock="{{ site.color_mode_lock | default: false }}" data-theme-skin="{{ site.theme_skin | default: 'air' }}" data-theme-design="{{ page.theme_design | default: site.theme_design | default: 'classic' }}" data-zer0-bg="{{ site.theme_background.enabled | default: true }}" data-zer0-shortcuts="{{ _shortcuts }}">
     <head>
         {%- comment -%} Character encoding MUST be the first thing in <head>: the HTML spec
              only looks for it in the first 1024 bytes of the document, and

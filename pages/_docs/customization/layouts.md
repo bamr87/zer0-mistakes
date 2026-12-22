@@ -32,6 +32,7 @@ Layouts define the structure and appearance of your pages. The Zer0-Mistakes the
 | `home` | Homepage layout | Site homepage |
 | `collection` | Collection index | Listing pages for collections |
 | `landing` | Full-width page | Marketing/landing pages |
+| `marketing` | Dark page header, readable column, "On this page" or contact rail | Service, about, contact and policy pages. See [Theme designs](/docs/customization/theme-designs/) |
 | `root` | Base HTML | Don't use directly |
 
 ## Using Layouts
@@ -60,6 +61,7 @@ root.html                 # base HTML document — never use directly
 │   └── tag.html
 ├── home.html             # homepage
 ├── landing.html          # full-width marketing pages
+├── marketing.html        # page header + reading column + rail (theme designs)
 ├── section.html  news.html  admin.html  stats.html
 └── 404.html      setup.html  welcome.html  book*.html
 ```
