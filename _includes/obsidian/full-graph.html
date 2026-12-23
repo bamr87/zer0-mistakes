@@ -189,6 +189,8 @@ and [backlinks panel]({{ "/docs/obsidian/syntax-reference/#backlinks-panel" | re
 | Piece | File |
 | --- | --- |
 | Build-time index (nodes + outgoing edges) | [`assets/data/wiki-index.json`]({{ "/assets/data/wiki-index.json" | relative_url }}) (Liquid template at [`assets/data/wiki-index.json`](https://github.com/bamr87/zer0-mistakes/blob/main/assets/data/wiki-index.json)) |
+| Generated link graph (optional) | `assets/data/graph.json` (graph/v1). When a site ships one, it replaces the wiki-link edges: every Markdown link, colored by section. `obsidian.graph_data: false` opts out |
+| Data loader | `assets/js/obsidian-graph-data.js` |
 | Renderer | `assets/js/obsidian-graph.js` |
 | Layout engine | [cytoscape.js](https://js.cytoscape.org/) (vendored under `assets/vendor/`, loaded only on this page) |
 
@@ -201,6 +203,7 @@ runs client-side except cytoscape's force layout.
      obsidian-graph.js from window.OBSIDIAN_CONFIG.cytoscapeUrl, only on this
      page, with an in-page recovery message if the fetch fails. {% endcomment %}
 {% if site.obsidian.enabled != false %}
+<script src="{{ '/assets/js/obsidian-graph-data.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/obsidian-graph.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% endif %}
 

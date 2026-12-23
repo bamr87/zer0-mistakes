@@ -1,0 +1,82 @@
+{
+  "slug": "obsidian-graph-data",
+  "graphRoute": "/2008/graph/",
+  "articleRoute": "/2008/news/people/usain-bolt/",
+  "site": "year-of-ai/2008 (same content and graph.json in both builds)",
+  "scenarios": [
+    {
+      "state": "before",
+      "theme": "main",
+      "full": {
+        "nodes": 79,
+        "edges": 0,
+        "stats": "0 of 79 pages 0 links 0 broken",
+        "graphDataUrl": null
+      },
+      "local": {
+        "panelAvailable": false,
+        "status": "Loading graph..."
+      },
+      "dataRequests": [
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "after",
+      "theme": "this branch",
+      "full": {
+        "nodes": 85,
+        "edges": 353,
+        "stats": "84 of 85 pages 353 links 0 broken",
+        "graphDataUrl": "/2008/assets/data/graph.json"
+      },
+      "local": {
+        "panelAvailable": true,
+        "status": "10 pages · 9 links"
+      },
+      "dataRequests": [
+        {
+          "path": "/2008/assets/data/graph.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/graph.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/graph.json",
+          "status": 200
+        },
+        {
+          "path": "/2008/assets/data/wiki-index.json",
+          "status": 200
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
