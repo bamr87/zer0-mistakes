@@ -11,6 +11,7 @@ lastmod: 2026-11-15T12:00:00.000Z
 
 ```
 root.html              # base <html>, <head>, <body> shell
+├── marketing.html     # page header + reading column + rail (ZER0-093)
 └── default.html       # navbar + footer + container
     ├── home.html
     ├── article.html   # blog post

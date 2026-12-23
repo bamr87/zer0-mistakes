@@ -1108,6 +1108,12 @@ sass:
 # theme                  : "zer0-mistakes-jekyll"
 # remote_theme           : "bamr87/zer0-mistakes"
 theme_skin               : "air" # "air", "aqua", "dirt", "neon", "mint", "plum", "sunrise"
+# Design — the second theming axis: the skin is colour, the design is form
+# (surfaces, shape, type, shadow, motion, and its own layouts). Any design works
+# with any skin in light and dark mode. "classic" adds no rules: the look this
+# theme has always had. A page can pick its own with `theme_design:` in front
+# matter. Registry: _data/theme_designs.yml · docs: /docs/customization/theme-designs/
+theme_design             : "classic" # "classic", "marketing", "desktop"
 
 # SVG background layers (fffuel.co style) — gradient, pattern, noise per skin
 theme_background:

@@ -51,6 +51,7 @@
 @import "layouts/section";
 @import "layouts/navbar-extras";
 @import "layouts/admin";
+@import "layouts/marketing";
 
 // 7. Bootstrap Styles
 // @import "bootstrap.scss";
@@ -84,3 +85,12 @@
 @import "layouts/section-page";
 @import "layouts/news";
 @import "layouts/sitemap";
+
+// 11. Theme designs — the second theming axis beside skins (ZER0-093). Each
+//     design is scoped to [data-theme-design="<name>"] on <html>
+//     (_layouts/root.html, `theme_design` in _config.yml or front matter), so
+//     `classic`, the default, matches none of these rules. Last, so a design's
+//     form wins ties with the component rules above; colour stays the skin's.
+//     Registry: _data/theme_designs.yml.
+@import "designs/marketing";
+@import "designs/desktop";

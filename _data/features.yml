@@ -2772,3 +2772,44 @@ features:
     tags: [ai, aieo, seo, agents, planned]
     date: 2026-12-04
     issue: 673
+
+  - id: ZER0-093
+    title: "Theme Designs — a Second Theming Axis Beside Skins"
+    description: "`theme_design` picks a whole design for a site or one page — form (surfaces, shape, type, shadow, motion and the design's own layouts) — while `theme_skin` keeps colour, so any design works with any skin in light and dark mode. Ships `classic` (the default, adding no rules), `marketing` (from the bash-365.com redesign, with a `marketing` layout: dark page header, readable column, On this page rail or contact panel) and `desktop` (from the bashOS GUI: paper ground, sticker-shadow panels, press-down buttons, monospace machine text)"
+    implemented: true
+    status: shipped
+    prd: [TBD]
+    version: "1.34.0"
+    link: "/designs/marketing/"
+    docs: "/docs/customization/theme-designs/"
+    tags: [theming, designs, skins, layouts, marketing, bashos, multi-theme]
+    date: 2026-12-22
+    provenance:
+      introduced_in: "1.34.0"
+      pr: 712
+      commit: "e40aba0"
+      issue: null
+    tests:
+      - "test/visual/features/theme-designs.spec.js"
+      - "test/visual/theme-designs-evidence.mjs"
+      - "pages/designs-marketing.md"
+      - "pages/designs-desktop.md"
+    references:
+      layouts:
+        - "_layouts/marketing.html"
+        - "_layouts/root.html"
+      styles:
+        - "_sass/designs/_marketing.scss"
+        - "_sass/designs/_desktop.scss"
+        - "_sass/layouts/_marketing.scss"
+      data:
+        - "_data/theme_designs.yml"
+      config: "_config.yml"
+      docs: "pages/_docs/customization/theme-designs.md"
+    features:
+      - "Two axes: `theme_skin` is colour, `theme_design` is form; a design never sets brand, link or text colours, so the skins' contrast contract still holds"
+      - "Site-wide in _config.yml or per page in front matter; lands on <html data-theme-design>, and every design rule is scoped to it, so `classic` renders exactly as before"
+      - "marketing: heavy, tight headings, hairline cards that lift only when the whole card is a link, bolder buttons, a footer that leads with the site's details"
+      - "marketing layout: breadcrumbs, eyebrow (page or collection config), one H1, lead, Updated date, banner shown whole, summary box; rail: toc (scroll-spied #TableOfContents), contact (site.email/phone/address) or false"
+      - "desktop: paper ground in light and dark mode, sticker shadow on cards, menus, dialogs, alerts and code blocks, press-down buttons, monospace code, keys, badges, dates and breadcrumbs"
+      - "Skins publish their dark-mode link colours as --zer0-color-link-on-dark(-hover), so always-dark bands keep the skin's colour instead of Bootstrap's blue"

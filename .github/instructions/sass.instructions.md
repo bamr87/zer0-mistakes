@@ -2,7 +2,7 @@
 applyTo: "_sass/**,assets/css/**"
 description: "Use when editing Sass partials, the main stylesheet, or layering custom CSS on top of bundled Bootstrap 5.3.3. Covers the partial hierarchy, the `!default` override pattern, and the rule against loading two Bootstraps."
 date: 2026-05-18T12:00:00.000Z
-lastmod: 2026-11-15T00:00:00.000Z
+lastmod: 2026-12-22T00:00:00.000Z
 ---
 
 # Sass / CSS
@@ -27,11 +27,21 @@ notebooks, core/nav-tree, core/sidebar-categories, core/navbar,
 core/offcanvas-panels, core/obsidian   →  Core nav/content partials
 custom.scss            →  Thin barrel for the "custom layer" partials (see below)
 core/code-copy, core/syntax            →  Code copy button + Rouge syntax theme
+designs/*              →  Theme designs (ZER0-093), LAST: each scoped to [data-theme-design="<name>"]
 ```
 
 `custom.scss` is **a thin barrel, not a monolith** (it was decomposed in the design-framework refactor). It imports, in order: `layouts/_global-chrome.scss` (base resets, sticky/shadow helpers), `core/_toc.scss` (table-of-contents), `core/_sidebar-extras.scss` (sidebar/TOC active states + banner shims), `components/_ui-enhancements.scss` (Bootstrap component polish — buttons, cards, hero, motion, mobile, print), and `components/_notes-index.scss` (notes/notebooks index grids). It stays as a barrel so forks that `@import "custom"` keep working.
 
 The design-token layer lives in `_sass/tokens/` (`_color`, `_spacing`, `_typography`, `_shadow`, `_motion`, `_breakpoints`, `_layers`, all surfaced via `tokens/_index.scss`). The theme/skin layer is in `_sass/theme/` (`_skins.scss` is a single parameterised `zer0-skin-palette` mixin — add a skin by `@include`-ing it with brand/accent/WCAG-AA link colors and an `$on-brand` text colour that reaches 4.5:1 on the brand and on its button hover/active mixes, not by copying blocks; follow the contrast contract at the top of that file, record the measured ratios beside the skin, and mirror it in `_design-system/tokens/skins.css`; `test/visual/core/skin-contrast.spec.js` checks every palette skin in light and dark; `_css-variables.scss`/`_color-modes.scss` hold the `--bd-*` docs-heritage colors; `_backgrounds`/`_background-mixins`/`_wizard-mode`). Feature partials live under `_sass/core/`; notebook-specific styles in `_sass/notebooks.scss`.
+
+## Theme designs (`_sass/designs/`)
+
+Two theming axes: the **skin** (`theme_skin`, `_sass/theme/_skins.scss`) is colour; the **design** (`theme_design`, `_data/theme_designs.yml`) is form: surfaces, lines, radii, shadows, type, motion, and the design's own layouts. Rules for a design partial:
+
+- Scope every rule to `[data-theme-design="<name>"]` (set on `<html>` by `_layouts/root.html`). `classic` has no partial: it must match no rule, which `test/visual/features/theme-designs.spec.js` checks.
+- Never set brand, link or text colours. Backgrounds and lines are allowed, but any new ground must keep every palette skin's link colour at 4.5:1 or better (the spec measures the desktop paper ground).
+- For an always-dark band inside a light page, read `--zer0-color-link-on-dark(-hover)`, which every palette skin publishes. Bootstrap resets links to its own blue under a nested `data-bs-theme="dark"`.
+- Fluid sizes with arithmetic (`clamp(2rem, 3vw + 1rem, 3rem)`) go in custom properties: the theme's Sass compiler would try to add `vw` to `rem` in a plain declaration.
 
 ## Hard rules
 

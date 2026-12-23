@@ -29,6 +29,7 @@ Customize the Zer0-Mistakes theme to match your brand and requirements.
 |------|----------|-------------|
 | **Layouts** | `_layouts/` | Page templates and structure |
 | **Styles** | `_sass/` | CSS/SCSS customization |
+| **Theme designs** | `theme_design` in `_config.yml` | A whole design (classic, marketing, desktop) beside the colour skin. See [Theme designs](/docs/customization/theme-designs/) |
 | **Navigation** | `_data/navigation/` | Menu and sidebar configuration |
 | **Components** | `_includes/` | Reusable HTML components |
 

@@ -1,0 +1,102 @@
+{
+  "base": "http://127.0.0.1:4144",
+  "overflow": [
+    {
+      "route": "/designs/desktop/",
+      "design": "classic",
+      "scheme": "light",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/desktop/",
+      "design": "marketing",
+      "scheme": "light",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/desktop/",
+      "design": "desktop",
+      "scheme": "light",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/desktop/",
+      "design": "classic",
+      "scheme": "dark",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/desktop/",
+      "design": "marketing",
+      "scheme": "dark",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/desktop/",
+      "design": "desktop",
+      "scheme": "dark",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/marketing/",
+      "design": "marketing",
+      "scheme": "light",
+      "width": 1280,
+      "px": 0
+    },
+    {
+      "route": "/designs/marketing/",
+      "design": "marketing",
+      "scheme": "light",
+      "width": 390,
+      "px": 0
+    }
+  ],
+  "classicUnchanged": {
+    "equal": true,
+    "sample": {
+      "body": {
+        "background-color": "rgb(255, 255, 255)",
+        "color": "rgb(33, 37, 41)",
+        "font-family": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "h1": {
+        "font-weight": "700",
+        "letter-spacing": "normal",
+        "line-height": "67.2px"
+      },
+      "card": {
+        "box-shadow": "none",
+        "border-radius": "6px",
+        "border-top-color": "rgb(255, 193, 7)",
+        "background-color": "color(srgb 0.943529 0.965882 0.986274)"
+      },
+      "btn": {
+        "box-shadow": "none",
+        "border-radius": "6px",
+        "font-weight": "400"
+      },
+      "navbar": {
+        "box-shadow": "none",
+        "border-bottom-width": "0px"
+      },
+      "footer": {
+        "display": "block",
+        "flex-direction": "row"
+      }
+    }
+  },
+  "marketingLayout": {
+    "h1": 1,
+    "headerH1": 1,
+    "tocLinks": 4,
+    "summary": true,
+    "banner": true
+  }
+}
