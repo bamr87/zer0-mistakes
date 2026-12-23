@@ -57,6 +57,17 @@
   window.OBSIDIAN_CONFIG.attachmentsPath = {{ obsidian_attachments_path | relative_url | jsonify }};
   window.OBSIDIAN_CONFIG.tagBase = {{ '/tags/' | relative_url | jsonify }};
   window.OBSIDIAN_CONFIG.cytoscapeUrl = {{ '/assets/vendor/cytoscape/cytoscape.min.js' | relative_url | jsonify }};
+  {%- comment -%} A generated link graph (graph/v1) feeds the graph views when the
+       site ships one; obsidian-graph-data.js reads it. Emitted only when the
+       file exists, so sites without it make no extra request. Path override:
+       `obsidian.graph_data: /path/graph.json`; `obsidian.graph_data: false` opts out. {%- endcomment -%}
+  {%- unless site.obsidian.graph_data == false -%}
+  {%- assign obsidian_graph_path = site.obsidian.graph_data | default: '/assets/data/graph.json' -%}
+  {%- assign obsidian_graph_file = site.static_files | where: 'path', obsidian_graph_path | first -%}
+  {%- if obsidian_graph_file %}
+  window.OBSIDIAN_CONFIG.graphDataUrl = {{ obsidian_graph_path | relative_url | jsonify }};
+  {%- endif -%}
+  {%- endunless %}
 </script>
 {%- if site.obsidian.enabled != false -%}
 <script defer src="{{ '/assets/js/obsidian-wiki-links.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
