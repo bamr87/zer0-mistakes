@@ -12,6 +12,13 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.34.0](https://github.com/bamr87/zer0-mistakes/compare/v1.33.2...v1.34.0) (2026-12-23)
+
+
+### Features
+
+* **sass:** add theme designs beside colour skins ([#712](https://github.com/bamr87/zer0-mistakes/issues/712)) ([999dbdc](https://github.com/bamr87/zer0-mistakes/commit/999dbdc1f3de9b64afe8716373875edd3ef4d99b))
+
 ## [1.33.2](https://github.com/bamr87/zer0-mistakes/compare/v1.33.1...v1.33.2) (2026-12-19)
 
 
