@@ -13,13 +13,18 @@
  *   - marketing layout (_layouts/marketing.html): one H1 in a dark header, the
  *     header links on the active skin's dark-mode link colour for every skin,
  *     an "On this page" rail on wide screens only, no sideways scroll
+ *   - marketing footer (_sass/designs/_marketing.scss): the "Powered by" row's
+ *     label and links keep 4.5:1 as painted, opacity included, in every palette
+ *     skin, light and dark (v1.34.0 faded the row to opacity 0.75: 3.75:1)
  *
  * Runs against the theme's demo pages (pages/designs-*.md). Forks without
  * them skip cleanly via gotoOrSkip().
  * ============================================================================
  */
 const { test, expect } = require('@playwright/test');
-const { VIEWPORTS, SKINS, gotoOrSkip, dismissCookieConsent } = require('../fixtures');
+const {
+  VIEWPORTS, SKINS, gotoOrSkip, dismissCookieConsent, measurePaintedContrast,
+} = require('../fixtures');
 
 const MARKETING_URL = '/designs/marketing/';
 const DESKTOP_URL = '/designs/desktop/';
@@ -204,4 +209,38 @@ test.describe('Marketing layout', { tag: '@critical' }, () => {
     await linked.hover();
     await expect.poll(() => linked.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
   });
+});
+
+test.describe('Marketing design — footer credits', { tag: '@critical' }, () => {
+  // The design moves the "Powered by" row under the dark block as a quieter
+  // line. Quieter must not mean under WCAG 1.4.3: measure the label and every
+  // credit as painted, so a fade by opacity counts against them.
+  const CREDITS = '.bd-footer > .footer-powered-by :is(.footer-powered-by-label, .powered-by-link)';
+
+  test.beforeEach(async ({ page }) => {
+    await dismissCookieConsent(page);
+    await page.setViewportSize(VIEWPORTS.desktop);
+    await gotoOrSkip(page, MARKETING_URL);
+    await noTransitions(page);
+  });
+
+  for (const mode of ['light', 'dark']) {
+    test(`the "Powered by" label and links keep 4.5:1 in every palette skin (${mode})`, async ({ page }) => {
+      await expect(page.locator('html')).toHaveAttribute('data-theme-design', 'marketing');
+      await page.evaluate((m) => document.documentElement.setAttribute('data-bs-theme', m), mode);
+      const failing = [];
+      let checked = 0;
+      for (const skin of SKINS) {
+        if (!(await isPaletteSkin(page, skin))) continue;
+        checked += 1;
+        const rows = await measurePaintedContrast(page, CREDITS);
+        expect(rows.length, `${skin}: the label and at least one credit`).toBeGreaterThanOrEqual(2);
+        for (const r of rows) {
+          if (r.ratio < 4.5) failing.push(`${skin}: ${r.ratio}:1  ${r.fg} on ${r.bg}  ${r.probe}`);
+        }
+      }
+      expect(checked).toBeGreaterThanOrEqual(7);
+      expect(failing, `under 4.5:1 (${mode}):\n${failing.join('\n')}`).toEqual([]);
+    });
+  }
 });

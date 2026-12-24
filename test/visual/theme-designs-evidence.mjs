@@ -6,15 +6,23 @@
 //                         design (classic · marketing · desktop), light mode
 //   02-designs-dark.png   the same three in dark mode
 //   03-marketing-layout.png  /designs/marketing/ at 1280 and 390
-//   metrics.json          overflow per page and width, and the classic check:
-//                         computed styles on / with data-theme-design="classic"
-//                         equal those with the attribute removed (as on main)
+//   04-marketing-footer.png  the marketing footer's "Powered by" row, before
+//                         (v1.34.0's opacity 0.75, put back with CSS) and after
+//                         the contrast fix, light and dark, skin air
+//   metrics.json          overflow per page and width, the classic check
+//                         (computed styles on / with data-theme-design="classic"
+//                         equal those with the attribute removed, as on main),
+//                         and the footer row's contrast as painted for every
+//                         palette skin, mode and state
 //
 // Usage (against a running site built from this branch):
 //   BASE_URL=http://localhost:4000 node test/visual/theme-designs-evidence.mjs
 import { chromium } from '@playwright/test';
 import fs from 'fs';
 import { montage } from './evidence-kit.mjs';
+import fixtures from './fixtures.js';
+
+const { SKINS, measurePaintedContrast } = fixtures;
 
 const base = (process.env.BASE_URL || 'http://localhost:4000').replace(/\/$/, '');
 const outDir = 'test/visual/evidence/theme-designs';
@@ -129,6 +137,64 @@ for (const scheme of ['light', 'dark']) {
   await ctx.close();
 }
 
+// 5. The marketing footer's "Powered by" row as painted, opacity included.
+// "before" puts v1.34.0's `opacity: 0.75` back; "after" is this branch.
+{
+  const ROW = '.bd-footer > .footer-powered-by';
+  const UNFIX = `[data-theme-design="marketing"] ${ROW} { opacity: 0.75 !important; }`;
+  const rows = [];
+  const lowest = (list) => Math.min(...list.map((r) => r.ratio));
+  metrics.footerCredits = { route: MARKETING, width: 1280, wcagAA: 4.5, skins: [], lowest: {} };
+  for (const scheme of ['light', 'dark']) {
+    for (const state of ['before', 'after']) {
+      const { ctx, page } = await open(MARKETING, { width: 1280, scheme });
+      await page.addStyleTag({
+        content: `*, *::before, *::after { transition: none !important; }${state === 'before' ? UNFIX : ''}`,
+      });
+      await page.evaluate((m) => document.documentElement.setAttribute('data-bs-theme', m), scheme);
+      const all = [];
+      for (const skin of SKINS) {
+        const palette = await page.evaluate((s) => {
+          document.documentElement.setAttribute('data-theme-skin', s);
+          return getComputedStyle(document.documentElement)
+            .getPropertyValue('--zer0-color-link-on-dark').trim() !== '';
+        }, skin);
+        if (!palette) continue;
+        const label = await measurePaintedContrast(page, `${ROW} .footer-powered-by-label`);
+        const links = await measurePaintedContrast(page, `${ROW} .powered-by-link`);
+        all.push(...label, ...links);
+        metrics.footerCredits.skins.push({
+          scheme, state, skin,
+          label: label[0] ? { ratio: label[0].ratio, fg: label[0].fg, bg: label[0].bg } : null,
+          links: { count: links.length, lowest: lowest(links) },
+        });
+      }
+      metrics.footerCredits.lowest[`${state}-${scheme}`] = lowest(all);
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme-skin', 'air'));
+      const air = metrics.footerCredits.skins.find((r) => r.scheme === scheme && r.state === state && r.skin === 'air');
+      const row = page.locator(ROW);
+      await row.scrollIntoViewIfNeeded();
+      rows.push({
+        label: `${state === 'before' ? 'Before (v1.34.0, opacity 0.75)' : 'After (no opacity)'} · ${scheme} · skin air — label ${air.label.ratio}:1, lowest link ${air.links.lowest}:1`,
+        img: await row.screenshot(),
+        w: 960,
+      });
+      await ctx.close();
+    }
+  }
+  await montage(browser, {
+    title: 'Marketing footer — the "Powered by" row, before and after',
+    note: 'Contrast as painted (opacity included), WCAG AA needs 4.5:1. Lowest over every palette skin: '
+      + Object.entries(metrics.footerCredits.lowest).map(([k, v]) => `${k} ${v}:1`).join(' · '),
+    rows,
+  }, `${outDir}/04-marketing-footer.png`);
+}
+
 await browser.close();
 fs.writeFileSync(`${outDir}/metrics.json`, JSON.stringify(metrics, null, 2) + '\n');
-console.log(JSON.stringify({ classicUnchanged: metrics.classicUnchanged.equal, overflow: metrics.overflow.map((o) => o.px), marketing: metrics.marketingLayout }));
+console.log(JSON.stringify({
+  classicUnchanged: metrics.classicUnchanged.equal,
+  overflow: metrics.overflow.map((o) => o.px),
+  marketing: metrics.marketingLayout,
+  footerCreditsLowest: metrics.footerCredits.lowest,
+}));

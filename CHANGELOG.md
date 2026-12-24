@@ -1026,6 +1026,8 @@ feature docs with captured screenshots of both the broken widget and the giscus.
 
 ### Fixed
 
+- **fix(sass): the marketing footer's "Powered by" row reaches WCAG AA contrast** (ZER0-093). The `marketing` theme design (v1.34.0) moved the credits under the dark block as a quieter line and faded it with `opacity: 0.75`, which took the label to 3.74:1 and the links to as low as 3.34:1 on a white ground in light mode, under the 4.5:1 that WCAG 1.4.3 needs for text this size. The row now stays quiet by size alone (0.8125rem); the opacity is gone, so in light mode the label reads 6.78:1 and the lowest link 5.52:1 across the seven palette skins, and in dark mode the lowest is 7.29:1. Regression test: `test/visual/features/theme-designs.spec.js`, "Marketing design — footer credits", which measures the label and every credit as painted (opacity included) in every palette skin, light and dark, and runs in the `@critical` pull-request tier (evidence: [`test/visual/evidence/theme-designs/`](test/visual/evidence/theme-designs/README.md): `04-marketing-footer.png`; lowest ratio 3.34:1 → 5.52:1 light, 4.76:1 → 7.29:1 dark).
+
 - **fix(layouts): the home page HTML has one `<h1>`** (a11y,
   [#669](https://github.com/bamr87/zer0-mistakes/issues/669)). The landing
   layout hid the README's `# Title` with
