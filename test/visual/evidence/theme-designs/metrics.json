@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:4144",
+  "base": "http://127.0.0.1:4061",
   "overflow": [
     {
       "route": "/designs/desktop/",
@@ -98,5 +98,410 @@
     "tocLinks": 4,
     "summary": true,
     "banner": true
+  },
+  "footerCredits": {
+    "route": "/designs/marketing/",
+    "width": 1280,
+    "wcagAA": 4.5,
+    "skins": [
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "air",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 3.75
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "aqua",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 3.53
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "dirt",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 3.64
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "neon",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 4.71
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "mint",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 3.34
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "plum",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.08
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "before",
+        "skin": "sunrise",
+        "label": {
+          "ratio": 3.74,
+          "fg": "#828487",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 3.5
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "air",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 6.45
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "aqua",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.76
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "dirt",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 6.37
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "neon",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 8.15
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "mint",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.52
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "plum",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 9.8
+        }
+      },
+      {
+        "scheme": "light",
+        "state": "after",
+        "skin": "sunrise",
+        "label": {
+          "ratio": 6.78,
+          "fg": "#595c5f",
+          "bg": "#ffffff"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.52
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "air",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 6.25
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "aqua",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.8
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "dirt",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.33
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "neon",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 4.8
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "mint",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.36
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "plum",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 4.83
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "before",
+        "skin": "sunrise",
+        "label": {
+          "ratio": 4.76,
+          "fg": "#8b8f93",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 5.22
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "air",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 9.96
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "aqua",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 9.19
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "dirt",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 8.34
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "neon",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 7.38
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "mint",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 8.38
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "plum",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 7.45
+        }
+      },
+      {
+        "scheme": "dark",
+        "state": "after",
+        "skin": "sunrise",
+        "label": {
+          "ratio": 7.29,
+          "fg": "#afb3b7",
+          "bg": "#212529"
+        },
+        "links": {
+          "count": 7,
+          "lowest": 8.18
+        }
+      }
+    ],
+    "lowest": {
+      "before-light": 3.34,
+      "after-light": 5.52,
+      "before-dark": 4.76,
+      "after-dark": 7.29
+    }
   }
 }
