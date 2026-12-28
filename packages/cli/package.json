@@ -15,7 +15,7 @@
     "zer0-design": "./zer0-design.mjs"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

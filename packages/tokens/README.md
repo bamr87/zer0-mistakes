@@ -150,6 +150,6 @@ const report = checkContrast(resolveTheme(source, { skin, mode: "dark" }));
 
 1. Edit a file in `src/`.
 2. `node packages/tokens/scripts/build.mjs`
-3. `node --test packages/tokens/test/ packages/cli/test/`
+3. `node --test packages/tokens/test/*.test.mjs packages/cli/test/*.test.mjs`
 
 A value change is a patch release, a new token is a minor, and a rename or removal is a major. `dist/` is committed, because GitHub Pages runs no build step and consumers without Node copy these files as they are.
