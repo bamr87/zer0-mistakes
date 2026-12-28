@@ -12,6 +12,18 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.35.0](https://github.com/bamr87/zer0-mistakes/compare/v1.34.0...v1.35.0) (2026-12-28)
+
+
+### Features
+
+* **includes:** graph views read a generated graph.json when the site ships one ([#714](https://github.com/bamr87/zer0-mistakes/issues/714)) ([a0b1ffc](https://github.com/bamr87/zer0-mistakes/commit/a0b1ffc8141b5b68cbbe417514d0896de8e429f3))
+
+
+### Bug Fixes
+
+* **sass:** keep the marketing footer credits at AA contrast ([#715](https://github.com/bamr87/zer0-mistakes/issues/715)) ([b22476b](https://github.com/bamr87/zer0-mistakes/commit/b22476bc25a99c5030e3f49ec7cdbd8e1c50064b))
+
 ## [1.34.0](https://github.com/bamr87/zer0-mistakes/compare/v1.33.2...v1.34.0) (2026-12-23)
 
 
