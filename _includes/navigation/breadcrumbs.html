@@ -82,13 +82,25 @@
             <meta itemprop="position" content="{{ bc_pos }}" />
           </li>
         {%- elsif forloop.first -%}
+          {%- assign _crumb_url = '/' | append: crumb | append: '/' -%}
+          {%- assign _crumb_page = site.html_pages | where: "url", _crumb_url | first -%}
+          {%- unless _crumb_page -%}
+            {%- for col in site.collections -%}
+              {%- assign _crumb_page = col.docs | where: "url", _crumb_url | first -%}
+              {%- if _crumb_page -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endunless -%}
+          {%- if _crumb_page -%}
           {%- assign bc_pos = bc_pos | plus: 1 -%}
           <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a href="{{ '/' | append: crumb | append: '/' | relative_url }}" itemprop="item">
+            <a href="{{ _crumb_url | relative_url }}" itemprop="item">
               <span itemprop="name">{{ crumb_label }}</span>
             </a>
             <meta itemprop="position" content="{{ bc_pos }}" />
           </li>
+          {%- else -%}
+          <li class="breadcrumb-item">{{ crumb_label }}</li>
+          {%- endif -%}
         {%- else -%}
           <li class="breadcrumb-item">{{ crumb_label }}</li>
         {%- endif -%}

@@ -1317,6 +1317,7 @@ features:
     tests:
       - "test/visual/features/layouts.spec.js"
       - "test/visual/features/authors.spec.js"
+      - "test/visual/features/landing-fork-and-fr-home.spec.js"
     references:
       includes:
         - "_includes/navigation/breadcrumbs.html"
@@ -1674,6 +1675,7 @@ features:
       issue: null
     tests:
       - "test/test_core.sh"
+      - "test/test_roadmap.rb"
     references:
       data: "_data/roadmap.yml"
       page: "pages/roadmap.md"
@@ -2286,6 +2288,7 @@ features:
     tests:
       - "test/test_i18n.sh"
       - "test/visual/features/language-toggle.spec.js"
+      - "test/visual/features/landing-fork-and-fr-home.spec.js"
     references:
       includes:
         - "_includes/core/i18n.html"
