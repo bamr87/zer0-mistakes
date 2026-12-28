@@ -2827,7 +2827,7 @@ features:
     date: 2026-12-28
     provenance:
       introduced_in: "1.35.0"
-      pr: null
+      pr: 720
       commit: "1a667be0"
       issue: 588
     tests:
