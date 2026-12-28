@@ -71,6 +71,17 @@ else
     note "node not found — skipping JS resolver tests"
 fi
 
+section "Graph data loader unit tests (test_graph_data.js)"
+if command -v node >/dev/null 2>&1; then
+    if node test/test_graph_data.js; then
+        ok "Graph data loader tests passed"
+    else
+        bad "Graph data loader tests failed"
+    fi
+else
+    note "node not found — skipping graph data loader tests"
+fi
+
 # ---------------------------------------------------------------------------
 # Layer 3 — Build smoke test for the generated wiki-index
 # ---------------------------------------------------------------------------

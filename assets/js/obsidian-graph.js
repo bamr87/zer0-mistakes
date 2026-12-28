@@ -215,7 +215,9 @@
 
   function collectionColor(name, alpha) {
     alpha = alpha == null ? 0.72 : alpha;
-    var rgb = COLLECTION_PALETTE[name] || [108, 117, 125];
+    // graph.json sections get their colors from obsidian-graph-data.js.
+    var extra = (window.ObsidianGraphData || {}).colors || {};
+    var rgb = COLLECTION_PALETTE[name] || extra[name] || [108, 117, 125];
     return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + alpha + ')';
   }
 
@@ -925,11 +927,15 @@
       '<div class="spinner-border me-2" role="status" aria-hidden="true"></div>' +
       'Loading graph data…</div>';
 
-    fetch(INDEX_URL, { credentials: 'same-origin' })
-      .then(function (r) {
+    // obsidian-graph-data.js (loaded first) reads assets/data/graph.json when
+    // the site ships one and adapts it to wiki-index entries; otherwise it is
+    // the plain wiki-index fetch this renderer always made.
+    var loadData = window.ObsidianGraphData ? window.ObsidianGraphData.load(INDEX_URL) :
+      fetch(INDEX_URL, { credentials: 'same-origin' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
+      });
+    loadData
       .then(function (payload) {
         var entries = (payload && payload.entries) || [];
         var byKey = buildLookup(entries);
