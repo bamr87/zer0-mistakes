@@ -17,3 +17,4 @@ Add an ADR in the same PR as the change it justifies.
 | ID | Title | Status |
 | --- | --- | --- |
 | 0001 | [Record architecture decisions](0001-record-architecture-decisions.md) | accepted |
+| 0002 | [The design tokens as a framework-neutral package](0002-design-tokens-as-a-package.md) | proposed |

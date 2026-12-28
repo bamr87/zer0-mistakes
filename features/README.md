@@ -77,4 +77,4 @@ python3 -c "import yaml; yaml.safe_load(open('_data/features.yml'))"
 
 ## Feature Count
 
-Current count: **93 features** (as of 2026-12-22, gem v1.33.2)
+Current count: **94 features** (as of 2026-12-28, gem v1.34.0)

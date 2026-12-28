@@ -1,0 +1,23 @@
+{
+  "name": "@bamr87/zer0-design",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Command-line tool for the zer0-mistakes design tokens: build a repo's token files from its zer0.design.json, vendor stamped files, and check for forks, weak contrast and stray colour literals.",
+  "license": "MIT",
+  "author": "bamr87",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/zer0-mistakes.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "zer0-design": "./zer0-design.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

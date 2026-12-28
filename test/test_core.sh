@@ -2158,6 +2158,31 @@ test_design_token_parity() {
     return 0
 }
 
+# The token package (packages/tokens) has to say what the theme says: its own
+# tests compare its source with the mirror, the skins and the kit in studio/,
+# and fail when the committed dist/ is stale. Separate from the parity check
+# above, which test_core_checks.sh runs against a fixture without packages/.
+test_token_package() {
+    log_info "Testing the design-token package (packages/tokens, packages/cli)..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v node &>/dev/null; then
+        log_warning "Node not available for the token package tests"
+        return 0
+    fi
+
+    # Files, not directories: Node versions differ on `node --test <dir>`.
+    local output
+    if output=$(node --test packages/tokens/test/*.test.mjs packages/cli/test/*.test.mjs 2>&1); then
+        log_success "Token package matches the theme and its dist/ is current"
+    else
+        echo "$output" | tail -40
+        log_error "Token package tests failed (run: node --test packages/tokens/test/*.test.mjs packages/cli/test/*.test.mjs)"
+        return 1
+    fi
+}
+
 test_javascript_syntax() {
     log_info "Testing JavaScript syntax..."
     
@@ -2281,6 +2306,7 @@ run_core_tests() {
     run_test "Cookbook Recipe Collection" "test_recipe_collection" "validation"
     run_test "Sass Compilation" "test_sass_compilation" "validation"
     run_test "Design Token Parity" "test_design_token_parity" "validation"
+    run_test "Design Token Package" "test_token_package" "validation"
     run_test "JavaScript Syntax" "test_javascript_syntax" "validation"
     run_test "Site Builder Proxy Sandbox" "test_wizard_store_sandbox" "validation"
     run_test "Chat Proxy Providers (Claude + Grok)" "test_chat_providers" "validation"

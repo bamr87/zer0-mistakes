@@ -1,0 +1,60 @@
+{
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.42,
+          0.208
+        ],
+        "hex": "#ff6b35"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.969,
+          0.773,
+          0.624
+        ],
+        "hex": "#f7c59f"
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000"
+      }
+    },
+    "link": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.71,
+          0.267,
+          0.094
+        ],
+        "hex": "#b54418"
+      }
+    },
+    "link-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.561,
+          0.208,
+          0.071
+        ],
+        "hex": "#8f3512"
+      }
+    }
+  }
+}

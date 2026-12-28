@@ -166,6 +166,9 @@ exclude:
   # ── zer0 studio — the Rails workbench beside the theme (studio/README.md) ─
   - studio/
 
+  # ── Design-system packages — the tokens and their builder (packages/tokens/README.md) ─
+  - packages/
+
   # ── Docker configuration ──────────────────────────────────────────────────
   - docker/
   - docker-compose.yml

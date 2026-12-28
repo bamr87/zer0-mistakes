@@ -1,0 +1,27 @@
+{
+  "color": {
+    "$type": "color",
+    "link": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.878,
+          0.722,
+          0.51
+        ],
+        "hex": "#e0b882"
+      }
+    },
+    "link-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.941,
+          0.808,
+          0.627
+        ],
+        "hex": "#f0cea0"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/*! zer0-tokens v0.2.0 | compat/zer0-ui-tokens.css | sha256:62780a63674c41ac66f169f1ece96f6f17d07340d1834ae3c2f70359a698e7e9 | generated: change the token source, not this file */
+@layer zer0-tokens {
+  :root, [data-theme="light"], [data-bs-theme="light"] {
+    color-scheme: light;
+    --accent-warm: #f0a742;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+    --bg: #f6f8fa;
+    --bg-raised: #ffffff;
+    --bg-inset: #eef1f4;
+    --text: #1c2128;
+    --text-dim: #57606a;
+    --border: #d5dbe1;
+    --accent: #0969da;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --radius-sm: 6px;
+    --radius: 10px;
+    --border-strong: #c0c8d0;
+    --text-faint: #8b949e;
+    --shadow: 0 1px 2px rgba(140, 149, 159, 0.15), 0 8px 24px rgba(140, 149, 159, 0.15);
+    --gap: 1rem;
+    --maxw: 1320px;
+  }
+  [data-theme="dark"], [data-bs-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --bg-raised: #161b22;
+    --bg-inset: #0a0e14;
+    --text: #e6edf3;
+    --text-dim: #9aa7b4;
+    --border: #26303d;
+    --accent: #58a6ff;
+    --border-strong: #3a4757;
+    --text-faint: #6b7684;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-bs-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --bg-raised: #161b22;
+      --bg-inset: #0a0e14;
+      --text: #e6edf3;
+      --text-dim: #9aa7b4;
+      --border: #26303d;
+      --accent: #58a6ff;
+      --border-strong: #3a4757;
+      --text-faint: #6b7684;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+  }
+}

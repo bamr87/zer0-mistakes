@@ -1,0 +1,47 @@
+{
+  "name": "@bamr87/zer0-tokens",
+  "version": "0.2.0",
+  "private": true,
+  "description": "The zer0-mistakes design tokens in the W3C Design Tokens format, and a dependency-free builder that turns them into CSS custom properties, a Bootstrap bridge, a Tailwind theme and JSON for any platform.",
+  "license": "MIT",
+  "author": "bamr87",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bamr87/zer0-mistakes.git",
+    "directory": "packages/tokens"
+  },
+  "main": "lib/index.mjs",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.mjs"
+    },
+    "./node": "./scripts/node.mjs",
+    "./source": "./dist/source.json",
+    "./catalog": "./dist/catalog.json",
+    "./tokens.json": "./dist/tokens.json",
+    "./css": "./dist/zer0-tokens.css",
+    "./fleet.css": "./dist/fleet-tokens.css",
+    "./bootstrap.css": "./dist/bootstrap-bridge.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./compat/*": "./dist/compat/*",
+    "./dtcg/*": "./dist/dtcg/*"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

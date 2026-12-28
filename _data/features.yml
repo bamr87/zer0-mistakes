@@ -1,7 +1,7 @@
 # zer0-mistakes Theme Features Registry
 # Comprehensive feature tracking for the zer0-mistakes Jekyll theme
-# Version: 1.32.0
-# Last Updated: 2026-11-22
+# Version: 1.34.0
+# Last Updated: 2026-12-28
 
 # PRD this catalog is linked to (governance kit, UPS-WORK-15); the PRD's Feature catalog block is generated from this file.
 prd: docs/architecture/prd-requirements.md
@@ -2813,3 +2813,39 @@ features:
       - "marketing layout: breadcrumbs, eyebrow (page or collection config), one H1, lead, Updated date, banner shown whole, summary box; rail: toc (scroll-spied #TableOfContents), contact (site.email/phone/address) or false"
       - "desktop: paper ground in light and dark mode, sticker shadow on cards, menus, dialogs, alerts and code blocks, press-down buttons, monospace code, keys, badges, dates and breadcrumbs"
       - "Skins publish their dark-mode link colours as --zer0-color-link-on-dark(-hover), so always-dark bands keep the skin's colour instead of Bootstrap's blue"
+
+  - id: ZER0-094
+    title: "Framework-Neutral Design Tokens"
+    description: "The theme's design tokens, colour modes and skins in the W3C Design Tokens format, with a dependency-free builder and the zer0-design command that turn them into CSS, a Bootstrap bridge, a Tailwind theme and JSON for any platform"
+    implemented: true
+    status: partial
+    prd: [TBD]
+    version: "1.35.0"
+    link: "https://github.com/bamr87/zer0-mistakes/tree/main/packages/tokens"
+    docs: "https://github.com/bamr87/zer0-mistakes/blob/main/packages/tokens/README.md"
+    tags: [design-system, tokens, skins, tooling, cli]
+    date: 2026-12-28
+    provenance:
+      introduced_in: "1.35.0"
+      pr: 720
+      commit: "1a667be0"
+      issue: 588
+    tests:
+      - "packages/tokens/test/parity.test.mjs"
+      - "packages/tokens/test/lib.test.mjs"
+      - "packages/tokens/test/dist.test.mjs"
+      - "packages/cli/test/cli.test.mjs"
+    references:
+      scripts:
+        - "packages/tokens/lib/index.mjs"
+        - "packages/tokens/scripts/build.mjs"
+        - "packages/cli/zer0-design.mjs"
+      data:
+        - "packages/tokens/src/manifest.json"
+      docs: "docs/adr/0002-design-tokens-as-a-package.md"
+    features:
+      - "One source: 100 tokens in eight categories, light and dark, the seven palette skins, plus the primer and bashos skins, as Design Tokens files under packages/tokens/src/"
+      - "Built files in packages/tokens/dist/: --zer0-* and --fleet-* custom properties with runtime skin and mode switching, a Bootstrap 5.3 bridge, a Tailwind 4 theme, computed JSON, resolved token files, and compatibility files for the zer0-ui-tokens kit and zer0-CMS"
+      - "zer0-design: init, build from a repo's zer0.design.json (its own skin, overrides, prefix and modes), vendor stamped files with a lock file, check for edited copies, weak contrast and stray colour literals"
+      - "A five-colour recipe makes a full skin: borders, surface tints and the focus ring are derived, and WCAG AA contrast is checked in both modes"
+      - "Partial: the theme still compiles from _sass/tokens/; parity tests hold the two equal until the Sass is generated from this source"
