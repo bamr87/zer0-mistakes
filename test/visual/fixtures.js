@@ -292,6 +292,82 @@ async function assertStackedVertically(expect, above, below, gap = 0) {
   ).toBeGreaterThanOrEqual(topBox.y + topBox.height - gap);
 }
 
+/**
+ * WCAG 2.x contrast of text as it is painted, for every element matching
+ * `selector`. Like measureContrast() in core/skin-contrast.spec.js, translucent
+ * fills are composited down to the first opaque background; in addition each
+ * fill and the text are dimmed by the `opacity` of every element between them
+ * and that background, so text in a faded row is measured faded (a plain
+ * `color` read misses it). Exact when those in-between elements have no fill
+ * of their own, which is the usual case. Pseudo-element grounds (the skins'
+ * SVG on body::after) are not seen, as in skin-contrast.spec.js.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} selector
+ * @returns {Promise<Array<{ probe: string, fg: string, bg: string, ratio: number }>>}
+ */
+async function measurePaintedContrast(page, selector) {
+  return page.evaluate((sel) => {
+    const parse = (value) => {
+      const c = String(value).trim();
+      let m = c.match(/^rgba?\(([^)]+)\)$/);
+      if (m) {
+        const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+        return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+      }
+      m = c.match(/^color\(srgb\s+([^)]+)\)$/);
+      if (m) {
+        const p = m[1].split(/[\s/]+/).filter(Boolean).map(parseFloat);
+        return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 };
+      }
+      return { r: 0, g: 0, b: 0, a: 0 };
+    };
+    const over = (top, under) => ({
+      r: top.r * top.a + under.r * (1 - top.a),
+      g: top.g * top.a + under.g * (1 - top.a),
+      b: top.b * top.a + under.b * (1 - top.a),
+      a: 1,
+    });
+    const lum = ({ r, g, b }) => {
+      const f = (v) => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const hex = ({ r, g, b }) => '#' + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+    return [...document.querySelectorAll(sel)].map((el) => {
+      // From the element up to the first opaque fill: each fill and opacity.
+      const chain = [];
+      for (let n = el; n; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        const fill = parse(cs.backgroundColor);
+        chain.push({ fill, opacity: parseFloat(cs.opacity) });
+        if (fill.a >= 1) break;
+      }
+      let last = chain.length - 1;
+      let ground = { r: 255, g: 255, b: 255, a: 1 };
+      if (chain[last].fill.a >= 1) { ground = chain[last].fill; last -= 1; }
+      // dims[i]: the opacity product from element i out to the ground.
+      const dims = [];
+      for (let i = last, d = 1; i >= 0; i -= 1) { d *= chain[i].opacity; dims[i] = d; }
+      let bg = ground;
+      for (let i = last; i >= 0; i -= 1) {
+        const { fill } = chain[i];
+        if (fill.a > 0) bg = over({ ...fill, a: fill.a * dims[i] }, bg);
+      }
+      const color = parse(getComputedStyle(el).color);
+      const fg = over({ ...color, a: color.a * (last >= 0 ? dims[0] : 1) }, bg);
+      const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      return {
+        probe: el.getAttribute('data-probe') || el.className,
+        fg: hex(fg),
+        bg: hex(bg),
+        ratio: Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100,
+      };
+    });
+  }, selector);
+}
+
 module.exports = {
   ADMIN_PAGES,
   SKINS,
@@ -308,4 +384,5 @@ module.exports = {
   clearSkinStorage,
   boxesOverlap,
   assertStackedVertically,
+  measurePaintedContrast,
 };

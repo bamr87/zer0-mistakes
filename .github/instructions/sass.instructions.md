@@ -2,7 +2,7 @@
 applyTo: "_sass/**,assets/css/**"
 description: "Use when editing Sass partials, the main stylesheet, or layering custom CSS on top of bundled Bootstrap 5.3.3. Covers the partial hierarchy, the `!default` override pattern, and the rule against loading two Bootstraps."
 date: 2026-05-18T12:00:00.000Z
-lastmod: 2026-12-22T00:00:00.000Z
+lastmod: 2026-12-23T00:00:00.000Z
 ---
 
 # Sass / CSS
@@ -40,6 +40,7 @@ Two theming axes: the **skin** (`theme_skin`, `_sass/theme/_skins.scss`) is colo
 
 - Scope every rule to `[data-theme-design="<name>"]` (set on `<html>` by `_layouts/root.html`). `classic` has no partial: it must match no rule, which `test/visual/features/theme-designs.spec.js` checks.
 - Never set brand, link or text colours. Backgrounds and lines are allowed, but any new ground must keep every palette skin's link colour at 4.5:1 or better (the spec measures the desktop paper ground).
+- Never quiet text with `opacity`: it lowers contrast exactly as a paler colour would, and a colour read (`getComputedStyle().color`) does not see it. Make secondary text quieter by size or weight. v1.34.0's marketing footer faded its "Powered by" row to `opacity: 0.75` and fell to 3.34:1; the spec now measures that row as painted (`measurePaintedContrast` in `test/visual/fixtures.js`).
 - For an always-dark band inside a light page, read `--zer0-color-link-on-dark(-hover)`, which every palette skin publishes. Bootstrap resets links to its own blue under a nested `data-bs-theme="dark"`.
 - Fluid sizes with arithmetic (`clamp(2rem, 3vw + 1rem, 3rem)`) go in custom properties: the theme's Sass compiler would try to add `vw` to `rem` in a plain declaration.
 

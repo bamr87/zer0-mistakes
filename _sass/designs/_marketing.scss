@@ -82,6 +82,9 @@
   // The credits are the theme footer's top row. On a site that sells something,
   // its own contact details and links come first, so the credits move under the
   // dark block as a quiet line. Order only: the markup and links are unchanged.
+  // The line is quiet by size, never by opacity: opacity 0.75 took its label
+  // and links under 4.5:1 (WCAG 1.4.3) on a white ground, and the theme-designs
+  // spec measures the row in every palette skin, light and dark.
 
   .bd-footer {
     display: flex;
@@ -92,7 +95,6 @@
     order: 2;
     padding-block: 0.75rem;
     font-size: 0.8125rem;
-    opacity: 0.75;
   }
 
   .bd-footer > .footer-dark-block {
