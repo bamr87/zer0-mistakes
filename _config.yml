@@ -655,8 +655,9 @@ resources:
     name: *gem
     url: [ 'https://rubygems.org/gems/', *gem ]
   docker:
-    image: [ *github_user, '/', *github_repository ]
-    hub_url: [ 'https://hub.docker.com/r/', *github_user, '/', *github_repository ]
+    # Published image lives under the Docker Hub user `amrabdel`, not the GitHub org.
+    image: [ 'amrabdel/', *github_repository ]
+    hub_url: [ 'https://hub.docker.com/r/amrabdel/', *github_repository ]
 
 ## Giscus Comments (GitHub Discussions) #########################################
 # Powered by https://giscus.app/ — comments are stored as GitHub Discussions.

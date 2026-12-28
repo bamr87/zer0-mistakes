@@ -61,7 +61,7 @@
 meta:
   title: "zer0-mistakes Roadmap"
   tagline: "Past releases, current focus, and future plans for the zer0-mistakes Jekyll theme."
-  updated: 2026-06-16
+  updated: 2026-12-27
 
 milestones:
   # --- Completed -------------------------------------------------------------
@@ -72,7 +72,7 @@ milestones:
     section: Completed
     start: 2025-12
     end: 2025-12
-    released: 2025-12-15
+    released: 2025-12-24
     summary: "ES6 modular navigation with auto-hide navbar, hover dropdowns, keyboard navigation, and touch gestures."
     features:
       - "ES6 navigation modules"
@@ -86,7 +86,7 @@ milestones:
     section: Completed
     start: 2026-01
     end: 2026-01
-    released: 2026-01-15
+    released: 2026-01-19
     summary: "Client-side site search with a keyboard-shortcut search modal."
     features:
       - "Client-side search index"
@@ -99,7 +99,7 @@ milestones:
     section: Completed
     start: 2026-01
     end: 2026-01
-    released: 2026-01-25
+    released: 2026-01-24
     summary: "43 documented features with a comprehensive feature registry."
     features:
       - "Feature registry in `_data/features.yml`"
@@ -107,17 +107,19 @@ milestones:
       - "Cross-linked from documentation"
 
   - version: "0.20"
-    title: "Navigation Redesign"
+    title: "Docker Publishing & CI"
     status: completed
     section: Completed
-    start: 2026-02
-    end: 2026-02
-    released: 2026-02-01
-    summary: "Local Docker publishing pipeline and CI variable abstraction."
+    start: 2026-01
+    end: 2026-01
+    released: 2026-01-26
+    summary: "Scaffolding templates, GitHub Pages search, notes, notebooks, and local Docker publishing."
     features:
+      - "Scaffolding templates and fork cleanup"
+      - "GitHub Pages compatible search"
+      - "Notes collection and Jupyter notebook support"
       - "Local Docker publishing pipeline"
       - "CI variable abstraction"
-      - "Navigation refactor"
 
   - version: "0.21"
     title: "Env Switcher"
@@ -141,9 +143,10 @@ milestones:
     section: Completed
     start: 2026-04
     end: 2026-04
-    released: 2026-04-21
-    summary: "AI Engine Optimization (AIEO), structured data, and visual customization tools."
+    released: 2026-04-01
+    summary: "AI Engine Optimization (AIEO), structured data, visual customization tools, and the navigation redesign."
     features:
+      - "Navigation redesign (v0.22.0) — responsive, WCAG 2.1 AA, keyboard navigation"
       - "JSON-LD `SoftwareApplication`, `WebPage`, `Person`, and `FAQPage` schemas"
       - "Author E-E-A-T visibility block on the landing page"
       - "FAQ page with FAQPage schema and glossary with key term definitions"
@@ -417,15 +420,13 @@ milestones:
       - "Chat proxy template (Cloudflare Worker + Node dev proxy) with OAuth and API-key auth modes"
       - "AI Chat rebuilt on the Claude Messages API (SSE streaming, `claude-opus-4-8` default)"
 
-  # --- Current ---------------------------------------------------------------
-
   - version: "1.19"
     title: "Site Hardening & Polish"
-    status: active
-    section: Current
+    status: completed
+    section: Completed
     start: 2026-06
-    end: 2026-08
-    target: "Current (1.19.x)"
+    end: 2026-06
+    released: 2026-06-16
     summary: "Production config hardening, analytics privacy fix, landing-page opt-out flags, and a documentation freshness sweep."
     features:
       - "Config hardening: restored `zer0-mistakes.com` site identity + `CNAME` and the `remote_theme` contract (#174, #176)"
@@ -433,14 +434,212 @@ milestones:
       - "Analytics fix: GA/GTM load only in production, skipping dev hostnames"
       - "Documentation freshness sweep: broken cross-links repaired (T-004 follow-up)"
 
+  - version: "1.20"
+    title: "Unified Author Profiles"
+    status: completed
+    section: Completed
+    start: 2026-06
+    end: 2026-06
+    released: 2026-06-22
+    summary: "Unified author profiles and About-the-Author across collections (ZER0-061)."
+    features:
+      - "Unified author profiles across collections (ZER0-061)"
+      - "About-the-Author blocks on posts, notes, and notebooks"
+      - "Dependency-free preview-image pixelator"
+
+  - version: "1.21"
+    title: "Issue Intake & Planning"
+    status: completed
+    section: Completed
+    start: 2026-06
+    end: 2026-06
+    released: 2026-06-25
+    summary: "Issue intake, committee planning, and specialized executor agents."
+    features:
+      - "Issue adoption in backlog sync (Phase 1)"
+      - "Issue intake and `/issue-implement` routing (Phases 2–3)"
+      - "Committee planning and specialized executor agents (Phase 4)"
+
+  - version: "1.22"
+    title: "Giscus, CI Repair & Callouts"
+    status: completed
+    section: Completed
+    start: 2026-06
+    end: 2026-06
+    released: 2026-06-28
+    summary: "Giscus comments enabled, CI self-repair loop, and Obsidian callouts."
+    features:
+      - "Giscus comments wired to GitHub Discussions"
+      - "Autonomous CI self-repair loop (pipeline Phase 6)"
+      - "Interactive Obsidian callouts, a11y, and vendored graph assets"
+
+  - version: "1.23"
+    title: "Issue-Triage Autopilot"
+    status: completed
+    section: Completed
+    start: 2026-06
+    end: 2026-06
+    released: 2026-06-30
+    summary: "Issue-triage autopilot (off by default) and `color_mode_default`."
+    features:
+      - "Issue-triage→PR autopilot, off by default"
+      - "Verify-and-close lane for human issues fixed on main"
+      - "`color_mode_default` config knob with FOUC prevention"
+
+  - version: "1.24"
+    title: "Feature Registry Reconciliation"
+    status: completed
+    section: Completed
+    start: 2026-06
+    end: 2026-06
+    released: 2026-06-30
+    summary: "Feature registry reconciliation, provenance, and ZER0-061..076 documented."
+    features:
+      - "Registry reconciled with the real repo plus a validation gate"
+      - "PR/commit/issue provenance rendered on `/features/`"
+      - "16 previously undocumented features (ZER0-061..076) added"
+
+  - version: "1.25"
+    title: "Settings Panel & Sidebars"
+    status: completed
+    section: Completed
+    start: 2026-07
+    end: 2026-07
+    released: 2026-07-03
+    summary: "Settings panel rebuilt into 3 tabs, with collection-aware sidebars."
+    features:
+      - "Settings offcanvas rebuilt into Appearance / Site / Developer tabs"
+      - "Collection-aware sidebar modes with a shared resolver"
+      - "Reverse-traceability source tags applied and enforced"
+
+  - version: "1.26"
+    title: "Improve-This-Page Feedback"
+    status: completed
+    section: Completed
+    start: 2026-07
+    end: 2026-07
+    released: 2026-07-06
+    summary: "Runtime \"Improve this page\" feedback widget that files a GitHub issue."
+    features:
+      - "Improve this page capture with logs and AI triage"
+      - "Feedback files a GitHub issue from the live page"
+
+  - version: "1.27"
+    title: "i18n & PostHog"
+    status: completed
+    section: Completed
+    start: 2026-07
+    end: 2026-07
+    released: 2026-07-21
+    summary: "AI multilingual support with a language toggle (ZER0-078), and PostHog in the page head."
+    features:
+      - "AI-generated multilingual support with language toggle (ZER0-078)"
+      - "PostHog analytics wired into `head.html`"
+      - "Claude-orchestrated preview images"
+
+  - version: "1.28"
+    title: "Books, Graph Revamp & Pages Deploy"
+    status: completed
+    section: Completed
+    start: 2026-08
+    end: 2026-08
+    released: 2026-08-09
+    summary: "Books collection, Obsidian graph revamp, and site deploy via GitHub Actions."
+    features:
+      - "Children's picture-book collection with immersive layouts"
+      - "Obsidian graph frontend revamp with Obsidian-style controls"
+      - "Site deploy via Actions so examples reach the live domain"
+
+  - version: "1.29"
+    title: "Page Views & Cookbook"
+    status: completed
+    section: Completed
+    start: 2026-09
+    end: 2026-09
+    released: 2026-09-01
+    summary: "Per-page view counts (ZER0-083), cookbook collection, and live design-system pages."
+    features:
+      - "Per-page view counts gated by DNT, GPC, and consent (ZER0-083)"
+      - "Cookbook collection with recipe scaling and unit conversion"
+      - "Design system and page canvas published on the live site"
+
+  - version: "1.30"
+    title: "Site Builder & Themed Mermaid"
+    status: completed
+    section: Completed
+    start: 2026-09
+    end: 2026-09
+    released: 2026-09-12
+    summary: "Site Builder Claude/Grok sessions and themed Mermaid figures."
+    features:
+      - "Claude or Grok sessions in the Site Builder"
+      - "Themed Mermaid figures and toolbar"
+      - "Visual evidence and baselines produced on PRs"
+
+  - version: "1.31"
+    title: "Navbar Tiers & Lazy Loading"
+    status: completed
+    section: Completed
+    start: 2026-10
+    end: 2026-10
+    released: 2026-10-07
+    summary: "Navbar label tiers, consumer extension points, and lazy-loaded Mermaid/cytoscape."
+    features:
+      - "Two clean navbar label tiers, merged chevron, centred grid"
+      - "Four consumer extension points for notes/knowledge-base builds"
+      - "Lazy-loaded Mermaid and cytoscape; deferred PostHog"
+
+  - version: "1.32"
+    title: "zer0 studio"
+    status: completed
+    section: Completed
+    start: 2026-11
+    end: 2026-11
+    released: 2026-11-19
+    summary: "zer0 studio Rails workbench (ZER0-088) and admin mobile fixes."
+    features:
+      - "zer0 studio — Rails theme workbench beside `jekyll-theme-zer0` (ZER0-088)"
+      - "Admin actions reachable on mobile; grouped admin sidebar"
+      - "Configurable giscus theme, mapping, and language"
+
+  - version: "1.33"
+    title: "Fleet Assist Page Bridge"
+    status: completed
+    section: Completed
+    start: 2026-12
+    end: 2026-12
+    released: 2026-12-07
+    summary: "Fleet Assist page bridge (ZER0-089), plus 1.33.1/1.33.2 CI and a11y fixes."
+    features:
+      - "Fleet Assist page bridge so a paired assistant can see the open page (ZER0-089)"
+      - "v1.33.1 (2026-12-14): content review no longer fails on fork PRs"
+      - "v1.33.2 (2026-12-19): a11y copy/shortcut/filter fixes and auto-merge off `pull_request_target`"
+
+  # --- Current ---------------------------------------------------------------
+
+  - version: "1.34"
+    title: "Theme Designs"
+    status: active
+    section: Current
+    start: 2026-12
+    end: 2027-01
+    target: "Current (1.34.x)"
+    summary: "Theme designs beside colour skins (ZER0-093): classic, marketing, and desktop."
+    features:
+      - "`theme_design` picks form (surfaces, shape, type, shadow, motion) while `theme_skin` keeps colour (ZER0-093)"
+      - "Ships `classic` (default), `marketing`, and `desktop` designs"
+      - "Any design works with any skin in light and dark mode"
+
+  # --- Future (proposed numbering/dates — confirm before merge) --------------
+
   - version: "2.0"
     title: "CMS Integration"
     status: planned
     section: Future
-    start: 2026-06
-    end: 2026-08
-    target: "Q3 2026"
-    summary: "Headless CMS integration with a content API and admin dashboard."
+    start: 2027-04
+    end: 2027-06
+    target: "Q2 2027"
+    summary: "Headless CMS with a content API and admin dashboard. Not shipped; studio is a theme workbench."
     features:
       - "Headless CMS integration (Decap CMS or Tina)"
       - "Content API for programmatic access"
@@ -449,40 +648,39 @@ milestones:
       - "Multi-author collaboration"
 
   - version: "2.1"
-    title: "i18n Support"
+    title: "i18n Remaining Work"
     status: planned
     section: Future
-    start: 2026-08
-    end: 2026-10
-    target: "Q4 2026"
-    summary: "Multi-language content support with locale-aware routing."
+    start: 2027-01
+    end: 2027-03
+    target: "Q1 2027"
+    summary: "Core i18n shipped in v1.27.0 (ZER0-078). Remaining: RTL layout, a French home, and translation freshness."
     features:
-      - "Multi-language content support"
-      - "Locale-aware routing"
-      - "Translated UI strings via `_data/ui-text.yml`"
       - "Right-to-left (RTL) layout support"
+      - "Language home pages (for example `/fr/`) that resolve instead of 404"
+      - "Keep generated translations in sync with English sources"
 
   - version: "2.2"
     title: "Advanced Analytics"
     status: planned
     section: Future
-    start: 2026-10
-    end: 2026-12
-    target: "Q4 2026"
-    summary: "Visual theme customizer, A/B testing, and conversion funnels."
+    start: 2027-04
+    end: 2027-06
+    target: "Q2 2027"
+    summary: "PostHog (v1.27.0) and page views (v1.29.0, ZER0-083) shipped. Remaining: A/B tests, funnels, heatmaps."
     features:
       - "A/B testing framework"
       - "Conversion funnels"
       - "Heatmap visualization"
-      - "Visual theme customizer enhancements"
+      - "Custom analytics dashboards"
 
   - version: "3.0"
     title: "Stable LTS"
     status: milestone
     section: Future
-    start: 2027-02
-    end: 2027-02
-    target: "Q1 2027"
+    start: 2027-10
+    end: 2027-10
+    target: "Q4 2027"
     summary: "Stable public API, 90%+ test coverage, and long-term support commitment."
     features:
       - "Stable public API for theme customization"

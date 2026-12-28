@@ -2,7 +2,7 @@
 title: "Product Requirements Document"
 description: "Full PRD for the zer0-mistakes Jekyll theme: vision, user personas, feature requirements, technical architecture, and design specifications."
 date: 2026-04-11T00:00:00.000Z
-lastmod: 2026-05-31T20:54:52.000Z
+lastmod: 2026-12-27T00:00:00.000Z
 categories: [docs]
 tags: [architecture, product, prd, requirements]
 author: bamr87
@@ -15,7 +15,7 @@ status: "Active"
 
 **Product Name**: zer0-mistakes Jekyll Theme  
 **Product Type**: Ruby Gem + Jekyll Theme + GitHub Pages Remote Theme  
-**Current Version**: 0.22.13  
+**Current Version**: 1.34.0  
 **Target Market**: Developers, Technical Writers, Content Creators, Open Source Projects  
 **Primary Goal**: Provide a production-ready Jekyll theme with zero-configuration deployment, AI-powered installation, and comprehensive developer experience
 
@@ -59,9 +59,9 @@ These missions set the course; they do not claim the work is finished. They serv
 
 | Goal | Target Version | Status |
 |------|----------------|--------|
-| Comprehensive Testing (>90% coverage) | v0.8.0 | 🟡 In Progress |
-| Advanced Analytics (A/B testing, funnels) | v0.8.0 | 🔴 Planned |
-| Visual Theme Customizer | v0.22.9 | 🟡 Partially Achieved |
+| Comprehensive Testing (>90% coverage) | v3.0 (proposed Q4 2027) | 🟡 In Progress |
+| Advanced Analytics (A/B testing, funnels) | proposed v2.2 (Q2 2027) | 🟡 Partially shipped (PostHog v1.27.0, page views ZER0-083 in v1.29.0) |
+| Visual Theme Customizer | v1.32.0 studio / v1.34.0 designs | 🟡 Partially Achieved |
 
 ---
 
@@ -113,7 +113,7 @@ These missions set the course; they do not claim the work is finished. They serv
 #### Feature 1: **AI-Powered Installation System** ✅
 
 **Priority**: Critical  
-**Version Shipped**: 0.6.0 (Enhanced through 0.22.13 — 3 install modes, remote/github/codespaces support)  
+**Version Shipped**: 0.6.0 (Enhanced through 1.34.0 — 3 install modes, remote/github/codespaces support)  
 **User Stories**:
 
 **Acceptance Criteria**:
@@ -154,7 +154,7 @@ These missions set the course; they do not claim the work is finished. They serv
 #### Feature 2: **Docker-First Development Environment** ✅
 
 **Priority**: Critical  
-**Version Shipped**: 0.3.0 (Enhanced through 0.22.13)  
+**Version Shipped**: 0.3.0 (Enhanced through 1.34.0)  
 **User Stories**:
 
 - As a developer, I want consistent development across macOS, Linux, Windows
@@ -198,7 +198,7 @@ services:
 #### Feature 3: **Bootstrap 5 Integration** ✅
 
 **Priority**: High  
-**Version Shipped**: 0.2.0 (Enhanced through 0.22.13 — vendored assets, skin editor)  
+**Version Shipped**: 0.2.0 (Enhanced through 1.34.0 — vendored assets, skin editor)  
 **User Stories**:
 
 - As a developer, I want modern responsive design without custom CSS
@@ -235,7 +235,7 @@ services:
 #### Feature 4: **Privacy-First Analytics (PostHog)** ✅
 
 **Priority**: High  
-**Version Shipped**: 0.6.0 (Enhanced through 0.22.13)  
+**Version Shipped**: 0.6.0 (Enhanced through 1.34.0)  
 **User Stories**:
 
 **Acceptance Criteria**:
@@ -275,7 +275,7 @@ posthog:
 #### Feature 5: **Automated Version Management** ✅
 
 **Priority**: High  
-**Version Shipped**: 0.4.0 (Enhanced through 0.22.13)  
+**Version Shipped**: 0.4.0 (Enhanced through 1.34.0)  
 **User Stories**:
 
 **Acceptance Criteria**:
@@ -307,7 +307,7 @@ CURRENT=$(grep -o 'VERSION = "[^"]*"' lib/jekyll-theme-zer0/version.rb)
 #### Feature 6: **Comprehensive Testing Framework** ✅
 
 **Priority**: High  
-**Version Shipped**: 0.5.0 (Enhanced through 0.22.13)  
+**Version Shipped**: 0.5.0 (Enhanced through 1.34.0)  
 **User Stories**:
 
 **Acceptance Criteria**:
@@ -336,7 +336,7 @@ CURRENT=$(grep -o 'VERSION = "[^"]*"' lib/jekyll-theme-zer0/version.rb)
 
 **Metrics**:
 
-- Test coverage: 60% (target: 90% by v0.8.0) 🟡
+- Test coverage: 60% (target: 90% by proposed v3.0) 🟡
 - Test execution time: <3 minutes ✅
 - False positive rate: <2% ✅
 
@@ -454,7 +454,7 @@ _data/content_statistics.yml - Generated metrics
 #### Feature 10: **Automated Release Pipeline** ✅
 
 **Priority**: High  
-**Version Shipped**: 0.4.0 (Enhanced through 0.22.13)  
+**Version Shipped**: 0.4.0 (Enhanced through 1.34.0)  
 **User Stories**:
 
 - As a maintainer, I want releases automated from commit to RubyGems
@@ -495,7 +495,8 @@ _data/content_statistics.yml - Generated metrics
 #### Feature 11: **Headless CMS Integration** 🔴
 
 **Priority**: High  
-**Target Version**: 0.23.0+ (Q2–Q3 2026)  
+**Target Version**: proposed v2.0 (Q2 2027) — not shipped; zer0 studio (v1.32.0, ZER0-088) is a theme workbench, not this CMS  
+**Status**: 🔴 Planned (original Q2–Q3 2026 window passed without a v2.0 tag)  
 **User Stories**:
 
 - As a content editor, I want a visual content management interface
@@ -529,10 +530,11 @@ lib/cms/
 
 ---
 
-#### Feature 12: **Advanced Analytics Dashboard** 🔴
+#### Feature 12: **Advanced Analytics Dashboard** 🟡
 
 **Priority**: Medium  
-**Target Version**: 0.8.0 (Q3 2026)  
+**Target Version**: proposed v2.2 (Q2 2027) for remaining A/B testing, funnels, and heatmaps  
+**Shipped so far**: PostHog wired into the page head in v1.27.0; per-page view counts in v1.29.0 ([ZER0-083](../../_data/features.yml))  
 **User Stories**:
 
 - As a marketer, I want A/B testing for content optimization
@@ -573,8 +575,8 @@ posthog:
 #### Feature 13: **Visual Theme Customizer** 🟡
 
 **Priority**: Medium  
-**Partially Shipped**: v0.22.9 (Skin Editor & Palette Generator)  
-**Target for Full Completion**: v0.8.0 (Q3 2026)  
+**Partially Shipped**: v0.22.9 (Skin Editor & Palette Generator); v1.32.0 zer0 studio (ZER0-088); v1.34.0 theme designs (ZER0-093)  
+**Target for Full Completion**: remaining customizer work unscheduled beyond 1.34.0  
 **User Stories**:
 
 - As a designer, I want to customize colors without editing CSS
@@ -613,10 +615,11 @@ _data/theme-presets.yml
 
 ---
 
-#### Feature 14: **Multi-Language Support (i18n)** 🔴
+#### Feature 14: **Multi-Language Support (i18n)** 🟡
 
 **Priority**: Low  
-**Target Version**: 0.9.0 (Q4 2026)  
+**Shipped**: v1.27.0 — AI-generated multilingual support with language toggle ([ZER0-078](../../_data/features.yml))  
+**Target Version**: core shipped in v1.27.0; remaining RTL / language-home work proposed as v2.1 (Q1 2027)  
 **User Stories**:
 
 - As a global content creator, I want multi-language site support
@@ -787,7 +790,7 @@ Every user-facing capability has a stable id in the feature catalog [`_data/feat
 | [ZER0-075](../../_data/features.yml) | Autonomous Issue & CI Pipeline | shipped | route `/` · route `/docs/development/ci-cd/` | TBD |
 | [ZER0-076](../../_data/features.yml) | Secret Scanning Workflow | shipped | route `/` · route `/docs/development/security/` | TBD |
 | [ZER0-077](../../_data/features.yml) | Unified Settings Panel | shipped | route `/` · route `/docs/customization/includes/` | TBD |
-| [ZER0-078](../../_data/features.yml) | AI-Generated Multilingual Translations | shipped | route `/` · [docs](https://github.com/bamr87/zer0-mistakes/blob/main/docs/systems/multilingual-translation.md) | TBD |
+| [ZER0-078](../../_data/features.yml) | AI-Generated Multilingual Translations | shipped | route `/` · [docs](https://github.com/bamr87/zer0-mistakes/blob/main/docs/systems/multilingual-translation.md) | Feature 14 |
 | [ZER0-079](../../_data/features.yml) | Config-Driven Favicon and Browser Identity | shipped | route `/` · route `/docs/features/favicon/` | TBD |
 | [ZER0-080](../../_data/features.yml) | Books Collection — Children's Picture-Book Publishing | shipped | route `/books/zer0-tales/` · route `/docs/features/book-collection/` | TBD |
 | [ZER0-081](../../_data/features.yml) | Claude Design System Round-Trip | shipped | route `/` · [docs](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/design-system.md) | TBD |
@@ -811,7 +814,7 @@ Every user-facing capability has a stable id in the feature catalog [`_data/feat
 | Feature 3 | ZER0-001 |
 | Feature 2 | ZER0-002 |
 | Feature 1 | ZER0-003 |
-| TBD | ZER0-004, ZER0-007, ZER0-008, ZER0-009, ZER0-010, ZER0-011, ZER0-012, ZER0-014, ZER0-018, ZER0-019, ZER0-020, ZER0-021, ZER0-023, ZER0-024, ZER0-025, ZER0-026, ZER0-028, ZER0-029, ZER0-030, ZER0-031, ZER0-032, ZER0-033, ZER0-034, ZER0-035, ZER0-036, ZER0-037, ZER0-039, ZER0-040, ZER0-041, ZER0-042, ZER0-043, ZER0-044, ZER0-045, ZER0-046, ZER0-047, ZER0-048, ZER0-049, ZER0-050, ZER0-052, ZER0-053, ZER0-054, ZER0-055, ZER0-056, ZER0-058, ZER0-059, ZER0-060, ZER0-061, ZER0-062, ZER0-063, ZER0-064, ZER0-066, ZER0-067, ZER0-068, ZER0-069, ZER0-070, ZER0-071, ZER0-072, ZER0-073, ZER0-074, ZER0-075, ZER0-076, ZER0-077, ZER0-078, ZER0-079, ZER0-080, ZER0-081, ZER0-082, ZER0-083, ZER0-084, ZER0-085, ZER0-086, ZER0-087, ZER0-089, ZER0-093 |
+| TBD | ZER0-004, ZER0-007, ZER0-008, ZER0-009, ZER0-010, ZER0-011, ZER0-012, ZER0-014, ZER0-018, ZER0-019, ZER0-020, ZER0-021, ZER0-023, ZER0-024, ZER0-025, ZER0-026, ZER0-028, ZER0-029, ZER0-030, ZER0-031, ZER0-032, ZER0-033, ZER0-034, ZER0-035, ZER0-036, ZER0-037, ZER0-039, ZER0-040, ZER0-041, ZER0-042, ZER0-043, ZER0-044, ZER0-045, ZER0-046, ZER0-047, ZER0-048, ZER0-049, ZER0-050, ZER0-052, ZER0-053, ZER0-054, ZER0-055, ZER0-056, ZER0-058, ZER0-059, ZER0-060, ZER0-061, ZER0-062, ZER0-063, ZER0-064, ZER0-066, ZER0-067, ZER0-068, ZER0-069, ZER0-070, ZER0-071, ZER0-072, ZER0-073, ZER0-074, ZER0-075, ZER0-076, ZER0-077, ZER0-079, ZER0-080, ZER0-081, ZER0-082, ZER0-083, ZER0-084, ZER0-085, ZER0-086, ZER0-087, ZER0-089, ZER0-093 |
 | Feature 7 | ZER0-005, ZER0-051 |
 | Feature 4 | ZER0-006, ZER0-022, ZER0-038 |
 | Feature 8 | ZER0-013 |
@@ -819,6 +822,7 @@ Every user-facing capability has a stable id in the feature catalog [`_data/feat
 | Feature 6 | ZER0-016, ZER0-027 |
 | Feature 5 | ZER0-017 |
 | Feature 13 | ZER0-065, ZER0-088 |
+| Feature 14 | ZER0-078 |
 | Feature 15 | ZER0-090 |
 | Feature 16 | ZER0-091 |
 | Feature 17 | ZER0-092 |

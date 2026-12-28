@@ -2,7 +2,7 @@
 title: "PRD: Roadmap, Metrics, and Compliance"
 description: "Success metrics, release roadmap, security and compliance requirements, stakeholder needs, and acceptance criteria for the zer0-mistakes theme."
 date: 2026-04-11T00:00:00.000Z
-lastmod: 2026-05-31T20:54:52.000Z
+lastmod: 2026-12-27T00:00:00.000Z
 categories: [docs]
 tags: [architecture, product, prd, roadmap]
 author: bamr87
@@ -19,8 +19,8 @@ status: "Active"
 
 ### User Adoption
 
-- **RubyGems Downloads**: 2,500+ (Target: 5,000 by v1.0) 🟡
-- **GitHub Stars**: 450+ (Target: 1,000 by v1.0) 🟡
+- **RubyGems Downloads**: 2,500+ (Target: 5,000; v1.0.0 shipped 2026-04-20) 🟡
+- **GitHub Stars**: 450+ (Target: 1,000; v1.0.0 shipped 2026-04-20) 🟡
 - **Active Deployments**: ~800 (estimated) 🟡
 
 ### Performance
@@ -31,8 +31,8 @@ status: "Active"
 
 ### Code Quality
 
-- **Test Coverage**: 60% (Target: 90% by v0.8.0) 🟡
-- **Documentation Coverage**: 85% (Target: 95% by v1.0) 🟡
+- **Test Coverage**: 60% (Target: 90% by proposed v3.0) 🟡
+- **Documentation Coverage**: 85% (Target: 95%; v1.0.0 shipped 2026-04-20) 🟡
 - **Code Maintainability**: A rating (CodeClimate) ✅
 
 ### Privacy & Compliance
@@ -85,7 +85,7 @@ status: "Active"
 
 - ✅ Preview image generator (multi-AI provider)
 - ✅ Configurable assets prefix
-- ✅ Comprehensive features.yml (43 features documented)
+- ✅ Comprehensive features.yml (93 features documented)
 - ✅ CI workflow hardening
 
 **v0.17.0 - v0.18.0** (Navigation & Documentation)
@@ -97,12 +97,12 @@ status: "Active"
 
 **v0.19.0 - v0.20.0** (Documentation & Testing)
 
-- ✅ 43 features fully documented with user-facing pages
+- ✅ Feature registry introduced (43 features at v0.19; 93 as of v1.34.0)
 - ✅ Scaffolding templates and fork cleanup
 - ✅ GitHub Pages compatible search
 - ✅ Notes collection and Jupyter notebook support
 
-**v0.21.0 - v0.22.13** (Current — Platform & Customization)
+**v0.21.0 - v0.22.x** (Platform & Customization)
 
 - ✅ Environment switcher and settings modal redesign
 - ✅ Vendored assets (Bootstrap, Icons, Mermaid — no runtime CDN)
@@ -112,37 +112,59 @@ status: "Active"
 - ✅ Skin editor with live color pickers and palette generator
 - ✅ Playwright visual regression tests
 - ✅ Universal installer (remote/github/codespaces modes)
+- ✅ Navigation redesign (v0.22.0)
+
+**v1.0.0** (2026-04-20) - First Stable
+
+- ✅ Modular installer CLI, declarative profiles, and deploy plugins
+- ✅ Hardened version analyzer and release automation
+
+**v1.1.0 - v1.18.0** (April–June 2026)
+
+- ✅ Obsidian vault integration and graph view
+- ✅ Design tokens, installer v2, site scraper
+- ✅ Continuous-evolution loop, headless endpoints, quality framework
+- ✅ AI chat widget (ZER0-060) and AI content reviewer
+
+**v1.19.0 - v1.34.0** (Current series — June–December 2026)
+
+- ✅ Site hardening (v1.19.0, 2026-06-16)
+- ✅ Unified author profiles (v1.20.0, ZER0-061)
+- ✅ AI multilingual support with language toggle (v1.27.0, ZER0-078 / Feature 14)
+- ✅ PostHog wired in (v1.27.0); per-page view counts (v1.29.0, ZER0-083)
+- ✅ zer0 studio Rails workbench (v1.32.0, ZER0-088)
+- ✅ Fleet Assist page bridge (v1.33.0, ZER0-089)
+- ✅ Theme designs beside colour skins (v1.34.0, 2026-12-23, ZER0-093)
 
 ### Future Releases
 
-**v0.23.0+** (Q2 2026) - Headless CMS
+Proposed numbering and dates below need maintainer confirmation. Windows that ended in 2026 without a matching tag are retired.
+
+**v2.0** (proposed Q2 2027) - Headless CMS
 
 - Content API (REST/GraphQL)
 - Visual front matter editor
 - Multi-author collaboration
 - Draft/publish workflow
+- Not shipped under 1.x; zer0 studio is a theme workbench, not this CMS
 
-**v0.8.0** (Q3 2026) - Advanced Analytics
+**v2.1** (proposed Q1 2027) - Remaining i18n
 
-- A/B testing framework
-- Conversion funnels
-- Heatmap visualization
-- Visual theme customizer
+- Core i18n shipped in v1.27.0 (ZER0-078, Feature 14)
+- Remaining: RTL layout, language home pages such as `/fr/`, translation freshness
 
-**v0.9.0** (Q4 2026) - Enhanced DX
+**v2.2** (proposed Q2 2027) - Remaining Advanced Analytics
 
-- Multi-language support (i18n)
-- Component library browser
-- Interactive setup wizard
-- One-click multi-platform deployment
+- PostHog wired in v1.27.0; per-page views shipped in v1.29.0 (ZER0-083)
+- Remaining: A/B testing framework, conversion funnels, heatmap visualization
 
-**v1.0.0** (Q1 2027) - Production Milestone
+**v3.0** (proposed Q4 2027) - Stable LTS
 
 - > 90% test coverage
 - Performance benchmarks met
 - Security audit passed
-- Enterprise support available
 - Stable API guarantee
+- Long-term support commitment
 
 ---
 
@@ -315,7 +337,7 @@ status: "Active"
 
 ## 🎯 Acceptance Criteria
 
-### Launch Criteria (v1.0.0)
+### Launch Criteria (v1.0.0, shipped 2026-04-20)
 
 **Functionality**:
 
@@ -377,7 +399,8 @@ status: "Active"
 - v0.20.3: Layouts standardized from `journals` to `article`
 - v0.21.3: Vendor assets — Bootstrap/Icons loaded from `assets/vendor/` instead of CDN
 - v0.22.0: Copilot Agent prompt button replaces single link
-- v0.23.0+: CMS integration guide (planned)
+- v2.0 (proposed): CMS integration guide (planned)
+- v1.27.0: i18n language toggle and generated alternate-language pages (ZER0-078)
 
 **Breaking Changes**:
 
@@ -414,7 +437,8 @@ status: "Active"
 
 **Long-Term Support**:
 
-- v1.0.0: LTS for 2 years after release
+- v1.0.0 (shipped 2026-04-20): LTS for 2 years after release
+- Proposed v3.0 LTS milestone: Q4 2027 (pending maintainer confirmation)
 - Security patches for LTS versions
 - Migration support for breaking changes
 
@@ -453,14 +477,15 @@ status: "Active"
 
 ## 📊 Document Metadata
 
-**Document Version**: 2.0.0  
-**Last Updated**: 2026-04-11  
+**Document Version**: 2.1.0  
+**Last Updated**: 2026-12-27  
 **Author**: Amr Abdel-Motaleb  
 **Status**: Active  
-**Next Review**: 2026-07-11 (Quarterly)
+**Next Review**: 2027-03-27 (Quarterly)
 
 **Change History**:
 
+- 2026-12-27: Refresh current version to 1.34.0; record shipped 1.x work including i18n (ZER0-078) and page views (ZER0-083); replace obsolete 0.8.0 / 0.9.0 / 0.23.0+ / v1.0.0 Q1 2027 targets with proposed future windows
 - 2026-04-11: Major update to v2.0.0 — align with v0.22.13 reality, update all version refs, add shipped features (v0.7–v0.22), update roadmap and technology stack
 - 2025-11-25: Initial PRD creation (v1.0.0)
 

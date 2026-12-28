@@ -2,7 +2,7 @@
 title: zer0-mistakes
 sub-title: AI-Native Jekyll Theme
 description: AI-native Jekyll theme for GitHub Pages — Docker-first development, AI-powered installation, multi-agent integration (Copilot, Codex, Cursor, Claude), AI preview-image generation, and AIEO content optimization with Bootstrap 5.3.
-version: 1.19.1
+version: 1.34.0
 layout: landing
 tags:
   - jekyll
@@ -20,7 +20,7 @@ categories:
   - bootstrap
   - ai-tooling
 created: 2024-02-10T23:51:11.480Z
-lastmod: 2026-06-16T15:04:08.000Z
+lastmod: 2026-12-27T00:00:00.000Z
 draft: false
 permalink: /
 slug: zer0
@@ -41,17 +41,17 @@ comments: true
 mermaid: true
 preview: /assets/images/wizard-on-journey.png
 hero_image: /assets/images/wizard-on-journey.png
-excerpt: "AI-native Jekyll theme for GitHub Pages — multi-agent ready (Copilot, Codex, Cursor, Claude), AI-powered install & preview images, AIEO-optimized, with Docker-first development and 43 documented features"
+excerpt: "AI-native Jekyll theme for GitHub Pages — multi-agent ready (Copilot, Codex, Cursor, Claude), AI-powered install & preview images, AIEO-optimized, with Docker-first development and 93 documented features"
 ---
-> zer0-mistakes's direction is to become the ultimate open home for all things Jekyll themes and GitHub Pages craft: data, tools, resources and transparency, with Docker-first setup, privacy-first features, and an AI-friendly theme for everyone ([constitution](docs/constitution.md) §1).
+> zer0-mistakes's direction is to become the ultimate open home for all things Jekyll themes and GitHub Pages craft: data, tools, resources and transparency, with Docker-first setup, privacy-first features, and an AI-friendly theme for everyone ([constitution](https://github.com/bamr87/zer0-mistakes/blob/main/docs/constitution.md) §1).
 
-[![pages-build-deployment](https://github.com/bamr87/zer0-mistakes/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/pages/pages-build-deployment) [![Gem Version](https://badge.fury.io/rb/jekyll-theme-zer0.svg)](https://badge.fury.io/rb/jekyll-theme-zer0) [![CI](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://github.com/bamr87/zer0-mistakes/blob/main/docker-compose.yml) [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-purple.svg)](https://getbootstrap.com/) [![AI-Native](https://img.shields.io/badge/AI--Native-Copilot%20%7C%20Codex%20%7C%20Cursor%20%7C%20Claude-8A2BE2)](AGENTS.md) [![AIEO](https://img.shields.io/badge/AIEO-Optimized-ff69b4)](#-aieo-optimized--built-for-ai-citation)
+[![pages-build-deployment](https://github.com/bamr87/zer0-mistakes/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/pages/pages-build-deployment) [![Gem Version](https://badge.fury.io/rb/jekyll-theme-zer0.svg)](https://badge.fury.io/rb/jekyll-theme-zer0) [![CI](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://github.com/bamr87/zer0-mistakes/blob/main/docker-compose.yml) [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-purple.svg)](https://getbootstrap.com/) [![AI-Native](https://img.shields.io/badge/AI--Native-Copilot%20%7C%20Codex%20%7C%20Cursor%20%7C%20Claude-8A2BE2)](https://github.com/bamr87/zer0-mistakes/blob/main/AGENTS.md) [![AIEO](https://img.shields.io/badge/AIEO-Optimized-ff69b4)](#-aieo-optimized--built-for-ai-citation)
 
 # zer0-mistakes
 
 > AI-native, Docker-first Jekyll theme for GitHub Pages sites, built on Bootstrap 5 and published as a Ruby gem.
 
-[![CI](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/bamr87/zer0-mistakes)](LICENSE) [![Live site](https://img.shields.io/badge/live-zer0--mistakes.com-2ea44f)](https://zer0-mistakes.com/)
+[![CI](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/zer0-mistakes/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/bamr87/zer0-mistakes)](https://github.com/bamr87/zer0-mistakes/blob/main/LICENSE) [![Live site](https://img.shields.io/badge/live-zer0--mistakes.com-2ea44f)](https://zer0-mistakes.com/)
 
 ## Overview
 
@@ -231,17 +231,17 @@ zer0-mistakes treats AI as core infrastructure across **install → author → b
 
 | Capability | What it does | Where it lives |
 |---|---|---|
-| **Self-healing install** | Detects platform, fixes Docker/Jekyll issues, retries with fallbacks | [`install.sh`](install.sh) |
-| **Modular installer CLI** | Spec-driven `init`, `wizard`, `agents`, `deploy`, `doctor`, `scrape` subcommands; declarative profiles; deploy plugins (GitHub Pages, Azure SWA, Docker) | [`scripts/bin/install`](scripts/bin/install), [`scripts/install/`](scripts/install/) |
-| **AI wizard** | `install wizard --ai` generates a site spec via OpenAI, records AI provenance, falls back to profile defaults | [`scripts/install/ai/wizard.sh`](scripts/install/ai/wizard.sh) |
-| **Site scraper** | `install init --scrape <URL>` — BFS-crawls any site, classifies pages by kind, downloads assets, wires nav, seeds config; zero post-processing needed | [`scripts/install/scrape.sh`](scripts/install/scrape.sh), [`scripts/install/scrape_html.py`](scripts/install/scrape_html.py) |
-| **Cross-tool agent guide** | Single entry point for any [agents.md](https://agents.md/)-aware AI tool | [`AGENTS.md`](AGENTS.md) |
-| **Copilot project context** | Architecture, conventions, commands, release flow | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| **File-scoped instructions** | `applyTo:` globs auto-load guidance for `_layouts/`, `_includes/`, `scripts/`, `test/`, `docs/`, version files | [`.github/instructions/`](.github/instructions/) |
-| **Reusable agent prompts** | `commit-publish`, `frontmatter-maintainer`, `seed` (full-rebuild blueprint) | [`.github/prompts/`](.github/prompts/) |
-| **Cursor slash-commands** | Mirrors prompts as `/commit-publish`, `/frontend-run-improve` | [`.cursor/commands/`](.cursor/commands/) |
-| **AI preview images** | Python engine + script generate OpenAI/DALL·E images for posts missing previews | [`scripts/lib/preview_generator.py`](scripts/lib/preview_generator.py), [`scripts/generate-preview-images.sh`](scripts/generate-preview-images.sh) |
-| **AI release pipeline** | Conventional-commit analyzer chooses MAJOR/MINOR/PATCH, writes CHANGELOG, tags & publishes | [`scripts/analyze-commits.sh`](scripts/analyze-commits.sh), [`scripts/bin/release`](scripts/bin/release) |
+| **Self-healing install** | Detects platform, fixes Docker/Jekyll issues, retries with fallbacks | [`install.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/install.sh) |
+| **Modular installer CLI** | Spec-driven `init`, `wizard`, `agents`, `deploy`, `doctor`, `scrape` subcommands; declarative profiles; deploy plugins (GitHub Pages, Azure SWA, Docker) | [`scripts/bin/install`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/bin/install), [`scripts/install/`](https://github.com/bamr87/zer0-mistakes/tree/main/scripts/install) |
+| **AI wizard** | `install wizard --ai` generates a site spec via OpenAI, records AI provenance, falls back to profile defaults | [`scripts/install/ai/wizard.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/install/ai/wizard.sh) |
+| **Site scraper** | `install init --scrape <URL>` — BFS-crawls any site, classifies pages by kind, downloads assets, wires nav, seeds config; zero post-processing needed | [`scripts/install/scrape.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/install/scrape.sh), [`scripts/install/scrape_html.py`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/install/scrape_html.py) |
+| **Cross-tool agent guide** | Single entry point for any [agents.md](https://agents.md/)-aware AI tool | [`AGENTS.md`](https://github.com/bamr87/zer0-mistakes/blob/main/AGENTS.md) |
+| **Copilot project context** | Architecture, conventions, commands, release flow | [`.github/copilot-instructions.md`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/copilot-instructions.md) |
+| **File-scoped instructions** | `applyTo:` globs auto-load guidance for `_layouts/`, `_includes/`, `scripts/`, `test/`, `docs/`, version files | [`.github/instructions/`](https://github.com/bamr87/zer0-mistakes/tree/main/.github/instructions) |
+| **Reusable agent prompts** | `commit-publish`, `frontmatter-maintainer`, `seed` (full-rebuild blueprint) | [`.github/prompts/`](https://github.com/bamr87/zer0-mistakes/tree/main/.github/prompts) |
+| **Cursor slash-commands** | Mirrors prompts as `/commit-publish`, `/frontend-run-improve` | [`.cursor/commands/`](https://github.com/bamr87/zer0-mistakes/tree/main/.cursor/commands) |
+| **AI preview images** | Python engine + script generate OpenAI/DALL·E images for posts missing previews | [`scripts/lib/preview_generator.py`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/lib/preview_generator.py), [`scripts/generate-preview-images.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/generate-preview-images.sh) |
+| **AI release pipeline** | Conventional-commit analyzer chooses MAJOR/MINOR/PATCH, writes CHANGELOG, tags & publishes | [`scripts/analyze-commits.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/analyze-commits.sh), [`scripts/bin/release`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/bin/release) |
 | **AIEO content layer** | `SoftwareApplication`, `WebPage`, `FAQPage`, `Person` JSON-LD; glossary; FAQ; dated roadmap | [See AIEO section](#-aieo-optimized--built-for-ai-citation) |
 
 ### Quick AI tasks
@@ -270,10 +270,10 @@ zer0-mistakes treats AI as core infrastructure across **install → author → b
 
 Clone the repo (or fork) and your editor's AI agent will pick up project context automatically:
 
-- **GitHub Copilot / VS Code** → reads [`.github/copilot-instructions.md`](.github/copilot-instructions.md) + `.github/instructions/*.instructions.md`
+- **GitHub Copilot / VS Code** → reads [`.github/copilot-instructions.md`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/copilot-instructions.md) + `.github/instructions/*.instructions.md`
 - **Cursor** → reads `.cursor/commands/` for slash-commands; falls back to `AGENTS.md`
-- **Claude Code / Codex / Aider / Jules / Continue** → read [`AGENTS.md`](AGENTS.md) per the [agents.md](https://agents.md/) convention
-- **Custom agents** → Load layered guidance from [`.github/`](.github/) on demand
+- **Claude Code / Codex / Aider / Jules / Continue** → read [`AGENTS.md`](https://github.com/bamr87/zer0-mistakes/blob/main/AGENTS.md) per the [agents.md](https://agents.md/) convention
+- **Custom agents** → Load layered guidance from [`.github/`](https://github.com/bamr87/zer0-mistakes/tree/main/.github) on demand
 
 > No configuration required. The guidance is layered — agents read only what's needed for the file they're touching.
 
@@ -294,9 +294,9 @@ zer0-mistakes is a layered system: your content (Markdown + YAML) flows through 
 | **Icons** | Bootstrap Icons | Unified iconography |
 | **Development** | Docker | Cross-platform consistency |
 | **Templates** | Liquid | Dynamic content rendering |
-| **AI Agents** | Copilot · Codex · Cursor · Claude Code · Aider · Jules · Continue | Multi-tool agentic development via [`AGENTS.md`](AGENTS.md) + `.github/instructions/` |
-| **AI Content** | OpenAI Images API | AI-generated preview images via [`scripts/lib/preview_generator.py`](scripts/lib/preview_generator.py) |
-| **AI Automation** | Conventional-commit analyzer | Auto semantic versioning + changelog ([`scripts/analyze-commits.sh`](scripts/analyze-commits.sh)) |
+| **AI Agents** | Copilot · Codex · Cursor · Claude Code · Aider · Jules · Continue | Multi-tool agentic development via [`AGENTS.md`](https://github.com/bamr87/zer0-mistakes/blob/main/AGENTS.md) + `.github/instructions/` |
+| **AI Content** | OpenAI Images API | AI-generated preview images via [`scripts/lib/preview_generator.py`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/lib/preview_generator.py) |
+| **AI Automation** | Conventional-commit analyzer | Auto semantic versioning + changelog ([`scripts/analyze-commits.sh`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/analyze-commits.sh)) |
 | **AIEO** | JSON-LD + FAQ + Glossary schema | Optimized for AI citation and retrieval |
 | **Analytics** | PostHog | Privacy-first tracking |
 | **Diagrams** | Mermaid 10+ | Documentation visuals |
@@ -399,7 +399,7 @@ docker-compose down -v           # clean up volumes and gem cache
 docker-compose down && docker-compose up --build   # full rebuild after Gemfile changes
 ```
 
-A separate [`docker-compose.test.yml`](docker-compose.test.yml) provides an isolated environment for CI-style test runs.
+A separate [`docker-compose.test.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/docker-compose.test.yml) provides an isolated environment for CI-style test runs.
 
 ### 🔒 Privacy-First Analytics
 
@@ -438,7 +438,7 @@ Edit your content as an [Obsidian](https://obsidian.md) vault — same files, sa
 git commit -am "note: today's thinking" && git push
 ```
 
-Read the [Obsidian docs](pages/_docs/obsidian/) for setup, syntax reference, authoring workflow, and troubleshooting.
+Read the [Obsidian docs](https://zer0-mistakes.com/docs/obsidian/) for setup, syntax reference, authoring workflow, and troubleshooting.
 
 ### 📓 Jupyter Notebook Support
 
@@ -529,7 +529,7 @@ The three beginner paths are already covered in [Get Started in 5 Minutes](#-get
 | **Fork & deploy** | Fork → rename to `<user>.github.io` → enable Pages | Zero-terminal setup. Identical to [Get-Started Path A](#path-a--easiest-fork-on-github-no-terminal-required). |
 | **Ruby gem dependency** | `gem "jekyll-theme-zer0", "~> 1.9"` in `Gemfile` | When you want a pinned version managed by Bundler instead of the remote theme. |
 
-> **New in 1.0:** the installer is a modular CLI with subcommands and declarative profiles. The classic `curl \| bash` one-liner still works — it bootstraps the same pipeline. See [docs/installation/](docs/installation/index.md) for the full guide and [docs/installation/migration-from-0.x.md](docs/installation/migration-from-0.x.md) for the 0.x → 1.0 flag mapping.
+> **New in 1.0:** the installer is a modular CLI with subcommands and declarative profiles. The classic `curl \| bash` one-liner still works — it bootstraps the same pipeline. See [docs/installation/](https://github.com/bamr87/zer0-mistakes/blob/main/docs/installation/index.md) for the full guide and [docs/installation/migration-from-0.x.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/installation/migration-from-0.x.md) for the 0.x → 1.0 flag mapping.
 
 ### Modular CLI (the in-depth bits)
 
@@ -559,7 +559,7 @@ cd <your-username>.github.io
 docker-compose up
 ```
 
-See [docs/FORKING.md](docs/installation/forking.md) for the full progressive workflow.
+See [docs/FORKING.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/installation/forking.md) for the full progressive workflow.
 
 ---
 
@@ -578,7 +578,7 @@ The repository follows Jekyll convention with a few additions for tooling and AI
 | `assets/` | Static files | `css/`, `js/` (incl. `modules/navigation/`), `images/`, **`vendor/`** (Bootstrap, jQuery, MathJax, Mermaid, … — committed for GitHub Pages) |
 | `scripts/` | Automation | `release`, `build`, `migrate.sh`, `vendor-install.sh`, `convert-notebooks.sh` |
 | `templates/` | Installable templates | `pages/admin/` (6 admin page templates), `config/install.conf` |
-| `docs/` | Technical docs | `design-system.md`, `theming.md`, `components.md`, `layouts-and-navigation.md`, `design-tokens.md`, `configuration.md`, `code-blocks.md`, `customization.md`, `extending.md`, `js-api.md`; see [`docs/README.md`](docs/README.md) |
+| `docs/` | Technical docs | `design-system.md`, `theming.md`, `components.md`, `layouts-and-navigation.md`, `design-tokens.md`, `configuration.md`, `code-blocks.md`, `customization.md`, `extending.md`, `js-api.md`; see [`docs/README.md`](https://github.com/bamr87/zer0-mistakes/blob/main/docs/README.md) |
 | `pages/` | Content pages | `privacy-policy.md`, `terms-of-service.md` |
 
 > **Homepage routing**: The site root (`/`) is served by **`README.md`** (front matter declares `layout: landing` and `permalink: /`). The root **`index.html`** file is a posts archive served at **`/pages/`**, not the homepage — keep this in mind when customizing landing copy. To change the homepage hero/features, edit `_data/landing.yml` rather than editing the layout HTML.
@@ -651,7 +651,7 @@ npm run test:snapshots
 
 ### Vendor assets (maintainers)
 
-Third-party CSS and JavaScript live under `assets/vendor/` so GitHub Pages builds work without npm at publish time. To refresh bundles after changing versions, see [Vendor assets](pages/_docs/development/vendor-assets.md) (published at `/docs/development/vendor-assets/`). Short version:
+Third-party CSS and JavaScript live under `assets/vendor/` so GitHub Pages builds work without npm at publish time. To refresh bundles after changing versions, see [Vendor assets](https://zer0-mistakes.com/docs/development/vendor-assets/) (published at `/docs/development/vendor-assets/`). Short version:
 
 ```bash
 npm install
@@ -679,7 +679,7 @@ zer0-mistakes documentation is split across three audiences. Pick the layer that
 
 - **`/docs/`** — technical reference for theme contributors (architecture, design system, internals).
 - **`/pages/_docs/`** — published user guides on [zer0-mistakes.com/docs/](https://zer0-mistakes.com/docs/) (tutorials, how-tos, FAQs).
-- **`.github/`** — AI agent guidance ([copilot-instructions.md](.github/copilot-instructions.md), file-scoped instructions, reusable prompts, project seed).
+- **`.github/`** — AI agent guidance ([copilot-instructions.md](https://github.com/bamr87/zer0-mistakes/blob/main/.github/copilot-instructions.md), file-scoped instructions, reusable prompts, project seed).
 
 ### Quick Links
 
@@ -690,8 +690,8 @@ zer0-mistakes documentation is split across three audiences. Pick the layer that
 | [🎨 Customization](https://zer0-mistakes.com/docs/customization/) | Layouts, styles, navigation guides |
 | [📊 Analytics](https://zer0-mistakes.com/docs/analytics/) | PostHog, Google Analytics setup |
 | [🔍 SEO](https://zer0-mistakes.com/docs/seo/) | Meta tags, sitemap, structured data |
-| [📓 Jupyter Notebooks](https://github.com/bamr87/zer0-mistakes/blob/main/docs/JUPYTER_NOTEBOOKS.md) | Notebook conversion documentation |
-| [📝 PRD](docs/architecture/prd-requirements.md) | Product requirements & roadmap |
+| [📓 Jupyter Notebooks](https://zer0-mistakes.com/docs/features/jupyter-notebooks/) | Notebook conversion documentation |
+| [📝 PRD](https://github.com/bamr87/zer0-mistakes/blob/main/docs/architecture/prd-requirements.md) | Product requirements & roadmap |
 | [🔒 Privacy Policy](https://zer0-mistakes.com/privacy-policy/) | GDPR/CCPA compliant privacy docs |
 
 ### Contributor Technical Reference
@@ -700,18 +700,18 @@ These files live in the repo under `docs/` and are intended for theme contributo
 
 | File | Topic |
 |------|-------|
-| [docs/design-system.md](docs/ui/design-system.md) | Design system overview |
-| [docs/design-tokens.md](docs/ui/design-tokens.md) | Design tokens reference |
-| [docs/components.md](docs/ui/components.md) | UI component catalogue |
-| [docs/layouts-and-navigation.md](docs/ui/layouts-and-navigation.md) | Layout hierarchy & navigation |
-| [docs/theming.md](docs/ui/theming.md) | Sass / Bootstrap theming guide |
-| [docs/customization.md](docs/ui/customization.md) | Site customization patterns |
-| [docs/configuration.md](docs/ui/configuration.md) | `_config.yml` reference |
-| [docs/code-blocks.md](docs/ui/code-blocks.md) | Syntax highlighting setup |
-| [docs/extending.md](docs/ui/extending.md) | Adding layouts, includes & plugins |
-| [docs/js-api.md](docs/ui/js-api.md) | JavaScript module API |
-| [docs/TROUBLESHOOTING.md](docs/development/troubleshooting.md) | Common issues & fixes |
-| [docs/FORKING.md](docs/installation/forking.md) | Forking & personalization guide |
+| [docs/design-system.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/design-system.md) | Design system overview |
+| [docs/design-tokens.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/design-tokens.md) | Design tokens reference |
+| [docs/components.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/components.md) | UI component catalogue |
+| [docs/layouts-and-navigation.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/layouts-and-navigation.md) | Layout hierarchy & navigation |
+| [docs/theming.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/theming.md) | Sass / Bootstrap theming guide |
+| [docs/customization.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/customization.md) | Site customization patterns |
+| [docs/configuration.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/configuration.md) | `_config.yml` reference |
+| [docs/code-blocks.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/code-blocks.md) | Syntax highlighting setup |
+| [docs/extending.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/extending.md) | Adding layouts, includes & plugins |
+| [docs/js-api.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/ui/js-api.md) | JavaScript module API |
+| [docs/TROUBLESHOOTING.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/development/troubleshooting.md) | Common issues & fixes |
+| [docs/FORKING.md](https://github.com/bamr87/zer0-mistakes/blob/main/docs/installation/forking.md) | Forking & personalization guide |
 
 ---
 
@@ -741,22 +741,22 @@ zer0-mistakes ships with a **complete CI/CD and automation suite** powered by [G
 
 ### Workflow Catalogue
 
-All workflows live under [`.github/workflows/`](.github/workflows/).
+All workflows live under [`.github/workflows/`](https://github.com/bamr87/zer0-mistakes/tree/main/.github/workflows).
 
 | # | Workflow | File | Trigger | Purpose |
 |---|----------|------|---------|---------|
-| 1 | **Comprehensive CI Pipeline** | [`ci.yml`](.github/workflows/ci.yml) | push / PR / dispatch | Detect changes → quality control (incl. quick preflight) → matrix test suite → integration tests → build & validate |
-| 2 | **TEST (Latest Dependencies)** | [`test-latest.yml`](.github/workflows/test-latest.yml) | daily schedule / push / dispatch | Zero-pin Docker build with bleeding-edge gems; tests then promotes passing images to Docker Hub |
-| 3 | **Release** | [`release.yml`](.github/workflows/release.yml) | push to `main` | release-please opens a release PR from Conventional Commits; merging it tags `vX.Y.Z` and publishes the gem to [RubyGems](https://rubygems.org/gems/jekyll-theme-zer0) |
-| 4 | **Update Dependencies** | [`update-dependencies.yml`](.github/workflows/update-dependencies.yml) | weekly schedule | Refreshes `Gemfile.lock` to latest compatible versions and opens an automated PR |
-| 5 | **CodeQL Security Scanning** | [`codeql.yml`](.github/workflows/codeql.yml) | push / PR on code paths + weekly | Static security analysis across Ruby, JavaScript/TypeScript, Python, and Actions |
-| 6 | **Content & Docs Review** | [`ai-content-review.yml`](.github/workflows/ai-content-review.yml) | PR on docs/content | Deterministic SEO/quality review + optional Claude agent + docs front matter, internal-link, and markdownlint checks |
-| 7 | **Convert Jupyter Notebooks** | [`convert-notebooks.yml`](.github/workflows/convert-notebooks.yml) | push to `pages/_notebooks/**.ipynb` | Auto-converts `.ipynb` → Jekyll-friendly Markdown with extracted images |
-| 8 | **Sync** | [`sync.yml`](.github/workflows/sync.yml) | push affecting `_data/backlog.yml` or `_data/roadmap.yml` | Mirrors the backlog to GitHub Issues and regenerates the README roadmap section |
-| 9 | **Install Matrix** | [`install-matrix.yml`](.github/workflows/install-matrix.yml) | PR on installer paths + weekly | Installer e2e across OS × Ruby, the `curl \| bash` bootstrap, and the `install doctor` diagnostic |
-| 10 | **Deploy chat proxy** | [`deploy-chat-proxy.yml`](.github/workflows/deploy-chat-proxy.yml) | push to chat-proxy worker files | Deploys the AI chat proxy Worker to Cloudflare |
-| 11 | **Auto-merge low-risk PRs** | [`auto-merge.yml`](.github/workflows/auto-merge.yml) | PR labeled `auto-merge` | Enables GitHub native auto-merge once required checks pass |
-| 12 | **Lint workflows** | [`lint-workflows.yml`](.github/workflows/lint-workflows.yml) | PR/push on `.github/**` | actionlint gate on the workflow + composite-action definitions |
+| 1 | **Comprehensive CI Pipeline** | [`ci.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/ci.yml) | push / PR / dispatch | Detect changes → quality control (incl. quick preflight) → matrix test suite → integration tests → build & validate |
+| 2 | **TEST (Latest Dependencies)** | [`test-latest.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/test-latest.yml) | daily schedule / push / dispatch | Zero-pin Docker build with bleeding-edge gems; tests then promotes passing images to Docker Hub |
+| 3 | **Release** | [`release.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/release.yml) | push to `main` | release-please opens a release PR from Conventional Commits; merging it tags `vX.Y.Z` and publishes the gem to [RubyGems](https://rubygems.org/gems/jekyll-theme-zer0) |
+| 4 | **Update Dependencies** | [`update-dependencies.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/update-dependencies.yml) | weekly schedule | Refreshes `Gemfile.lock` to latest compatible versions and opens an automated PR |
+| 5 | **CodeQL Security Scanning** | [`codeql.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/codeql.yml) | push / PR on code paths + weekly | Static security analysis across Ruby, JavaScript/TypeScript, Python, and Actions |
+| 6 | **Content & Docs Review** | [`ai-content-review.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/ai-content-review.yml) | PR on docs/content | Deterministic SEO/quality review + optional Claude agent + docs front matter, internal-link, and markdownlint checks |
+| 7 | **Convert Jupyter Notebooks** | [`convert-notebooks.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/convert-notebooks.yml) | push to `pages/_notebooks/**.ipynb` | Auto-converts `.ipynb` → Jekyll-friendly Markdown with extracted images |
+| 8 | **Sync** | [`sync.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/sync.yml) | push affecting `_data/backlog.yml` or `_data/roadmap.yml` | Mirrors the backlog to GitHub Issues and regenerates the README roadmap section |
+| 9 | **Install Matrix** | [`install-matrix.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/install-matrix.yml) | PR on installer paths + weekly | Installer e2e across OS × Ruby, the `curl \| bash` bootstrap, and the `install doctor` diagnostic |
+| 10 | **Deploy chat proxy** | [`deploy-chat-proxy.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/deploy-chat-proxy.yml) | push to chat-proxy worker files | Deploys the AI chat proxy Worker to Cloudflare |
+| 11 | **Auto-merge low-risk PRs** | [`auto-merge.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/auto-merge.yml) | PR labeled `auto-merge` | Enables GitHub native auto-merge once required checks pass |
+| 12 | **Lint workflows** | [`lint-workflows.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/lint-workflows.yml) | PR/push on `.github/**` | actionlint gate on the workflow + composite-action definitions |
 
 > 💡 GitHub Pages adds an additional managed `pages-build-deployment` run on every push to `main`.
 
@@ -785,15 +785,15 @@ gh run watch --repo bamr87/zer0-mistakes
 
 When you fork the theme as a starter, the workflows come with you. To make them safe and useful in your fork:
 
-1. **Configure gem publishing** if you plan to publish your own gem (`release.yml` uses [`bamr87/.github`](https://github.com/bamr87/.github) reusable workflows); otherwise disable [`release.yml`](.github/workflows/release.yml).
-2. **Tune triggers** in [`update-dependencies.yml`](.github/workflows/update-dependencies.yml) (default: weekly).
+1. **Configure gem publishing** if you plan to publish your own gem (`release.yml` uses [`bamr87/.github`](https://github.com/bamr87/.github) reusable workflows); otherwise disable [`release.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/release.yml).
+2. **Tune triggers** in [`update-dependencies.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/.github/workflows/update-dependencies.yml) (default: weekly).
 3. **GitHub Pages** is auto-enabled when you push to `main` if your repo is `<username>.github.io`.
 
 ---
 
 ## 🗺 Roadmap
 
-The diagram and table below are auto-generated from [`_data/roadmap.yml`](_data/roadmap.yml) by [`scripts/generate-roadmap.rb`](scripts/generate-roadmap.rb). See the full [Roadmap page](https://zer0-mistakes.com/roadmap/) for per-version detail and the [PRD](docs/architecture/prd-requirements.md) for product context.
+The diagram and table below are auto-generated from [`_data/roadmap.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/_data/roadmap.yml) by [`scripts/generate-roadmap.rb`](https://github.com/bamr87/zer0-mistakes/blob/main/scripts/generate-roadmap.rb). See the full [Roadmap page](https://zer0-mistakes.com/roadmap/) for per-version detail and the [PRD](https://github.com/bamr87/zer0-mistakes/blob/main/docs/architecture/prd-requirements.md) for product context.
 
 <!-- ROADMAP_MERMAID:START -->
 
@@ -805,7 +805,7 @@ gantt
     v0.17 ES6 Navigation         :done, 2025-12, 2025-12
     v0.18 Site Search            :done, 2026-01, 2026-01
     v0.19 Feature Discovery      :done, 2026-01, 2026-01
-    v0.20 Navigation Redesign    :done, 2026-02, 2026-02
+    v0.20 Docker Publishing & CI :done, 2026-01, 2026-01
     v0.21 Env Switcher           :done, 2026-02, 2026-03
     v0.22 AIEO & Customization   :done, 2026-04, 2026-04
     v1.0 Modular Installer & First Stable :done, 2026-04, 2026-04
@@ -827,13 +827,28 @@ gantt
     v1.16 AI Chat + Consumer Audit :done, 2026-06, 2026-06
     v1.17 A11y, Mermaid & Migration Tests :done, 2026-06, 2026-06
     v1.18 AI Content Reviewer    :done, 2026-06, 2026-06
+    v1.19 Site Hardening & Polish :done, 2026-06, 2026-06
+    v1.20 Unified Author Profiles :done, 2026-06, 2026-06
+    v1.21 Issue Intake & Planning :done, 2026-06, 2026-06
+    v1.22 Giscus, CI Repair & Callouts :done, 2026-06, 2026-06
+    v1.23 Issue-Triage Autopilot :done, 2026-06, 2026-06
+    v1.24 Feature Registry Reconciliation :done, 2026-06, 2026-06
+    v1.25 Settings Panel & Sidebars :done, 2026-07, 2026-07
+    v1.26 Improve-This-Page Feedback :done, 2026-07, 2026-07
+    v1.27 i18n & PostHog         :done, 2026-07, 2026-07
+    v1.28 Books, Graph Revamp & Pages Deploy :done, 2026-08, 2026-08
+    v1.29 Page Views & Cookbook  :done, 2026-09, 2026-09
+    v1.30 Site Builder & Themed Mermaid :done, 2026-09, 2026-09
+    v1.31 Navbar Tiers & Lazy Loading :done, 2026-10, 2026-10
+    v1.32 zer0 studio            :done, 2026-11, 2026-11
+    v1.33 Fleet Assist Page Bridge :done, 2026-12, 2026-12
     section Current
-    v1.19 Site Hardening & Polish :active, 2026-06, 2026-08
+    v1.34 Theme Designs          :active, 2026-12, 2027-01
     section Future
-    v2.0 CMS Integration         :2026-06, 2026-08
-    v2.1 i18n Support            :2026-08, 2026-10
-    v2.2 Advanced Analytics      :2026-10, 2026-12
-    v3.0 Stable LTS              :milestone, 2027-02, 1d
+    v2.0 CMS Integration         :2027-04, 2027-06
+    v2.1 i18n Remaining Work     :2027-01, 2027-03
+    v2.2 Advanced Analytics      :2027-04, 2027-06
+    v3.0 Stable LTS              :milestone, 2027-10, 1d
 ```
 
 <!-- ROADMAP_MERMAID:END -->
@@ -845,9 +860,9 @@ gantt
 | **v0.17** | ✅ Completed | Dec 2025 | ES6 modular navigation with auto-hide navbar, hover dropdowns, keyboard navigation, and touch gestures. |
 | **v0.18** | ✅ Completed | Jan 2026 | Client-side site search with a keyboard-shortcut search modal. |
 | **v0.19** | ✅ Completed | Jan 2026 | 43 documented features with a comprehensive feature registry. |
-| **v0.20** | ✅ Completed | Feb 2026 | Local Docker publishing pipeline and CI variable abstraction. |
+| **v0.20** | ✅ Completed | Jan 2026 | Scaffolding templates, GitHub Pages search, notes, notebooks, and local Docker publishing. |
 | **v0.21** | ✅ Completed | Feb 2026 | Environment switcher, settings modal redesign, and RubyGems API-key auth. |
-| **v0.22** | ✅ Completed | Apr 2026 | AI Engine Optimization (AIEO), structured data, and visual customization tools. |
+| **v0.22** | ✅ Completed | Apr 2026 | AI Engine Optimization (AIEO), structured data, visual customization tools, and the navigation redesign. |
 | **v1.0** | ✅ Completed | Apr 2026 | First stable major release — the monolithic installer rewritten as a modular, spec-driven CLI. |
 | **v1.1** | ✅ Completed | Apr 2026 | Data-driven Copilot Agent prompt registry focused on frontend and CMS workflows. |
 | **v1.2** | ✅ Completed | Apr 2026 | Three-file remote-theme starter with an in-browser configuration wizard. |
@@ -867,11 +882,26 @@ gantt
 | **v1.16** | ✅ Completed | Jun 2026 | AI chat widget (ZER0-060) and consumer audit tooling; render guard bug fixed. |
 | **v1.17** | ✅ Completed | Jun 2026 | Plugin unit specs, coverage baseline, config-page sync, WCAG 2.1 AA fixes, Mermaid on 12 more pages, and migration tests. |
 | **v1.18** | ✅ Completed | Jun 2026 | Two-tier AI content reviewer framework and chat GitHub action tools (issue/PR creation via Claude tool use). |
-| **v1.19** | 🚧 In Progress | Current (1.19.x) | Production config hardening, analytics privacy fix, landing-page opt-out flags, and a documentation freshness sweep. |
-| **v2.0** | 🗓 Planned | Q3 2026 | Headless CMS integration with a content API and admin dashboard. |
-| **v2.1** | 🗓 Planned | Q4 2026 | Multi-language content support with locale-aware routing. |
-| **v2.2** | 🗓 Planned | Q4 2026 | Visual theme customizer, A/B testing, and conversion funnels. |
-| **v3.0** | 🎯 Milestone | Q1 2027 | Stable public API, 90%+ test coverage, and long-term support commitment. |
+| **v1.19** | ✅ Completed | Jun 2026 | Production config hardening, analytics privacy fix, landing-page opt-out flags, and a documentation freshness sweep. |
+| **v1.20** | ✅ Completed | Jun 2026 | Unified author profiles and About-the-Author across collections (ZER0-061). |
+| **v1.21** | ✅ Completed | Jun 2026 | Issue intake, committee planning, and specialized executor agents. |
+| **v1.22** | ✅ Completed | Jun 2026 | Giscus comments enabled, CI self-repair loop, and Obsidian callouts. |
+| **v1.23** | ✅ Completed | Jun 2026 | Issue-triage autopilot (off by default) and `color_mode_default`. |
+| **v1.24** | ✅ Completed | Jun 2026 | Feature registry reconciliation, provenance, and ZER0-061..076 documented. |
+| **v1.25** | ✅ Completed | Jul 2026 | Settings panel rebuilt into 3 tabs, with collection-aware sidebars. |
+| **v1.26** | ✅ Completed | Jul 2026 | Runtime "Improve this page" feedback widget that files a GitHub issue. |
+| **v1.27** | ✅ Completed | Jul 2026 | AI multilingual support with a language toggle (ZER0-078), and PostHog in the page head. |
+| **v1.28** | ✅ Completed | Aug 2026 | Books collection, Obsidian graph revamp, and site deploy via GitHub Actions. |
+| **v1.29** | ✅ Completed | Sep 2026 | Per-page view counts (ZER0-083), cookbook collection, and live design-system pages. |
+| **v1.30** | ✅ Completed | Sep 2026 | Site Builder Claude/Grok sessions and themed Mermaid figures. |
+| **v1.31** | ✅ Completed | Oct 2026 | Navbar label tiers, consumer extension points, and lazy-loaded Mermaid/cytoscape. |
+| **v1.32** | ✅ Completed | Nov 2026 | zer0 studio Rails workbench (ZER0-088) and admin mobile fixes. |
+| **v1.33** | ✅ Completed | Dec 2026 | Fleet Assist page bridge (ZER0-089), plus 1.33.1/1.33.2 CI and a11y fixes. |
+| **v1.34** | 🚧 In Progress | Current (1.34.x) | Theme designs beside colour skins (ZER0-093): classic, marketing, and desktop. |
+| **v2.0** | 🗓 Planned | Q2 2027 | Headless CMS with a content API and admin dashboard. Not shipped; studio is a theme workbench. |
+| **v2.1** | 🗓 Planned | Q1 2027 | Core i18n shipped in v1.27.0 (ZER0-078). Remaining: RTL layout, a French home, and translation freshness. |
+| **v2.2** | 🗓 Planned | Q2 2027 | PostHog (v1.27.0) and page views (v1.29.0, ZER0-083) shipped. Remaining: A/B tests, funnels, heatmaps. |
+| **v3.0** | 🎯 Milestone | Q4 2027 | Stable public API, 90%+ test coverage, and long-term support commitment. |
 
 <!-- ROADMAP_TABLE:END -->
 
@@ -881,7 +911,7 @@ gantt
 
 Contributions of every size are welcome — bug reports, doc tweaks, new components, new layouts, accessibility improvements, translations, or whole new features. Every change in this repo is shipped through the same automated release pipeline described above, so your PR can be merged and live as a published gem within hours.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. The short version:
+See [CONTRIBUTING.md](https://github.com/bamr87/zer0-mistakes/blob/main/CONTRIBUTING.md) for the full guide. The short version:
 
 ### Quick Contribution
 
@@ -911,8 +941,8 @@ git push origin feature/awesome-feature
 
 | Metric | Value |
 |--------|-------|
-| **Current Version** | 1.19.1 ([RubyGems](https://rubygems.org/gems/jekyll-theme-zer0), [CHANGELOG](/CHANGELOG)) |
-| **Documented Features** | 43 ([Feature Registry](https://github.com/bamr87/zer0-mistakes/blob/main/_data/features.yml)) |
+| **Current Version** | 1.34.0 ([RubyGems](https://rubygems.org/gems/jekyll-theme-zer0), [CHANGELOG](https://github.com/bamr87/zer0-mistakes/blob/main/CHANGELOG.md)) |
+| **Documented Features** | 93 ([Feature Registry](https://github.com/bamr87/zer0-mistakes/blob/main/_data/features.yml)) |
 | **Setup Time** | 2-5 minutes ([install.sh benchmarks](https://github.com/bamr87/zer0-mistakes/blob/main/install.sh)) |
 | **Documentation Pages** | 70+ ([browse docs](https://zer0-mistakes.com/pages/)) |
 | **RubyGems Downloads** | 3,000+ ([rubygems.org](https://rubygems.org/gems/jekyll-theme-zer0)) |
@@ -966,15 +996,15 @@ And these AI partners that make zer0-mistakes truly AI-native:
 
 **Built with ❤️ — and a little help from our AI partners — for the Jekyll community**
 
-**v1.19.1** • [Changelog](CHANGELOG.md) • [License](LICENSE) • [Contributing](CONTRIBUTING.md) • [AI Agent Guide](AGENTS.md)
+**v1.34.0** • [Changelog](https://github.com/bamr87/zer0-mistakes/blob/main/CHANGELOG.md) • [License](https://github.com/bamr87/zer0-mistakes/blob/main/LICENSE) • [Contributing](https://github.com/bamr87/zer0-mistakes/blob/main/CONTRIBUTING.md) • [AI Agent Guide](https://github.com/bamr87/zer0-mistakes/blob/main/AGENTS.md)
 
 ## Changelog
 
-Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md). Tagged versions are on the [releases page](https://github.com/bamr87/zer0-mistakes/releases).
+Notable changes are recorded in [CHANGELOG.md](https://github.com/bamr87/zer0-mistakes/blob/main/CHANGELOG.md). Tagged versions are on the [releases page](https://github.com/bamr87/zer0-mistakes/releases).
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](https://github.com/bamr87/zer0-mistakes/blob/main/LICENSE).
 
 ---
 
