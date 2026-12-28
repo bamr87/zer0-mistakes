@@ -4,8 +4,9 @@
 # (from the environment, else one generated once into the storage volume so
 # sessions and preview tokens survive restarts) and the three SQLite databases
 # on that volume. jemalloc, when the image carries it, trims Ruby's memory use.
-if [ -z "${LD_PRELOAD+x}" ] && [ -f /usr/lib/*/libjemalloc.so.2 ]; then
-  export LD_PRELOAD="$(echo /usr/lib/*/libjemalloc.so.2)"
+jemalloc_lib="$(echo /usr/lib/*/libjemalloc.so.2)"
+if [ -z "${LD_PRELOAD+x}" ] && [ -f "$jemalloc_lib" ]; then
+  export LD_PRELOAD="$jemalloc_lib"
 fi
 
 if [ -z "${SECRET_KEY_BASE}" ]; then

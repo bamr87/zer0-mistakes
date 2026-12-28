@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Features: ZER0-012, ZER0-028
 #
 # Script Name: convert-notebooks.sh

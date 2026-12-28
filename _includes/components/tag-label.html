@@ -1,0 +1,24 @@
+{%- comment -%}
+  Feature: ZER0-019
+  ===================================================================
+  TAG LABEL — the display text for an authored tag
+  ===================================================================
+
+  Path: _includes/components/tag-label.html
+  Requires: site.data.tag_labels (optional)
+
+  A tag renders exactly as authored unless _data/tag_labels.yml maps it
+  to a display label. Liquid's `capitalize` lowercases everything after
+  the first character ("AI" -> "Ai", "ci-cd" -> "Ci-cd", "macOS" ->
+  "Macos"), so acronyms and product names have to come from data, not
+  from a filter. The tag's slug (data-filter, id, href) is NOT this
+  label and must keep using `tag | slugify`.
+
+  Parameters:
+  - tag (required): the tag as authored in front matter
+
+  Usage:
+    include components/tag-label.html tag=subcat
+{%- endcomment -%}
+{%- assign _tag_label = site.data.tag_labels[include.tag] | default: include.tag -%}
+{{- _tag_label | escape -}}

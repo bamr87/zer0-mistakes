@@ -29,7 +29,8 @@ load_install_config() {
         if [[ -f "$config_path" ]]; then
             # shellcheck source=/dev/null
             source "$config_path"
-            export TEMPLATES_DIR="$(dirname "$(dirname "$config_path")")"
+            TEMPLATES_DIR="$(dirname "$(dirname "$config_path")")"
+            export TEMPLATES_DIR
             return 0
         fi
     done

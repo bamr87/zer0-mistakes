@@ -1,0 +1,187 @@
+// ==========================================================================
+// Design: desktop — `theme_design: desktop` (ZER0-093)
+// ==========================================================================
+// An operating-system look from the bashOS desktop GUI (bamr87/bashos,
+// src/bashos/gui/web/app.css): a paper-cream ground, white panels with a hard
+// offset "sticker" shadow, chunky buttons that press down, and monospace for
+// anything the machine says (code, keys, badges, dates, breadcrumbs).
+//
+// Form only. The design sets the ground, panel surfaces, lines, radii, shadows
+// and type; brand, link and text colours stay the skin's (_sass/theme/_skins.scss).
+// Every skin's light-mode link colour keeps at least 4.5:1 on the paper ground
+// (lowest: mint and sunrise at 4.77:1) and its dark-mode link colour at least
+// 8.5:1 on the dark paper, so the skins' contrast contract still holds.
+// bashOS's own orange is closest to the `sunrise` skin.
+//
+// Every rule is scoped to [data-theme-design="desktop"] on <html>.
+// ==========================================================================
+
+[data-theme-design="desktop"] {
+  --zer0-desktop-paper: #eeefe9;
+  --zer0-desktop-surface: #ffffff;
+  --zer0-desktop-surface-2: #f7f7f3;
+  --zer0-desktop-line: #d5d6cd;
+  --zer0-desktop-line-soft: #e4e5dd;
+  --zer0-desktop-radius: 12px;
+  --zer0-desktop-radius-sm: 7px;
+  --zer0-desktop-sticker: -3px 3px 0 var(--zer0-desktop-line);
+  --zer0-desktop-sticker-sm: -2px 2px 0 var(--zer0-desktop-line);
+
+  // The ground. Bootstrap's body background, so every surface that inherits it
+  // (the page, the navbar's translucent fill) follows.
+  --bs-body-bg: var(--zer0-desktop-paper);
+  --bs-body-bg-rgb: 238, 239, 233;
+  --bs-border-color: var(--zer0-desktop-line);
+  --bs-border-radius: var(--zer0-desktop-radius-sm);
+  --bs-border-radius-lg: var(--zer0-desktop-radius);
+}
+
+[data-theme-design="desktop"][data-bs-theme="dark"] {
+  --zer0-desktop-paper: #16171d;
+  --zer0-desktop-surface: #1e2029;
+  --zer0-desktop-surface-2: #262834;
+  --zer0-desktop-line: #33353f;
+  --zer0-desktop-line-soft: #2a2c35;
+  --bs-body-bg-rgb: 22, 23, 29;
+}
+
+[data-theme-design="desktop"] {
+  // ---------- Type ---------------------------------------------------------------
+
+  h1,
+  .h1,
+  h2,
+  .h2 {
+    letter-spacing: -0.03em;
+  }
+
+  h3,
+  .h3 {
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre,
+  .badge,
+  time,
+  .breadcrumb {
+    font-family: var(--zer0-font-mono, var(--bs-font-monospace));
+  }
+
+  .breadcrumb {
+    font-size: 0.8125rem;
+  }
+
+  ::selection {
+    background: var(--bs-primary);
+    color: var(--zer0-color-on-primary, #fff);
+  }
+
+  // ---------- Panels: the sticker ----------------------------------------------
+
+  .card,
+  .dropdown-menu,
+  .modal-content,
+  .toast,
+  .list-group,
+  .accordion,
+  .alert,
+  .bd-toc .offcanvas-body,
+  div.highlighter-rouge,
+  figure.highlight {
+    border: 1px solid var(--zer0-desktop-line);
+    border-radius: var(--zer0-desktop-radius);
+    box-shadow: var(--zer0-desktop-sticker);
+  }
+
+  .card,
+  .dropdown-menu,
+  .modal-content,
+  .toast,
+  .list-group,
+  .accordion {
+    --bs-card-bg: var(--zer0-desktop-surface);
+    --bs-dropdown-bg: var(--zer0-desktop-surface);
+    --bs-modal-bg: var(--zer0-desktop-surface);
+    --bs-list-group-bg: var(--zer0-desktop-surface);
+    --bs-accordion-bg: var(--zer0-desktop-surface);
+    --bs-card-border-radius: var(--zer0-desktop-radius);
+    --bs-card-inner-border-radius: calc(var(--zer0-desktop-radius) - 1px);
+    background-color: var(--zer0-desktop-surface);
+  }
+
+  .card-header,
+  .card-footer {
+    background:
+      radial-gradient(circle at 1px 1px, var(--zer0-desktop-line) 1px, transparent 0) 0 0 / 17px 17px,
+      var(--zer0-desktop-surface-2);
+    border-color: var(--zer0-desktop-line-soft);
+  }
+
+  // A panel inside a panel would double the sticker.
+  .card .card,
+  .card .list-group,
+  .accordion .accordion,
+  .modal-content .card {
+    box-shadow: none;
+  }
+
+  // ---------- Buttons: chunky, and they press down ------------------------------
+
+  .btn {
+    --bs-btn-border-width: 1.5px;
+    --bs-btn-border-radius: var(--zer0-desktop-radius-sm);
+    --bs-btn-font-weight: 600;
+    box-shadow: 0 2px 0 var(--zer0-desktop-line);
+    transition:
+      transform 60ms ease,
+      box-shadow 60ms ease,
+      background-color 120ms ease;
+  }
+
+  .btn-primary {
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--bs-primary) 70%, #000);
+  }
+
+  .btn:active,
+  .btn.active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .btn-link,
+  .btn-close,
+  .navbar-toggler,
+  .btn:disabled {
+    box-shadow: none;
+  }
+
+  // ---------- Navbar: a top bar on the desktop ----------------------------------
+
+  #navbar {
+    border-bottom: 1px solid var(--zer0-desktop-line);
+    box-shadow: 0 2px 0 var(--zer0-desktop-line-soft);
+  }
+
+  // ---------- Inputs -------------------------------------------------------------
+
+  .form-control,
+  .form-select {
+    border-width: 1.5px;
+    border-radius: var(--zer0-desktop-radius-sm);
+    background-color: var(--zer0-desktop-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-design="desktop"] .btn {
+    transition: none;
+  }
+
+  [data-theme-design="desktop"] .btn:active,
+  [data-theme-design="desktop"] .btn.active {
+    transform: none;
+  }
+}

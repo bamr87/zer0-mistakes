@@ -1,0 +1,51 @@
+# Feature: ZER0-093
+# Theme design registry: the second theming axis, beside skins.
+#
+#   theme_skin   — colour: the palette (brand, links, buttons). _data/theme_skins.yml
+#   theme_design — form: surfaces, shape, type, shadow and motion, plus any
+#                  layouts made for that design. This file.
+#
+# A site picks one of each, and the visitor's colour mode (light / dark) applies
+# on top, so every design works with every skin in both modes. A design never
+# sets colour tokens: the skin's contrast contract (_sass/theme/_skins.scss)
+# stays the only place text colours are decided.
+#
+# Choose in _config.yml (`theme_design: marketing`) or per page in front matter
+# (`theme_design: desktop`). The value lands on <html data-theme-design="…">
+# (_layouts/root.html), and each design's rules are scoped to that attribute in
+# _sass/designs/_<name>.scss, so `classic` adds no rules at all and a site that
+# never sets the key renders exactly as before.
+#
+# Docs: pages/_docs/customization/theme-designs.md
+
+order:
+  - classic
+  - marketing
+  - desktop
+
+default: classic
+
+designs:
+  classic:
+    title: Classic
+    summary: "The documentation look the theme has always had: Bootstrap docs chrome, sidebars, and article metadata."
+    origin: "zer0-mistakes"
+    styles: null
+    layouts: []
+    pairs_with: [air, aqua, dirt, neon, mint, plum, sunrise]
+
+  marketing:
+    title: Marketing
+    summary: "A consulting-site look for pages a buyer reads: dark page headers, a readable column, an \"On this page\" rail, cards that lift on hover, and tight, heavy headings."
+    origin: "bash-365.com (the BASH Consulting site redesign)"
+    styles: "_sass/designs/_marketing.scss"
+    layouts: [marketing]
+    pairs_with: [aqua, air, mint]
+
+  desktop:
+    title: Desktop
+    summary: "An operating-system look: a paper-cream ground, white panels with a hard offset shadow, chunky press-down buttons, and monospace for anything the machine says."
+    origin: "bashOS (the bashOS desktop GUI)"
+    styles: "_sass/designs/_desktop.scss"
+    layouts: []
+    pairs_with: [sunrise, neon, dirt]

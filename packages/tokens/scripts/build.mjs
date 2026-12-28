@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Feature: ZER0-094
 // Builds packages/tokens/dist/ from packages/tokens/src/.
 //   node packages/tokens/scripts/build.mjs           write dist/
 //   node packages/tokens/scripts/build.mjs --check   exit 1 if dist/ is stale

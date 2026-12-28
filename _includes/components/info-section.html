@@ -101,6 +101,22 @@
         {% comment %} Primary color picker mounts here (appearance.js, optional) {% endcomment %}
         <div id="zer0AppearanceSlot"></div>
 
+        {% comment %} Single-key shortcuts switch (WCAG 2.1.4) — wired by
+             assets/js/modules/navigation/keyboard.js; absent when the site
+             turns shortcuts off (navigation.keyboard_shortcuts: false). {% endcomment %}
+        {% unless site.navigation.keyboard_shortcuts == false %}
+        <div class="mb-4">
+          <h3 class="h6 text-body-secondary small text-uppercase fw-semibold mb-2">
+            <i class="bi bi-keyboard me-1" aria-hidden="true"></i>Keyboard
+          </h3>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="zer0-shortcuts-toggle" data-zer0-shortcuts-toggle aria-describedby="zer0-shortcuts-toggle-help" checked>
+            <label class="form-check-label" for="zer0-shortcuts-toggle">Keyboard shortcuts</label>
+          </div>
+          <p class="form-text small mb-0" id="zer0-shortcuts-toggle-help">Single-key shortcuts: <kbd>/</kbd> <kbd>[</kbd> <kbd>]</kbd> <kbd>b</kbd> <kbd>t</kbd> <kbd>?</kbd></p>
+        </div>
+        {% endunless %}
+
         <p class="text-body-secondary small mb-0 mt-4">
           <i class="bi bi-device-hdd me-1" aria-hidden="true"></i>
           Appearance preferences are saved in this browser only.

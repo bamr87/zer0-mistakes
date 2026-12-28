@@ -16,12 +16,11 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
-PURPLE='\033[0;35m'
-CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 # Test configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC2034  # exported to sourced test.conf / suite helpers
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TEST_RESULTS_DIR="$SCRIPT_DIR/results"
 COVERAGE_DIR="$SCRIPT_DIR/coverage"
@@ -349,11 +348,13 @@ run_test() {
     fi
 
     # Run test with timeout
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     if timeout "$timeout" bash -c "$test_command" 2>&1; then
         success "$test_name"
         update_counters "PASS"
-        local end_time=$(date +%s)
+        local end_time
+        end_time=$(date +%s)
         local duration=$((end_time - start_time))
 
         # Record test result
@@ -370,7 +371,8 @@ run_test() {
         local exit_code=$?
         fail "$test_name"
         update_counters "FAIL"
-        local end_time=$(date +%s)
+        local end_time
+        end_time=$(date +%s)
         local duration=$((end_time - start_time))
 
         # Record test result
@@ -492,9 +494,12 @@ generate_xml_report() {
 
         for result_file in "$TEST_RESULTS_DIR"/test_*.json; do
             if [[ -f "$result_file" ]]; then
-                local name=$(jq -r '.name' "$result_file")
-                local result=$(jq -r '.result' "$result_file")
-                local duration=$(jq -r '.duration' "$result_file")
+                local name
+                name=$(jq -r '.name' "$result_file") || true
+                local result
+                result=$(jq -r '.result' "$result_file") || true
+                local duration
+                duration=$(jq -r '.duration' "$result_file") || true
 
                 echo "    <testcase name=\"$name\" time=\"$duration\">"
                 if [[ "$result" == "FAIL" ]]; then
@@ -586,7 +591,8 @@ run_test_suite() {
             ;;
     esac
 
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local suite_result="FAIL"
 
     # Execute the test suite (with optional inline env from TEST_SUITE_ENV).
@@ -611,11 +617,13 @@ run_test_suite() {
         fi
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record suite result
-    local result_file="$TEST_RESULTS_DIR/suite_${suite_name}_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/suite_${suite_name}_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "suite": "$suite_name",

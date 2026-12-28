@@ -1,0 +1,137 @@
+{
+  "slug": "social-preview-raster",
+  "generator": "test/visual/social-preview-raster-evidence.mjs",
+  "base": "http://127.0.0.1:4000",
+  "before": "http://127.0.0.1:4001",
+  "beforeLabel": "BEFORE — main @ 106ea33",
+  "afterLabel": "AFTER — #698 @ 75ad7f1",
+  "rasterTypes": "image/png, image/jpeg, image/gif, image/webp",
+  "routes": [
+    {
+      "route": "/faq/",
+      "before": {
+        "route": "/faq/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/backgrounds/gradients/sunrise.svg"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/backgrounds/gradients/sunrise.svg"
+        ],
+        "twitterCard": "summary",
+        "title": "Frequently Asked Questions",
+        "description": "Common questions about the zer0-mistakes Jekyll theme — installation, features, compatibility, and customization.",
+        "cover": "/assets/images/info-banner-mountain-wizard.png",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/svg+xml",
+        "shareable": false,
+        "imagePath": "/assets/backgrounds/gradients/sunrise.svg"
+      },
+      "after": {
+        "route": "/faq/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/images/wizard-on-journey.png"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/images/wizard-on-journey.png"
+        ],
+        "twitterCard": "summary",
+        "title": "Frequently Asked Questions",
+        "description": "Common questions about the zer0-mistakes Jekyll theme — installation, features, compatibility, and customization.",
+        "cover": "/assets/images/info-banner-mountain-wizard.png",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/png",
+        "shareable": true,
+        "imagePath": "/assets/images/wizard-on-journey.png"
+      },
+      "ogImageChanged": true
+    },
+    {
+      "route": "/social-preview-fixture/",
+      "before": {
+        "route": "/social-preview-fixture/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/backgrounds/gradients/sunrise.svg"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/backgrounds/gradients/sunrise.svg"
+        ],
+        "twitterCard": "summary",
+        "title": "Social preview fixture",
+        "description": "An SVG cover with a raster companion, for the issue 696 evidence.",
+        "cover": "/assets/backgrounds/gradients/sunrise.svg",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/svg+xml",
+        "shareable": false,
+        "imagePath": "/assets/backgrounds/gradients/sunrise.svg"
+      },
+      "after": {
+        "route": "/social-preview-fixture/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterCard": "summary",
+        "title": "Social preview fixture",
+        "description": "An SVG cover with a raster companion, for the issue 696 evidence.",
+        "cover": "/assets/backgrounds/gradients/sunrise.svg",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/png",
+        "shareable": true,
+        "imagePath": "/assets/images/previews/ai-preview-image-generator.png"
+      },
+      "ogImageChanged": true
+    },
+    {
+      "route": "/docs/features/preview-image-generator/",
+      "before": {
+        "route": "/docs/features/preview-image-generator/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterCard": "summary",
+        "title": "AI Preview Image Generator for Jekyll Posts",
+        "description": "Generate social preview images automatically for Jekyll posts — Claude analyzes the article and reviews the render; OpenAI, xAI, Stability, Gemini, or a free local template produces it.",
+        "cover": "/assets/images/previews/ai-preview-image-generator.png",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/png",
+        "shareable": true,
+        "imagePath": "/assets/images/previews/ai-preview-image-generator.png"
+      },
+      "after": {
+        "route": "/docs/features/preview-image-generator/",
+        "status": 200,
+        "ogImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterImage": [
+          "http://localhost:4000/assets/images/previews/ai-preview-image-generator.png"
+        ],
+        "twitterCard": "summary",
+        "title": "AI Preview Image Generator for Jekyll Posts",
+        "description": "Generate social preview images automatically for Jekyll posts — Claude analyzes the article and reviews the render; OpenAI, xAI, Stability, Gemini, or a free local template produces it.",
+        "cover": "/assets/images/previews/ai-preview-image-generator.png",
+        "tagsMatch": true,
+        "imageStatus": 200,
+        "contentType": "image/png",
+        "shareable": true,
+        "imagePath": "/assets/images/previews/ai-preview-image-generator.png"
+      },
+      "ogImageChanged": false
+    }
+  ]
+}

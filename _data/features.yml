@@ -1,7 +1,7 @@
 # zer0-mistakes Theme Features Registry
 # Comprehensive feature tracking for the zer0-mistakes Jekyll theme
-# Version: 1.31.3
-# Last Updated: 2026-11-15
+# Version: 1.34.0
+# Last Updated: 2026-12-28
 
 # PRD this catalog is linked to (governance kit, UPS-WORK-15); the PRD's Feature catalog block is generated from this file.
 prd: docs/architecture/prd-requirements.md
@@ -1348,6 +1348,8 @@ features:
       issue: null
     tests:
       - "test/test_quality.sh"
+      - "test/test_social_preview_image.rb"
+      - "test/visual/features/social-preview-raster.spec.js"
     references:
       includes:
         - "_includes/content/seo.html"
@@ -1675,7 +1677,7 @@ features:
     references:
       data: "_data/roadmap.yml"
       page: "pages/roadmap.md"
-      script: "scripts/generate-roadmap.sh"
+      script: "scripts/generate-roadmap.rb"
 
   - id: ZER0-053
     title: "Vendored Bootstrap & Icon Assets"
@@ -2697,18 +2699,134 @@ features:
       - "Boundary — studio/ is excluded by both Jekyll configs and scripts/bin/validate, never packaged by the gemspec (gem_boundary_test), never in the theme image (.dockerignore); loopback-only unless STUDIO_PASSWORD; nonce CSP without unsafe-inline; every path through ConfinedPath, every write through AtomicWrite; the Docker image runs Solid Queue inside Puma with Solid Cable for live logs"
 
   - id: ZER0-089
+    title: "Fleet Assist Page Bridge"
+    description: "Opt-in developer tool: the theme mounts the fleet-assist element so a Claude Code session paired through the local Harness Console can see, and with permission use, the page a developer has open"
+    implemented: true
+    prd: [TBD]
+    version: "1.33.0"
+    link: "/"
+    docs: "https://github.com/bamr87/bamr87/blob/main/templates/assistant/README.md"
+    tags: [ai, claude, agents, development, developer-experience, privacy]
+    date: 2026-11-22
+    provenance:
+      introduced_in: "1.33.0"
+      pr: 651
+      commit: "3283b6d3"
+      issue: null
+    tests:
+      - "test/test_fleet_assist_gate.rb"
+      - "test/visual/features/fleet-assist.spec.js"
+    references:
+      layouts: ["_layouts/root.html"]
+      includes: ["_includes/components/fleet-assist.html"]
+      scripts: ["assets/js/fleet-assist.js"]
+      config: "_config.yml"
+      docs: "_includes/components/README.md"
+    features:
+      - "Switch — fleet_assist.enabled, off by default; a site built on the theme adds that one key to its own _config.yml and vendors nothing, because the theme carries the include and the payload"
+      - "Development only — nothing is rendered when jekyll.environment is production, unless fleet_assist.deployed; there the launcher stays hidden until the address ends #fleet-assist. A site without the key builds byte-identical pages"
+      - "One mount — _layouts/root.html, the theme-owned layout, not the custom/body-end.html stub, so a consumer that shadows the stub keeps it"
+      - "Context — repo, branch, source, route, page title, base and environment come from site.repository, site.branch and the page (source is page.path, which for a collection document is relative to collections_dir); fleet_assist.broker names another loopback console"
+      - "Vendored — the include and the payload come from the bamr87/bamr87 assistant kit (templates/assistant, spec UPS-AST); the hub holds assets/js/fleet-assist.js byte-identical, so scripts/tag-features leaves it untagged"
+      - "Validation — test/test_fleet_assist_gate.rb renders the include for every switch and environment and holds the mount to one; fleet-assist.spec.js checks the default-off page and the payload in a browser"
+
+  # ============================================================================
+  # PLANNED (requested, not built — status: planned, UPS-WORK-15)
+  # ============================================================================
+
+  - id: ZER0-090
+    title: "Pinned Posts"
+    description: "Front-matter flag (pin: true) that keeps chosen posts at the top of the home/news feed, section pages and the posts index, ahead of date order, with a visible 'Pinned' badge"
+    implemented: false
+    status: planned
+    prd: ["Feature 15"]
+    version: "0.0.0"
+    link: "/"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/597"
+    tags: [content, posts, layouts, planned]
+    date: 2026-12-04
+    issue: 597
+
+  - id: ZER0-091
+    title: "Offline-Ready PWA Mode"
+    description: "Opt-in web app manifest and service worker so a theme site installs as an app and serves visited pages offline; off by default, GitHub Pages compatible"
+    implemented: false
+    status: planned
+    prd: ["Feature 16"]
+    version: "0.0.0"
+    link: "/"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/596"
+    tags: [pwa, offline, performance, planned]
+    date: 2026-12-04
+    issue: 596
+
+  - id: ZER0-092
+    title: "llms.txt Generation"
+    description: "Liquid-built /llms.txt (and opt-in /llms-full.txt) that indexes the site's important pages with one-line descriptions for LLM tools and IDE agents; Pages-safe, no custom plugin"
+    implemented: false
+    status: planned
+    prd: ["Feature 17"]
+    version: "0.0.0"
+    link: "/llms.txt"
+    docs: "https://github.com/bamr87/zer0-mistakes/issues/673"
+    tags: [ai, aieo, seo, agents, planned]
+    date: 2026-12-04
+    issue: 673
+
+  - id: ZER0-093
+    title: "Theme Designs — a Second Theming Axis Beside Skins"
+    description: "`theme_design` picks a whole design for a site or one page — form (surfaces, shape, type, shadow, motion and the design's own layouts) — while `theme_skin` keeps colour, so any design works with any skin in light and dark mode. Ships `classic` (the default, adding no rules), `marketing` (from the bash-365.com redesign, with a `marketing` layout: dark page header, readable column, On this page rail or contact panel) and `desktop` (from the bashOS GUI: paper ground, sticker-shadow panels, press-down buttons, monospace machine text)"
+    implemented: true
+    status: shipped
+    prd: [TBD]
+    version: "1.34.0"
+    link: "/designs/marketing/"
+    docs: "/docs/customization/theme-designs/"
+    tags: [theming, designs, skins, layouts, marketing, bashos, multi-theme]
+    date: 2026-12-22
+    provenance:
+      introduced_in: "1.34.0"
+      pr: 712
+      commit: "999dbdc"
+      issue: null
+    tests:
+      - "test/visual/features/theme-designs.spec.js"
+      - "test/visual/theme-designs-evidence.mjs"
+      - "pages/designs-marketing.md"
+      - "pages/designs-desktop.md"
+    references:
+      layouts:
+        - "_layouts/marketing.html"
+        - "_layouts/root.html"
+      styles:
+        - "_sass/designs/_marketing.scss"
+        - "_sass/designs/_desktop.scss"
+        - "_sass/layouts/_marketing.scss"
+      data:
+        - "_data/theme_designs.yml"
+      config: "_config.yml"
+      docs: "pages/_docs/customization/theme-designs.md"
+    features:
+      - "Two axes: `theme_skin` is colour, `theme_design` is form; a design never sets brand, link or text colours, so the skins' contrast contract still holds"
+      - "Site-wide in _config.yml or per page in front matter; lands on <html data-theme-design>, and every design rule is scoped to it, so `classic` renders exactly as before"
+      - "marketing: heavy, tight headings, hairline cards that lift only when the whole card is a link, bolder buttons, a footer that leads with the site's details"
+      - "marketing layout: breadcrumbs, eyebrow (page or collection config), one H1, lead, Updated date, banner shown whole, summary box; rail: toc (scroll-spied #TableOfContents), contact (site.email/phone/address) or false"
+      - "desktop: paper ground in light and dark mode, sticker shadow on cards, menus, dialogs, alerts and code blocks, press-down buttons, monospace code, keys, badges, dates and breadcrumbs"
+      - "Skins publish their dark-mode link colours as --zer0-color-link-on-dark(-hover), so always-dark bands keep the skin's colour instead of Bootstrap's blue"
+
+  - id: ZER0-094
     title: "Framework-Neutral Design Tokens"
     description: "The theme's design tokens, colour modes and skins in the W3C Design Tokens format, with a dependency-free builder and the zer0-design command that turn them into CSS, a Bootstrap bridge, a Tailwind theme and JSON for any platform"
     implemented: true
     status: partial
     prd: [TBD]
-    version: "1.33.0"
+    version: "1.35.0"
     link: "https://github.com/bamr87/zer0-mistakes/tree/main/packages/tokens"
     docs: "https://github.com/bamr87/zer0-mistakes/blob/main/packages/tokens/README.md"
     tags: [design-system, tokens, skins, tooling, cli]
-    date: 2026-11-20
+    date: 2026-12-28
     provenance:
-      introduced_in: "1.33.0"
+      introduced_in: "1.35.0"
       pr: null
       commit: "1a667be0"
       issue: 588

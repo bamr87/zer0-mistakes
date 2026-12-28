@@ -142,7 +142,7 @@
       "name": "page",
       "fields": [
         { "name": "title", "type": "string", "single": true, "required": true },
-        { "name": "layout", "type": "choice", "required": true, "default": "default", "choices": ["default", "home", "search", "landing", "collection", "sitemap-collection", "tag"] },
+        { "name": "layout", "type": "choice", "required": true, "default": "default", "choices": ["default", "home", "search", "landing", "marketing", "collection", "sitemap-collection", "tag"] },
         { "name": "description", "type": "string", "required": true },
         { "name": "lastmod", "type": "datetime", "isModifiedDate": true, "required": true },
         { "name": "date", "type": "datetime", "isPublishDate": true },

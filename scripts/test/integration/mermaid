@@ -42,6 +42,7 @@ for arg in "$@"; do
       shift
       ;;
     --headless)
+      # shellcheck disable=SC2034  # --headless accepted for CLI compatibility (no-op)
       HEADLESS=true
       shift
       ;;

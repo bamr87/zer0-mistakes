@@ -137,7 +137,8 @@ run_test() {
     log_test "Running: $test_name"
     TESTS_TOTAL=$((TESTS_TOTAL + 1))
     
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local test_result="FAIL"
     local error_message=""
     
@@ -159,11 +160,13 @@ run_test() {
         log_error "$test_name - $error_message"
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record test result
-    local result_file="$TEST_RESULTS_DIR/deployment_test_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/deployment_test_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "name": "$test_name",
@@ -396,7 +399,8 @@ test_docker_volume_mounting() {
     log_step "Testing Docker volume mounting"
     
     # Use home directory for proper volume mounting
-    local test_dir="$HOME/zer0-volume-test-$(date +%s)"
+    local test_dir
+    test_dir="$HOME/zer0-volume-test-$(date +%s)"
     mkdir -p "$test_dir"
     
     # Install theme
@@ -443,7 +447,8 @@ test_jekyll_docker_build() {
     log_step "Testing Jekyll build in Docker"
     
     # Use home directory for proper volume mounting
-    local test_dir="$HOME/zer0-jekyll-test-$(date +%s)"
+    local test_dir
+    test_dir="$HOME/zer0-jekyll-test-$(date +%s)"
     mkdir -p "$test_dir"
     
     # Install theme
@@ -525,7 +530,8 @@ test_jekyll_docker_build() {
     fi
     
     # Test site content
-    local response=$(curl -s "http://localhost:$DOCKER_PORT")
+    local response
+    response=$(curl -s "http://localhost:$DOCKER_PORT") || true
     if [[ "$response" =~ "zer0-mistakes" ]] || [[ "$response" =~ "Jekyll" ]] || [[ "$response" =~ "Welcome" ]]; then
         log_success "Site content validation passed"
     else
@@ -720,11 +726,11 @@ generate_test_report() {
           timestamp: (.[0].timestamp // now | strftime("%Y-%m-%dT%H:%M:%SZ")),
           test_suite: "zer0-mistakes Deployment Tests",
           environment: {
-            os: "'$(uname -s)'",
-            arch: "'$(uname -m)'",
-            docker_available: '$(command -v docker &>/dev/null && echo "true" || echo "false")',
-            ruby_available: '$(command -v ruby &>/dev/null && echo "true" || echo "false")',
-            bundle_available: '$(command -v bundle &>/dev/null && echo "true" || echo "false")'
+            os: "'"$(uname -s)"'",
+            arch: "'"$(uname -m)"'",
+            docker_available: '"$(command -v docker &>/dev/null && echo "true" || echo "false")"',
+            ruby_available: '"$(command -v ruby &>/dev/null && echo "true" || echo "false")"',
+            bundle_available: '"$(command -v bundle &>/dev/null && echo "true" || echo "false")"'
           },
           configuration: {
             timeout: '"$TIMEOUT"',

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # DEPLOY_<SLUG>_TITLE/SUMMARY are read via eval in registry.sh
 # scripts/lib/install/deploy/docker-prod.sh
 #
 # Deploy module: self-hosted production Docker (multi-stage Ruby + Nginx).

@@ -402,12 +402,27 @@ The fixed top header (brand, primary menubar, utility controls, mobile/tablet sh
 ### Keyboard Shortcuts Module
 
 - **Purpose:** Global keyboard navigation: prev/next section (`[`/`]`), focus search (`/`), toggle sidebar (`b`), toggle TOC (`t`), and open the shortcuts help modal (`?`).
-- **Capabilities:** Ignores keystrokes in inputs/textareas/contenteditable (with a `typeof matches` guard against Document-target TypeErrors); `?` checked before `/` fallback so Shift+/ opens the modal not search; routes sidebar/TOC toggles through the visibility modules when present, else Bootstrap offcanvas; dispatches `navigation:keyboardNav`/`searchRequest`/`sidebarToggle`; `getShortcuts()` for the help modal.
+- **Capabilities:** Can be turned off, per WCAG 2.1.4 Character Key Shortcuts (#684):
+  - *Site owner:* `navigation.keyboard_shortcuts: false` in `_config.yml` (default `true`) renders `<html data-zer0-shortcuts="false">`. No handler is installed, and neither the `?` modal nor the Settings switch is rendered.
+  - *Visitor:* the **Keyboard shortcuts** switch (`[data-zer0-shortcuts-toggle]`, `role="switch"`) sits in Settings → Appearance and in the `?` modal. It stores `localStorage['zer0-shortcuts']` = `'off'`/`'on'`.
+  - The handler re-reads that value on every keydown, so the switch applies without a reload. While it is off, none of the six keys acts or calls `preventDefault()`.
+  - `search-modal.js` honours the same switch for its `/` fallback; Cmd/Ctrl+K is unaffected.
+
+  It ignores keystrokes in inputs/textareas/contenteditable (with a `typeof matches` guard against Document-target TypeErrors); `?` checked before `/` fallback so Shift+/ opens the modal not search; routes sidebar/TOC toggles through the visibility modules when present, else Bootstrap offcanvas; dispatches `navigation:keyboardNav`/`searchRequest`/`sidebarToggle`; `getShortcuts()` for the help modal.
 - **Source:**
   - JS: `assets/js/modules/navigation/keyboard.js`
   - Markup: `_includes/components/shortcuts-modal.html` (`#zer0-shortcuts-modal`)
-- **API surface:** class `KeyboardShortcuts` (`.getShortcuts()`, `.destroy()`); events `navigation:keyboardNav`, `navigation:searchRequest`, `navigation:sidebarToggle`; id `#zer0-shortcuts-modal`; config `keyboard.keys` (`[`, `]`, `/`, `b`, `t`)
-- **Tests:** `test/visual/layouts.spec.js` — "pressing ? opens the shortcuts modal" (dispatches a synthetic `?` keydown and asserts `#zer0-shortcuts-modal` gets `.show`).
+- **API surface:**
+  - class `KeyboardShortcuts` (`.getShortcuts()`, `.setEnabled(on)`, `.destroy()`)
+  - events `navigation:keyboardNav`, `navigation:searchRequest`, `navigation:sidebarToggle`, `navigation:shortcutsChange`
+  - id `#zer0-shortcuts-modal`
+  - config `keyboard.keys` (`[`, `]`, `/`, `b`, `t`), `keyboard.storageKey` (`zer0-shortcuts`)
+  - `shortcutsEnabled()` / `shortcutsSiteEnabled()` in `config.js`
+  - site key `navigation.keyboard_shortcuts`
+  - `<html data-zer0-shortcuts>`
+- **Tests:** `test/visual/features/layouts.spec.js`:
+  - "pressing ? opens the shortcuts modal" dispatches a synthetic `?` keydown and asserts that `#zer0-shortcuts-modal` gets `.show`.
+  - "with the Keyboard shortcuts switch off, b and ? take no action" seeds `zer0-shortcuts=off` and asserts that neither key calls `preventDefault`, that `#bdSidebar` is unchanged and that the modal stays hidden. It then switches the shortcuts back on and asserts that `?` opens the modal without a reload.
 - **Gaps / improvement ideas:** Only the `?` shortcut is tested. `[`/`]` section nav, `/` search focus, and `b`/`t` toggles are untested. The input-field guard (don't hijack `b`/`t` while typing) is also unverified.
 
 ### Swipe Gestures Module
@@ -521,13 +536,13 @@ The reading-page shell for content/docs pages: a CSS-grid `.bd-layout` (left `.b
 ### Section sidebar (topic navigation)
 
 - **Purpose:** A self-contained sticky topic sidebar for section/archive pages: a desktop card of topics (with article counts) plus a mobile offcanvas drawer, with in-page smooth-scroll and scroll-spy highlighting. Used by `_layouts/section.html`.
-- **Capabilities:** Desktop sticky card (`top: 80px`) listing "All Articles" + up to 15 tag-derived topics with per-topic counts and a "View All Tags" footer when >15; section stats (total/topics/featured); mobile offcanvas variant; inline `<style>` + IIFE `<script>` providing smooth-scroll to `#anchor` sections and an IntersectionObserver scroll-spy (`rootMargin: -20% 0px -80% 0px`) toggling `.active`.
+- **Capabilities:** Desktop sticky card (`top: 80px`) listing "All Articles" + up to `section_topics.sidebar_limit` (default 15) tag-derived topics with per-topic counts, busiest first on grid/list sections (post count desc, then name), and a "View All Tags" footer when more topics exist than that cap; section stats (total/topics/featured); mobile offcanvas variant listing every topic (busiest first on grid/list); inline `<style>` + IIFE `<script>` providing smooth-scroll to `#anchor` sections and an IntersectionObserver scroll-spy (`rootMargin: -20% 0px -80% 0px`) toggling `.active`.
 - **Source:**
   - SCSS: inline `<style>` block in the include (`.sidebar-nav .nav-link*`); no shared partial
-  - Markup: `_includes/navigation/section-sidebar.html` (params `section_posts`, `sub_categories`, `page_title`, `sidebar_id`)
+  - Markup: `_includes/navigation/section-sidebar.html` (params `section_posts`, `sub_categories`, `ranked_sub_categories` (grid/list filter order; default `sub_categories`), `page_title`, `sidebar_id`)
   - JS: inline IIFE in the include
 - **API surface:** classes `.section-sidebar-desktop`, `.sidebar-nav`, `.nav-link`/`.active`, `.nav-text`, `.offcanvas`; ids `#{sidebar_id}` (default `sectionSidebar`), `#all-posts`, `#{tag-slug}`; data-attrs `data-section`, `data-bs-dismiss="offcanvas"`; CSS vars `--bs-primary-rgb`, `--bs-body-color`
-- **Tests:** `test/visual/features/layouts.spec.js` — "news section page loads with layout containment" asserts the section sidebar sits left of `#all-posts` (guards `.section-layout-sidebar` / `#all-posts`), but does not exercise this include's scroll-spy or topic counts directly.
+- **Tests:** `test/visual/features/layouts.spec.js` — "news section page loads with layout containment" asserts the section sidebar sits left of `#all-posts` (guards `.section-layout-sidebar` / `#all-posts`), but does not exercise this include's scroll-spy or topic counts directly. `test/visual/features/section-topic-controls.spec.js` pins the topic ranking on the demo's `/news/technology/` (15 desktop buttons including `strategy`, all 22 in the offcanvas, `ai` first); `test/test_section_topic_limits.rb` (run by `test_core.sh`) builds throwaway sites through the real layout and checks the default 8 / 15 caps, `section_topics.pill_limit`, `section_topics.sidebar_limit`, front matter `topics_limit` and the "+N more" opener.
 - **Gaps / improvement ideas:** Ships its own inline CSS and JS rather than reusing `_sass`/`assets/js/modules` — duplicates the scroll-spy logic already in `modules/navigation/scroll-spy.js`. Smooth-scroll and scroll-spy here are not covered by any behavioral assertion. The active topic uses `<a>` without `aria-current`; add it for assistive tech. Hard-coded `top: 80px` should reference the navbar-height token.
 
 ### Table of Contents (Liquid TOC parser + sidebar-right)
@@ -624,15 +639,15 @@ The marketing-facing surface of the theme: the data-driven landing layout (hero,
 ### Landing layout
 
 - **Purpose:** The data-driven marketing homepage shell — a hero with CTAs and image, a quick-links bar, the rendered Markdown body, a features grid, a get-started install section, and an author/E-E-A-T block. Gives first-time visitors a polished first impression and a clear path to install.
-- **Capabilities:** Hero with `page.title`/`page.description` and up to three CTAs (primary/secondary/tertiary, tertiary URL falls back to `site.resources.github_repo`); inline `aspect-ratio` + `max-width` reserve the hero-image box pre-CSS to avoid layout jerk; eager/high-priority hero `<img>` with JS fade-in; placeholder `bi-code-square` card when no `hero_image`; data-driven features section (rendered only if `landing.features.items`); data-driven get-started section with install cards; suppression of a duplicate first body `<h1>` via SCSS (README-as-homepage pattern).
+- **Capabilities:** Hero with `page.title`/`page.description` and up to three CTAs (primary/secondary/tertiary, tertiary URL falls back to `site.resources.github_repo`); inline `aspect-ratio` + `max-width` reserve the hero-image box pre-CSS to avoid layout jerk; eager/high-priority hero `<img>` with JS fade-in; placeholder `bi-code-square` card when no `hero_image`; data-driven features section (rendered only if `landing.features.items`); data-driven get-started section with install cards; the body's first `<h1>` rewritten in Liquid (README-as-homepage pattern, #669): dropped when it repeats `page.title` (its `id` kept on an empty `<span>`), demoted to `<h2>` otherwise.
 - **Source:**
   - SCSS: `_sass/layouts/_landing.scss`, `_sass/layouts/_global-chrome.scss` (`.min-vh-50`, `.landing-hero-media` shim), `_sass/components/_ui-enhancements.scss` (hero/stagger animations, `.bg-dark` quick-links)
   - Markup: `_layouts/landing.html`, `_includes/landing/landing-quick-links.html`, `_includes/landing/landing-install-cards.html`, `_includes/components/cta-button.html`, `_includes/components/author-eeat.html`
   - JS: `assets/js/ui-helpers.js` (`bindHeroImages`), `assets/js/ui-enhancements.js`
   - Plugin/data: `_data/landing.yml` (hero CTAs, features heading/lead/items, get_started)
 - **API surface:** classes `.landing-hero`, `.landing-hero-copy`, `.landing-hero-media`, `.landing-hero-img`, `.is-loaded`, `.landing-content-body`, `.landing-feature-card`, `.landing-feature-icon`, `.zer0-bg-hero`, `.zer0-section`, `.min-vh-50`, ids `#features` / `#get-started`; CSS vars `--zer0-space-section`, `--zer0-color-bg-elevated`, `--zer0-color-border`, `--zer0-shadow-md`, `--zer0-color-primary`, `--zer0-color-primary-rgb`, `--zer0-motion-duration-base`, `--zer0-motion-ease-standard`; no custom data-attributes or events
-- **Tests:** `test/visual/features/layouts.spec.js` — "homepage exposes exactly one accessible h1" (getByRole level 1 == 1, validates the `.landing-content-body > h1:first-of-type` display:none suppression), "features section renders from _data/landing.yml" (skips if no `#features`; asserts `#features` visible and `.landing-feature-card` count ≥ 1), "hero CTA buttons expose accessible names" (every `.landing-hero a.btn` has text or aria-label), "homepage axe scan completes" (< 25 violations). `test/visual/features/content-enhancements.spec.js` — "landing comparison table has toolbar and distinct header" exercises `.landing-content-body table`. Axe advisory scans across all viewports.
-- **Gaps / improvement ideas:** No test asserts the hero image actually gains `.is-loaded` (the anti-jerk fade-in is unverified). The tertiary-CTA GitHub fallback and the no-`hero_image` placeholder branch are untested. The duplicate-H1 suppression relies on `display:none` on `:first-of-type` which would wrongly hide a legitimately-first body heading that is not a title repeat. Feature cards have no entrance-animation reduced-motion test. Consider extracting the inline hero style attributes into a class to satisfy stricter CSP.
+- **Tests:** `test/visual/features/layouts.spec.js` — "homepage exposes exactly one accessible h1" (getByRole level 1 == 1); `test/visual/core/heading-outline.spec.js` also counts every `<h1>` in the DOM on `/`, hidden or not, which pins the Liquid rewrite of the body's first `<h1>` in `landing.html` (#669), "features section renders from _data/landing.yml" (skips if no `#features`; asserts `#features` visible and `.landing-feature-card` count ≥ 1), "hero CTA buttons expose accessible names" (every `.landing-hero a.btn` has text or aria-label), "homepage axe scan completes" (< 25 violations). `test/visual/features/content-enhancements.spec.js` — "landing comparison table has toolbar and distinct header" exercises `.landing-content-body table`. Axe advisory scans across all viewports.
+- **Gaps / improvement ideas:** No test asserts the hero image actually gains `.is-loaded` (the anti-jerk fade-in is unverified). The tertiary-CTA GitHub fallback and the no-`hero_image` placeholder branch are untested. Feature cards have no entrance-animation reduced-motion test. Consider extracting the inline hero style attributes into a class to satisfy stricter CSP.
 
 ### Landing quick-links bar
 
@@ -1124,7 +1139,7 @@ The components that render long-form and reference content in zer0-mistakes — 
 - **Source:**
   - Markup: `_layouts/news.html`; components `post-type-badge.html`, `preview-image.html`
   - Plugin/data: `site.og_image`/`site.teaser`
-- **API surface:** classes `.hero-section`, `.section-nav`, `.featured-section`, `.section-posts`, `.grid-section`, `.list-section`, `.latest-section`, `.page-content`, `.footer-widgets`, `.newsletter-section`; front matter `section_style` (`magazine|grid|list`), `category`, post flags `breaking`/`featured`/`post_type`.
+- **API surface:** classes `.hero-section`, `.section-nav`, `.featured-section`, `.section-posts`, `.grid-section`, `.list-section`, `.latest-section`, `.page-content`, `.footer-widgets`, `.newsletter-section`; front matter `section_style` (`magazine|grid|list`), `category`, `topics_limit` (filter-pill cap for this page, grid only); config `section_topics.pill_limit` (default 8, grid only) and `section_topics.sidebar_limit` (default 15, grid/list) — grid/list topic controls rank topics busiest first; only grid sections have filter pills, with a "+N more" opener past the cap; post flags `breaking`/`featured`/`post_type`.
 - **Tests:** `test/visual/features/layouts.spec.js` "Section archive → news section page loads with layout containment" visits `UI_ROUTES.newsSection` (`/news/business/`) and asserts `.section-layout`/`#all-posts` containment — but that targets the **section.html** layout, not `news.html`; `news.html` itself has no direct spec.
 - **Gaps / improvement ideas:** Large (660+ lines) with inline `<style>` and inline share `<script>` rather than partials — does not reuse `post-card.html`, re-implementing cards in 4+ places (drift + maintenance cost). Hero/featured image heights are inline `style="height:..."`. No tests for the breaking→featured hero fallback, the three section_styles, or the newsletter form. Share buttons here skip the share-actions.js LinkedIn enhancement.
 
@@ -1527,12 +1542,12 @@ Floating/embedded widgets and third-party integrations layered onto the theme: t
 - **Purpose:** Static, i18n-able modal that documents the keyboard shortcuts, opened by pressing `?`.
 - **Capabilities:** Bootstrap centered modal listing `/`, `[`, `]`, `b`, `t`, `?` with localized descriptions from `_data/ui-text.yml`; always present in the DOM (the `?` handler is a no-op if absent); labelled heading + close button.
 - **Source:**
-  - Markup: `_includes/components/shortcuts-modal.html` (in `_layouts/root.html:73`)
+  - Markup: `_includes/components/shortcuts-modal.html` (in `_layouts/root.html:131`)
   - JS: opened by `assets/js/modules/navigation/keyboard.js`
   - Plugin/data: `_data/ui-text.yml` (`shortcuts_*` keys); gate `site.navigation.keyboard_shortcuts`
 - **API surface:** ID `#zer0-shortcuts-modal` (title `#zer0-shortcuts-modal-title`); uses Bootstrap `.modal`/`data-bs-dismiss`; i18n keys `ui.shortcuts_title/_search/_prev_section/_next_section/_toggle_sidebar/_toggle_toc/_show_help`
-- **Tests:** No automated tests.
-- **Gaps / improvement ideas:** The hard-coded `<kbd>` list can drift from `config.keyboard.keys` (e.g. if a fork remaps keys) — generate from config or assert parity in a test. No Playwright test that `?` opens this modal. The comment says it renders only when `keyboard_shortcuts != false`, but the markup has no visible `{% if %}` guard in this file — verify the gate lives in the include site.
+- **Tests:** `test/visual/features/layouts.spec.js` → "Keyboard shortcuts help modal" (`?` opens it; with the visitor switch off, none of the six keys acts or calls `preventDefault`).
+- **Gaps / improvement ideas:** The hard-coded `<kbd>` list can drift from `config.keyboard.keys` (e.g. if a fork remaps keys) — generate from config or assert parity in a test. The `navigation.keyboard_shortcuts == false` gate lives at the include site in `_layouts/root.html`, not in this file.
 
 ### cheetsheet.js (Bootstrap component demos)
 

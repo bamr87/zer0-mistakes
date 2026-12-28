@@ -24,7 +24,8 @@ copy_file_with_backup() {
 
     # Backup existing file if it exists
     if [[ -f "$dest" ]]; then
-        local backup_file="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
+        local backup_file
+        backup_file="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
         log_warning "File exists, creating backup: $relative_path -> ${backup_file##*/}"
         cp "$dest" "$backup_file"
     fi
@@ -41,7 +42,8 @@ copy_directory_with_backup() {
     local relative_path="${dest#${TARGET_DIR:-}/}"
 
     if [[ -d "$dest" ]]; then
-        local backup_dir="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
+        local backup_dir
+        backup_dir="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
         log_warning "Directory exists, creating backup: $relative_path -> ${backup_dir##*/}"
         cp -r "$dest" "$backup_dir"
         rm -rf "$dest"

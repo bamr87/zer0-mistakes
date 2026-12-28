@@ -18,7 +18,7 @@ categories:
 
 {{ site.data.roadmap.meta.tagline }} All versions follow [Semantic Versioning](https://semver.org/).
 
-> **Single source of truth.** This page and the [README roadmap section](https://github.com/bamr87/zer0-mistakes#-roadmap) are both rendered from [`_data/roadmap.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/_data/roadmap.yml). Edit that file (and run `./scripts/generate-roadmap.sh` to refresh the README) to update the roadmap everywhere.
+> **Single source of truth.** This page and the [README roadmap section](https://github.com/bamr87/zer0-mistakes#-roadmap) are both rendered from [`_data/roadmap.yml`](https://github.com/bamr87/zer0-mistakes/blob/main/_data/roadmap.yml). Edit that file (and run `./scripts/generate-roadmap.rb` to refresh the README) to update the roadmap everywhere.
 >
 > _Last reviewed: {{ site.data.roadmap.meta.updated }}_
 

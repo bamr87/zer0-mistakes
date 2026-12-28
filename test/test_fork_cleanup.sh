@@ -122,21 +122,18 @@ test_dry_run() {
     test_log_test "Dry-run mode does not modify the filesystem"
     local ws; ws=$(create_workspace)
 
-    local before_hash; before_hash=$(find "$ws" -maxdepth 4 -type f \! -path '*/.git/*' \
-        -exec stat -f '%N %m %z' {} \; 2>/dev/null | sort | shasum | awk '{print $1}')
 
     bash "$FORK_SCRIPT" --dry-run --non-interactive \
         --site-name "Test Site" --github-user "testuser" \
         --author "Test Author" --email "test@example.com" \
         > "$ws/.dry-run.log" 2>&1 || true
 
-    local after_hash; after_hash=$(find "$ws" -maxdepth 4 -type f \! -path '*/.git/*' \
-        -exec stat -f '%N %m %z' {} \; 2>/dev/null | sort | shasum | awk '{print $1}')
 
     # Note: dry-run runs from PROJECT_ROOT (script doesn't accept --target-dir),
     # so we can't easily compare workspace state. Instead verify dry-run output
     # produced from PROJECT_ROOT contains expected markers.
     local out
+    # shellcheck disable=SC2034  # read inside the assert eval strings below
     out=$(cd "$ws" && bash "$FORK_SCRIPT" --dry-run --non-interactive \
         --site-name "Test Site" --github-user "testuser" \
         --author "Test Author" --email "test@example.com" 2>&1)

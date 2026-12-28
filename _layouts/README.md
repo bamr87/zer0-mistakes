@@ -16,6 +16,7 @@ root.html (base template)
 ├── home.html (homepage)
 ├── news.html (news homepage - magazine/grid/list styles)
 ├── landing.html (landing pages)
+├── marketing.html (service, about, contact pages - page header + reading column + rail)
 ├── book.html (book landing page - cover hero + table of contents)
 ├── book-story.html (immersive picture-book story pages)
 ├── cookbook.html (cookbook landing page - cover + recipe index by course)
@@ -93,6 +94,13 @@ root.html (base template)
 - **Features**: Particles.js background, offcanvas navigation
 - **Dependencies**: particles.js, sidebar-left.html
 - **Usage**: Product pages, campaigns, portfolios
+
+#### `marketing.html`
+
+- **Purpose**: Pages a reader sees before they buy, book or sign up (ZER0-093)
+- **Features**: Dark page header (breadcrumbs, eyebrow, one H1, lead, Updated date, banner shown whole), summary box, readable column, rail: "On this page" (scroll-spied `#TableOfContents`), contact details, or none
+- **Dependencies**: root.html, navigation/breadcrumbs.html, content/toc.html; styles in `_sass/layouts/_marketing.scss`
+- **Usage**: Service, product, about, contact and policy pages; made for `theme_design: marketing` and readable under every design. See `pages/_docs/customization/theme-designs.md`
 
 #### `index.html`
 

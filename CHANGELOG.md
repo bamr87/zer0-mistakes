@@ -12,6 +12,52 @@ hand-written prose covering the same releases in more depth; they sit below
 their version because release-please inserts each new release at the top of the
 file. Only `## [Unreleased]` describes work that has not shipped yet.
 
+## [1.34.0](https://github.com/bamr87/zer0-mistakes/compare/v1.33.2...v1.34.0) (2026-12-23)
+
+
+### Features
+
+* **sass:** add theme designs beside colour skins ([#712](https://github.com/bamr87/zer0-mistakes/issues/712)) ([999dbdc](https://github.com/bamr87/zer0-mistakes/commit/999dbdc1f3de9b64afe8716373875edd3ef4d99b))
+
+## [1.33.2](https://github.com/bamr87/zer0-mistakes/compare/v1.33.1...v1.33.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **a11y:** code-copy falls back without navigator.clipboard and announces the outcome ([#687](https://github.com/bamr87/zer0-mistakes/issues/687)) ([780f98d](https://github.com/bamr87/zer0-mistakes/commit/780f98d24dcfba06220840217cf7062d69bee84e))
+* **a11y:** let site owners and visitors turn off single-key shortcuts (WCAG 2.1.4) ([#701](https://github.com/bamr87/zer0-mistakes/issues/701)) ([017456d](https://github.com/bamr87/zer0-mistakes/commit/017456d2613438ada26ce382b890090bf3434469))
+* **a11y:** section topic filters expose aria-pressed and announce the filtered count ([#688](https://github.com/bamr87/zer0-mistakes/issues/688)) ([55dbb01](https://github.com/bamr87/zer0-mistakes/commit/55dbb0181e668b1650dd336e757ee0ce43a7009a))
+* **ci:** move auto-merge workflows off pull_request_target ([#702](https://github.com/bamr87/zer0-mistakes/issues/702)) ([5f98171](https://github.com/bamr87/zer0-mistakes/commit/5f9817161df8cc8e524b7a083abbfc43cb6114c6))
+* **includes:** use raster images for SVG social previews ([#707](https://github.com/bamr87/zer0-mistakes/issues/707)) ([efb7f63](https://github.com/bamr87/zer0-mistakes/commit/efb7f63ebda93718d07f441034d187775f804d70))
+* **layouts:** one &lt;h1&gt; in the landing page HTML (a11y) ([#691](https://github.com/bamr87/zer0-mistakes/issues/691)) ([650e9aa](https://github.com/bamr87/zer0-mistakes/commit/650e9aa122070f845fdbd1cce1e3f32f612ffff7))
+
+## [1.33.1](https://github.com/bamr87/zer0-mistakes/compare/v1.33.0...v1.33.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** stop content review failing on fork PRs ([#692](https://github.com/bamr87/zer0-mistakes/issues/692)) ([3639857](https://github.com/bamr87/zer0-mistakes/commit/36398579aa389e1be22e85a39572574a19149d8e))
+
+## [1.33.0](https://github.com/bamr87/zer0-mistakes/compare/v1.32.0...v1.33.0) (2026-12-08)
+
+
+### Features
+
+* **assist:** let an assistant session see and use this repo's pages ([#651](https://github.com/bamr87/zer0-mistakes/issues/651)) ([a3658e0](https://github.com/bamr87/zer0-mistakes/commit/a3658e079bf3789d5bee84d04222579643ac8828))
+
+
+### Bug Fixes
+
+* **a11y:** title the AI chat panel with an h2 sized as h6 ([178dd89](https://github.com/bamr87/zer0-mistakes/commit/178dd894234a1f640fa966972311f6c263cd2efb))
+* **ci:** bump Playwright to 1.65.1 so it installs on ubuntu-latest (26.04) ([#649](https://github.com/bamr87/zer0-mistakes/issues/649)) ([f90c402](https://github.com/bamr87/zer0-mistakes/commit/f90c40261b4dd37378ff9f67eb09fc444845af02))
+* **config:** drop the literal quotes from site.description; title AGENTS.md with the repo name ([#674](https://github.com/bamr87/zer0-mistakes/issues/674)) ([406a4da](https://github.com/bamr87/zer0-mistakes/commit/406a4da84c660a068bb8cf87f84982595f555cb6))
+* **features:** sync features/README.md count with the registry (92) ([#678](https://github.com/bamr87/zer0-mistakes/issues/678)) ([08901d3](https://github.com/bamr87/zer0-mistakes/commit/08901d3f271ec0ca42fed94a6adce54ba61c6e89))
+* **includes:** link the pagination template from pager pages ([e199c2d](https://github.com/bamr87/zer0-mistakes/commit/e199c2dd96f20db7834f26a3fa2fe9e2683e776b))
+* **page-feedback:** let consumers name the no-JS issue template ([ad06c2c](https://github.com/bamr87/zer0-mistakes/commit/ad06c2cd41a0d815ce2d26d1e6b45e275bcdb3c4))
+* **section:** rank topic pills by post count; configurable caps and +N more ([#665](https://github.com/bamr87/zer0-mistakes/issues/665)) ([0cc7c4d](https://github.com/bamr87/zer0-mistakes/commit/0cc7c4dccb4e0b80f5150d9470db64944153906a))
+* **section:** render topic labels as authored or from _data/tag_labels.yml ([#664](https://github.com/bamr87/zer0-mistakes/issues/664)) ([21b9b05](https://github.com/bamr87/zer0-mistakes/commit/21b9b05d364b83b510ed337b36b5b872390225bc))
+* **tests:** green the nightly tier — Playwright 1.65.1 and mask README prose in skin snapshots ([#653](https://github.com/bamr87/zer0-mistakes/issues/653)) ([97b7076](https://github.com/bamr87/zer0-mistakes/commit/97b7076f511b6e02b0cafb2e700ceb6a996a4284))
+
 ## [1.32.0](https://github.com/bamr87/zer0-mistakes/compare/v1.31.3...v1.32.0) (2026-11-18)
 
 
@@ -85,6 +131,12 @@ file. Only `## [Unreleased]` describes work that has not shipped yet.
 ## [Unreleased]
 
 ### Added
+
+- **Graph views read a generated `graph.json`**. A site that ships `assets/data/graph.json` (schema `graph/v1`, e.g. from year-of-ai's `scripts/build-graph.rb`) now gets its Markdown links in the full graph and the local graph panel, coloured and filtered by section; before, both read only `[[wiki-link]]` edges, so sites that link with Markdown showed an empty graph. New loader `assets/js/obsidian-graph-data.js`; `obsidian.graph_data` sets the path (default `/assets/data/graph.json`, `false` opts out). Sites without the file are unchanged. Tests: `test/test_graph_data.js`, `test/visual/features/obsidian-graph-data.spec.js` (evidence: [`test/visual/evidence/obsidian-graph-data/`](test/visual/evidence/obsidian-graph-data/README.md) — year-of-ai 2008 graph: 0 → 353 links).
+
+- **Theme designs — a second theming axis beside skins** (ZER0-093). `theme_design` picks a whole design for a site (`_config.yml`) or one page (front matter): form, meaning surfaces, shape, type, shadow, motion and the design's own layouts, while `theme_skin` keeps colour, so every design works with every skin in light and dark mode. Three ship: `classic`, the default and the look the theme has always had, which adds no rules; `marketing`, from the BASH Consulting site redesign, with a new `marketing` layout (dark page header with breadcrumbs, eyebrow, one H1, lead, date and a banner shown whole; a summary box; a readable column; an "On this page" rail the theme's scroll spy highlights, a contact panel, or none); and `desktop`, from the bashOS GUI (paper ground, sticker-shadow panels, press-down buttons, monospace machine text). Palette skins now also publish their dark-mode link colours as `--zer0-color-link-on-dark` and `--zer0-color-link-on-dark-hover`, so an always-dark band keeps the skin's colour instead of Bootstrap's blue; nothing else reads them, so no page changes colour. Registry `_data/theme_designs.yml`, docs [`/docs/customization/theme-designs/`](pages/_docs/customization/theme-designs.md), demo pages `/designs/marketing/` and `/designs/desktop/` (evidence: [`test/visual/evidence/theme-designs/`](test/visual/evidence/theme-designs/README.md): classic's computed styles equal a page without the attribute; 0px overflow at 1280px for each design in both modes and for the marketing layout at 1280px and 390px).
+
+- **Keyboard shortcuts can be turned off — WCAG 2.1.4 Character Key Shortcuts** ([#684](https://github.com/bamr87/zer0-mistakes/issues/684)). The single-key shortcuts (`[` `]` `/` `b` `t` `?`) now have two off switches. A site owner sets `navigation.keyboard_shortcuts: false` in `_config.yml`: `<html data-zer0-shortcuts="false">` is rendered, no handler is installed and the `?` help modal is not built. A visitor uses the new **Keyboard shortcuts** switch (`<input type="checkbox" role="switch">`) in Settings → Appearance or in the `?` modal. The choice is stored in `localStorage['zer0-shortcuts']` (`'off'`/`'on'`) and takes effect without a reload. While the switch is off, none of the six keys acts or calls `preventDefault()`. The Cmd/Ctrl+K search chord is unaffected. Regression test: `test/visual/features/layouts.spec.js`, "with the Keyboard shortcuts switch off, b and ? take no action".
 
 - **Four consumer extension points** ([#412](https://github.com/bamr87/zer0-mistakes/issues/412)), documented at [`/docs/customization/extension-points/`](pages/_docs/customization/extension-points.md) and [`docs/development/extension-points.md`](docs/development/extension-points.md):
   - `zer0:code-block-ready` — a bubbling `CustomEvent` dispatched once per code block carrying `{ wrapper, header, pre, code, lang }`, plus `window.zer0OnCodeBlock(fn)`, which **replays** already-decorated blocks before subscribing, and `window.__zer0CodeBlocks`. This replaces the `MutationObserver` and wrapper-shape guessing a consumer previously needed — the guess is what silently rendered two buttons on every block downstream.
@@ -976,6 +1028,25 @@ feature docs with captured screenshots of both the broken widget and the giscus.
 
 ### Fixed
 
+- **fix(sass): the marketing footer's "Powered by" row reaches WCAG AA contrast** (ZER0-093). The `marketing` theme design (v1.34.0) moved the credits under the dark block as a quieter line and faded it with `opacity: 0.75`, which took the label to 3.74:1 and the links to as low as 3.34:1 on a white ground in light mode, under the 4.5:1 that WCAG 1.4.3 needs for text this size. The row now stays quiet by size alone (0.8125rem); the opacity is gone, so in light mode the label reads 6.78:1 and the lowest link 5.52:1 across the seven palette skins, and in dark mode the lowest is 7.29:1. Regression test: `test/visual/features/theme-designs.spec.js`, "Marketing design — footer credits", which measures the label and every credit as painted (opacity included) in every palette skin, light and dark, and runs in the `@critical` pull-request tier (evidence: [`test/visual/evidence/theme-designs/`](test/visual/evidence/theme-designs/README.md): `04-marketing-footer.png`; lowest ratio 3.34:1 → 5.52:1 light, 4.76:1 → 7.29:1 dark).
+
+- **fix(layouts): the home page HTML has one `<h1>`** (a11y,
+  [#669](https://github.com/bamr87/zer0-mistakes/issues/669)). The landing
+  layout hid the README's `# Title` with
+  `.landing-content-body > h1:first-of-type { display: none }`, so `/` shipped
+  two `<h1>`s to crawlers, validators and the heading-outline spec. The body's
+  first `<h1>` is now rewritten in Liquid, as `default.html` does since #593:
+  dropped (its `id` kept on an empty `<span>`) when it repeats `page.title`,
+  demoted to `<h2>` otherwise; the CSS rule is gone. No visible change on `/`
+  (evidence: [`test/visual/evidence/agent-issue-669/`](test/visual/evidence/agent-issue-669/README.md)
+  — before/after identical at 6 widths, 9 skin baselines unchanged).
+- **Raster social previews for SVG covers**
+  ([#696](https://github.com/bamr87/zer0-mistakes/issues/696)). The theme uses a
+  configured raster companion for Open Graph and Twitter Cards and keeps the
+  original SVG on the page (evidence:
+  [`test/visual/evidence/social-preview-raster/`](test/visual/evidence/social-preview-raster/README.md)
+  — og:image moves from SVG to a raster image on 2 of 3 routes; the raster
+  control is unchanged).
 - **Page-feedback no-JS links open the consumer's issue form**
   ([#636](https://github.com/bamr87/zer0-mistakes/issues/636)). The FAB, the
   intro "Improve" link and the 404 report link hard-coded

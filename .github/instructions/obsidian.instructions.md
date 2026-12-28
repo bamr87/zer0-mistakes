@@ -1,5 +1,5 @@
 ---
-applyTo: "_plugins/obsidian_links.rb,assets/js/obsidian-*.js,assets/data/wiki-index.json,_includes/content/backlinks.html,_includes/content/wiki-graph*.html,pages/_docs/obsidian/**,test/test_obsidian.sh,test/test_ruby_converter.rb,test/test_resolver.js"
+applyTo: "_plugins/obsidian_links.rb,assets/js/obsidian-*.js,assets/data/wiki-index.json,test/test_graph_data.js,_includes/content/backlinks.html,_includes/content/wiki-graph*.html,pages/_docs/obsidian/**,test/test_obsidian.sh,test/test_ruby_converter.rb,test/test_resolver.js"
 description: "Use when editing the Obsidian vault integration: wiki-links, embeds, callouts, backlinks, graph view, the Liquid wiki-index, the JS client resolver, or the optional Ruby plugin. Enforces the contract that keeps GitHub Pages and self-build deployments rendering identically."
 date: 2026-05-18T12:00:00.000Z
 lastmod: 2026-05-18T12:00:00.000Z
@@ -20,6 +20,7 @@ Two parallel rendering paths must stay in sync:
 | Server plugin (opt-in) | [_plugins/obsidian_links.rb](../../_plugins/obsidian_links.rb) | Vanilla Jekyll only (skipped under `github-pages` gem) |
 | Backlinks panel | [_includes/content/backlinks.html](../../_includes/content/backlinks.html) | All builds; reads the same index |
 | Graph view | [assets/js/obsidian-graph.js](../../assets/js/obsidian-graph.js) | Browser; reads `wiki-index.json` `entries[].outgoing`; cytoscape is **vendored** (`assets/vendor/cytoscape/`, in `vendor-manifest.json`), not a CDN, lazy-loaded via `OBSIDIAN_CONFIG.cytoscapeUrl` |
+| Graph data loader | [assets/js/obsidian-graph-data.js](../../assets/js/obsidian-graph-data.js) | Browser; both graph views load through it. When `OBSIDIAN_CONFIG.graphDataUrl` is set (js-cdn.html emits it only if the site ships `assets/data/graph.json`, graph/v1), it adapts that generated Markdown-link graph to wiki-index entries (`basename: "graph:<id>"`, `outgoing` = target keys, `collection` = section); otherwise, or on any failure, it returns `wiki-index.json` unchanged. Tested by `test/test_graph_data.js` |
 | Local graph | [assets/js/obsidian-local-graph.js](../../assets/js/obsidian-local-graph.js) | Browser; FAB + panel start `hidden` and are revealed only when the current page is in the index; renders an accessible text-link fallback |
 
 **Implication:** `assets/data/wiki-index.json` is the contract. Both the Ruby plugin (`Jekyll::Obsidian::Index#normalize`) and the JS resolver normalize keys identically: `value.toLowerCase().trim().replace(/\s+/g, ' ')`. Any change to that normalization or to the JSON shape **must** be applied in all three places (Liquid template, Ruby plugin, JS resolver) **and** the test fixtures.

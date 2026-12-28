@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=SC2034  # SPEC_* globals are read by other installer modules (spec.sh, tasks/*)
 # =============================================================================
 # scripts/install/cli.sh — Subcommand dispatcher
 # =============================================================================
@@ -231,7 +232,8 @@ _cmd_wizard() {
             source "$wizard"
             if ai_wizard_run "$target"; then
                 # Spec has been written; now apply it (unless dry-run)
-                local spec_file="$(spec_path "$target")"
+                local spec_file
+                spec_file="$(spec_path "$target")"
                 apply_run "$spec_file"
                 return $?
             else
@@ -341,7 +343,8 @@ _cmd_deploy() {
 
 _cmd_doctor() {
     local target="${_CLI_TARGET:-$(pwd)}"
-    local spec_file="$(spec_path "$target")"
+    local spec_file
+    spec_file="$(spec_path "$target")"
     [[ -f "$spec_file" ]] && spec_read "$spec_file"
     doctor_run "$target"
 }
@@ -416,7 +419,8 @@ _cmd_plan() {
 
 _cmd_upgrade() {
     local target="${_CLI_TARGET:-$(pwd)}"
-    local spec_file="$(spec_path "$target")"
+    local spec_file
+    spec_file="$(spec_path "$target")"
 
     if [[ ! -f "$spec_file" ]]; then
         log_error "upgrade: no spec found at $target — run 'init' first"

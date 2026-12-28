@@ -112,6 +112,36 @@ layout: root
 {% endfor %}
 {% assign sub_categories = sub_categories | sort %}
 
+{% comment %}
+  Topic controls for grid / list sections (the filter pills and the sidebar
+  filter buttons) show the busiest topics first: post count descending, then
+  name ascending. `sub_categories` itself stays alphabetical, because the
+  magazine branch and the sidebar's magazine anchors must iterate the SAME
+  list (the anchor/section-id invariant in section-topic-controls.spec.js).
+  Liquid cannot sort by a computed value, so each key is "<9999 - count>|tag":
+  one ascending string sort gives count-desc with a name-asc tie-break.
+  Caps: front matter `topics_limit`, else `section_topics.pill_limit` in
+  _config.yml, else 8 pills; `section_topics.sidebar_limit`, else 15, in the
+  desktop sidebar. The offcanvas always lists every topic.
+{% endcomment %}
+{% assign ranked_sub_categories = sub_categories %}
+{% if section_style != "magazine" %}
+  {% assign _rank_keys = "" | split: "" %}
+  {% for subcat in sub_categories %}
+    {% assign _rank_n = section_posts | where_exp: "post", "post.tags contains subcat" | size %}
+    {% assign _rank_pad = 9999 | minus: _rank_n %}
+    {% capture _rank_key %}{{ _rank_pad }}|{{ subcat }}{% endcapture %}
+    {% assign _rank_keys = _rank_keys | push: _rank_key %}
+  {% endfor %}
+  {% assign _rank_keys = _rank_keys | sort %}
+  {% assign ranked_sub_categories = "" | split: "" %}
+  {% for _rank_key in _rank_keys %}
+    {% assign _rank_tag = _rank_key | slice: 5, _rank_key.size %}
+    {% assign ranked_sub_categories = ranked_sub_categories | push: _rank_tag %}
+  {% endfor %}
+{% endif %}
+{% assign topic_pill_limit = page.topics_limit | default: site.section_topics.pill_limit | default: 8 | plus: 0 %}
+
 {% comment %} ================================ {% endcomment %}
 {% comment %} SECTION HEADER                   {% endcomment %}
 {% comment %} ================================ {% endcomment %}
@@ -183,6 +213,7 @@ layout: root
       {% include navigation/section-sidebar.html 
          section_posts=section_posts 
          sub_categories=sub_categories 
+         ranked_sub_categories=ranked_sub_categories
          page_title=page.title
          sidebar_id="sectionSidebar"
          section_style=section_style
@@ -218,6 +249,17 @@ layout: root
       </header>
 
       {% if section_posts.size > 0 %}
+
+      {%- comment -%}
+        One polite status region for the [data-filter] controls (WCAG 4.1.3,
+        #655): filtering only toggles card display, so without it a screen
+        reader hears nothing when the grid changes. Grid and list both filter
+        (the sidebar's topic buttons drive list sections too); magazine links
+        to anchors instead and has no filter to announce.
+      {%- endcomment -%}
+      {% unless section_style == "magazine" %}
+      <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
+      {% endunless %}
 
       {% comment %} ================================ {% endcomment %}
       {% comment %} MAGAZINE STYLE                  {% endcomment %}
@@ -289,7 +331,7 @@ layout: root
           <section id="{{ subcat | slugify }}" class="subcategory-section mb-5 pb-4 border-bottom scroll-mt-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
               <h2 class="h4 mb-0">
-                <i class="bi bi-tag text-primary me-2" aria-hidden="true"></i>{{ subcat | capitalize }}
+                <i class="bi bi-tag text-primary me-2" aria-hidden="true"></i>{% include components/tag-label.html tag=subcat %}
               </h2>
               {% if _tags_linkable %}
               <a href="{{ tags_base | relative_url }}#{{ subcat | slugify }}" class="btn btn-outline-secondary btn-sm">
@@ -407,14 +449,21 @@ layout: root
 
         {% comment %} Topic Filter Pills {% endcomment %}
         <div class="topic-filters mb-4">
-          <div class="d-flex flex-wrap gap-2 align-items-center">
-            <span class="text-muted me-2">Filter:</span>
-            <button class="btn btn-primary btn-sm active" data-filter="all">All</button>
-            {% for subcat in sub_categories limit: 8 %}
-              <button class="btn btn-outline-secondary btn-sm" data-filter="{{ subcat | slugify }}">
-                {{ subcat | capitalize }}
+          <div class="d-flex flex-wrap gap-2 align-items-center" role="group" aria-labelledby="topicFiltersLabel">
+            <span class="text-muted me-2" id="topicFiltersLabel">Filter:</span>
+            <button type="button" class="btn btn-primary btn-sm active" data-filter="all" aria-pressed="true">All</button>
+            {% for subcat in ranked_sub_categories limit: topic_pill_limit %}
+              <button type="button" class="btn btn-outline-secondary btn-sm" data-filter="{{ subcat | slugify }}" aria-pressed="false">
+                {% include components/tag-label.html tag=subcat %}
               </button>
             {% endfor %}
+            {% if ranked_sub_categories.size > topic_pill_limit %}
+              {% assign _more_topics = ranked_sub_categories.size | minus: topic_pill_limit %}
+              {%- comment -%} No data-filter: this opens the full topic list, it does not filter. {%- endcomment -%}
+              <button type="button" class="btn btn-link btn-sm topic-filters-more" data-bs-toggle="offcanvas" data-bs-target="#sectionSidebar" aria-controls="sectionSidebar">
+                +{{ _more_topics }} more
+              </button>
+            {% endif %}
           </div>
         </div>
 
@@ -587,22 +636,7 @@ layout: root
   </div>
 </div>
 
-<style>
-  .hover-lift {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
-  }
-  .scroll-mt-5 {
-    scroll-margin-top: 5rem;
-  }
-  /* Hide scrollbar for section nav */
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-</style>
+{% comment %} Styles: _sass/layouts/_section-page.scss {% endcomment %}
 
 <script>
   // Topic filter functionality (for grid style)
@@ -627,6 +661,13 @@ layout: root
         this.classList.remove('btn-outline-secondary');
         this.classList.add('btn-primary');
       }
+
+      // a11y (WCAG 4.1.2, #655): these are toggle buttons, so the selection is
+      // exposed as aria-pressed, not only as .active. Every control for the
+      // chosen topic — pill, desktop sidebar, offcanvas — reads as pressed.
+      document.querySelectorAll('[data-filter]').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.filter === filter ? 'true' : 'false');
+      });
       
       // Filter cards
       // Match whole tags, not substrings. `data-tags` is a space-separated list
@@ -643,6 +684,26 @@ layout: root
           card.style.display = 'none';
         }
       });
+
+      // Announce the result (WCAG 4.1.3, #655). The topic is named by its
+      // label, without the count badge the sidebar copies carry.
+      const status = document.querySelector('[data-filter-status]');
+      if (status) {
+        const cards = document.querySelectorAll('[data-tags]');
+        const total = cards.length;
+        const shown = Array.prototype.filter.call(cards, c => c.style.display !== 'none').length;
+        const noun = n => n === 1 ? 'article' : 'articles';
+        let message;
+        if (filter === 'all') {
+          message = 'Showing all ' + total + ' ' + noun(total);
+        } else {
+          const label = this.cloneNode(true);
+          label.querySelectorAll('.badge').forEach(b => b.remove());
+          const topic = label.textContent.replace(/\s+/g, ' ').trim() || filter;
+          message = 'Showing ' + shown + ' of ' + total + ' ' + noun(total) + ' tagged ' + topic;
+        }
+        status.textContent = message;
+      }
     });
   });
 </script>

@@ -173,7 +173,10 @@
       notebooks: '#d63384', quickstart: '#fd7e14', about: '#20c997',
       hobbies: '#ffc107', news: '#6610f2', services: '#0dcaf0'
     };
-    return palette[name] || '#6c757d';
+    if (palette[name]) return palette[name];
+    // graph.json sections get their colors from obsidian-graph-data.js.
+    var rgb = ((window.ObsidianGraphData || {}).colors || {})[name];
+    return rgb ? 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')' : '#6c757d';
   }
 
   // BFS from the current entry up to `depth` hops. Directions are opt-in:
@@ -581,8 +584,12 @@
       ((document.querySelector('base') || {}).href || '/') +
       'assets/data/wiki-index.json';
 
-    fetch(indexUrl, { credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    // Same loader as the full graph: graph.json when the site ships one
+    // (obsidian-graph-data.js), else the wiki-index fetch.
+    var loadData = window.ObsidianGraphData ? window.ObsidianGraphData.load(indexUrl) :
+      fetch(indexUrl, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+    loadData
       .then(function (data) {
         var entries = Array.isArray(data && data.entries) ? data.entries : [];
         if (!entries.length) { setPanelAvailable(container, false); return; }

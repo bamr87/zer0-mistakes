@@ -443,46 +443,4 @@ document.addEventListener('DOMContentLoaded', function() {
 {% comment %} ================================================ {% endcomment %}
 {% comment %} SITEMAP-SPECIFIC STYLES                         {% endcomment %}
 {% comment %} ================================================ {% endcomment %}
-<style>
-.sitemap-overview {
-  background: linear-gradient(135deg, var(--bs-primary-bg-subtle) 0%, var(--bs-success-bg-subtle) 100%);
-}
-
-.stats-card {
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-}
-
-.stats-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.collection-card {
-  border-left: 4px solid var(--bs-primary);
-}
-
-.category-badge:hover {
-  transform: scale(1.05);
-  transition: transform 0.1s ease;
-}
-
-/* Dark mode adjustments */
-@media (prefers-color-scheme: dark) {
-  .sitemap-overview {
-    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(25, 135, 84, 0.1) 100%);
-  }
-}
-
-/* Print styles */
-@media print {
-  .card {
-    break-inside: avoid;
-    margin-bottom: 1rem;
-  }
-  
-  .btn, .badge {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-</style>
+{% comment %} Styles: _sass/layouts/_sitemap.scss {% endcomment %}

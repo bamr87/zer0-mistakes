@@ -1,0 +1,2 @@
+<!-- CHANGELOG snippet — evidence: test/visual/evidence/section-topic-labels/ -->
+  (evidence: [`test/visual/evidence/section-topic-labels/`](test/visual/evidence/section-topic-labels/README.md))

@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# Feature: ZER0-052
 # frozen_string_literal: true
 
 # =============================================================================
@@ -346,7 +347,7 @@ def main
       return 0
     else
       warn '✗ README.md roadmap section is out of date with _data/roadmap.yml'
-      warn '  Run: ./scripts/generate-roadmap.sh'
+      warn '  Run: ./scripts/generate-roadmap.rb'
       return 1
     end
   end

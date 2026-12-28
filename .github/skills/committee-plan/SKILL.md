@@ -33,7 +33,7 @@ Prefer one Task subagent per lens; if the runtime can't delegate, run the four p
 ruby scripts/sync-plan.rb --check   # ids open · DAG acyclic · order-only
 ```
 
-Open a `chore(plan)` PR (no auto-merge). On merge, `scripts/sync-plan.sh` upserts the single pinned tracking issue (`agent-hold`).
+Open a `chore(plan)` PR (no auto-merge). On merge, `scripts/sync-plan.rb` upserts the single pinned tracking issue (`agent-hold`).
 
 ## Idempotency
 - The corpus-hash gate makes a no-change run a no-op (cheap on schedule).

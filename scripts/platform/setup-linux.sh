@@ -83,7 +83,8 @@ check_docker_compose_linux() {
 }
 
 check_ruby_linux() {
-    command -v ruby &>/dev/null && [[ "$(ruby -e 'puts RUBY_VERSION')" > "3.0" ]]
+    command -v ruby &>/dev/null &&
+        ruby -e 'exit(Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.0") ? 0 : 1)'
 }
 
 # -------------------------------------------------------------------------

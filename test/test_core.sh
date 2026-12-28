@@ -17,7 +17,6 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 PURPLE='\033[0;35m'
-CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 # Test configuration
@@ -102,7 +101,8 @@ run_test() {
     log_test "Running: $test_name"
     TESTS_TOTAL=$((TESTS_TOTAL + 1))
     
-    local start_time=$(date +%s)
+    local start_time
+    start_time=$(date +%s)
     local test_result="FAIL"
     local error_message=""
     
@@ -124,11 +124,13 @@ run_test() {
         log_error "$test_name - $error_message"
     fi
     
-    local end_time=$(date +%s)
+    local end_time
+    end_time=$(date +%s)
     local duration=$((end_time - start_time))
     
     # Record test result
-    local result_file="$TEST_RESULTS_DIR/core_test_$(date +%s%N).json"
+    local result_file
+    result_file="$TEST_RESULTS_DIR/core_test_$(date +%s%N).json"
     cat > "$result_file" << EOF
 {
   "name": "$test_name",
@@ -1381,6 +1383,37 @@ test_page_feedback_template() {
     fi
 }
 
+test_fleet_assist_gate() {
+    log_info "Testing the fleet page bridge is opt-in, development-only and mounted once (ZER0-089)..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v ruby &>/dev/null; then
+        log_warning "ruby not available for the fleet-assist gate check"
+        return 0
+    fi
+
+    # Builds throwaway consumer sites with the real Jekyll, so it needs the
+    # bundle (same load-path caveat as test_consumer_404_gates).
+    local ruby_run=(ruby)
+    if ruby -e 'require "jekyll"' >/dev/null 2>&1; then
+        :
+    elif command -v bundle &>/dev/null && bundle exec ruby -e 'require "jekyll"' >/dev/null 2>&1; then
+        ruby_run=(bundle exec ruby)
+    else
+        log_warning "jekyll gem not loadable; skipping the fleet-assist gate check"
+        return 0
+    fi
+
+    if "${ruby_run[@]}" test/test_fleet_assist_gate.rb; then
+        log_success "<fleet-assist> renders only when enabled outside production (or deployed), from one mount"
+        return 0
+    else
+        log_error "fleet-assist gate check failed (see above)"
+        return 1
+    fi
+}
+
 test_cookie_consent_gate() {
     log_info "Testing the cookie-consent banner renders only when a tracker needs consent (issue #566)..."
 
@@ -1472,6 +1505,68 @@ test_newsletter_gate() {
         return 0
     else
         log_error "newsletter gate check failed (see above)"
+        return 1
+    fi
+}
+
+test_section_topic_limits() {
+    log_info "Testing section topic pills/sidebar rank by post count and honour their caps (issue #656)..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v ruby &>/dev/null; then
+        log_warning "ruby not available for the section topic limits check"
+        return 0
+    fi
+
+    # Builds throwaway sites through the real section layout, so it needs the
+    # bundle (same load-path caveat as test_newsletter_gate).
+    local ruby_run=(ruby)
+    if ruby -e 'require "jekyll"' >/dev/null 2>&1; then
+        :
+    elif command -v bundle &>/dev/null && bundle exec ruby -e 'require "jekyll"' >/dev/null 2>&1; then
+        ruby_run=(bundle exec ruby)
+    else
+        log_warning "jekyll gem not loadable; skipping the section topic limits check"
+        return 0
+    fi
+
+    if "${ruby_run[@]}" test/test_section_topic_limits.rb; then
+        log_success "section topic controls rank by post count and follow section_topics / topics_limit"
+        return 0
+    else
+        log_error "section topic limits check failed (see above)"
+        return 1
+    fi
+}
+
+test_social_preview_image() {
+    log_info "Testing SVG covers share a raster og:image/twitter:image (issue #696)..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v ruby &>/dev/null; then
+        log_warning "ruby not available for the social preview image check"
+        return 0
+    fi
+
+    # Builds fixture sites through jekyll-seo-tag and content/seo.html, so it
+    # needs the bundle (same load-path caveat as test_newsletter_gate).
+    local ruby_run=(ruby)
+    if ruby -e 'require "jekyll"; require "jekyll-seo-tag"' >/dev/null 2>&1; then
+        :
+    elif command -v bundle &>/dev/null && bundle exec ruby -e 'require "jekyll"; require "jekyll-seo-tag"' >/dev/null 2>&1; then
+        ruby_run=(bundle exec ruby)
+    else
+        log_warning "jekyll/jekyll-seo-tag not loadable; skipping the social preview image check"
+        return 0
+    fi
+
+    if "${ruby_run[@]}" test/test_social_preview_image.rb; then
+        log_success "SVG covers share a raster companion; raster covers and page.image are unchanged"
+        return 0
+    else
+        log_error "social preview image check failed (see above)"
         return 1
     fi
 }
@@ -2174,9 +2269,12 @@ run_core_tests() {
     run_test "Theme Color Fallback" "test_theme_color_fallback_without_config" "unit"
     run_test "Consumer 404 Gates (favicon, tag badges)" "test_consumer_404_gates" "unit"
     run_test "Page Feedback Issue Template" "test_page_feedback_template" "unit"
+    run_test "Fleet Assist Gate" "test_fleet_assist_gate" "unit"
     run_test "Cookie Consent Gate" "test_cookie_consent_gate" "unit"
     run_test "Source Links (pager template, collections_dir)" "test_source_links" "unit"
     run_test "Newsletter Gate" "test_newsletter_gate" "unit"
+    run_test "Section Topic Limits" "test_section_topic_limits" "unit"
+    run_test "Social Preview Image (SVG → raster)" "test_social_preview_image" "unit"
     run_test "Build Overlay Recipe" "test_build_overlay_recipe" "unit"
     run_test "Content Liquid Raw-Protected" "test_content_liquid_is_raw_protected" "unit"
     run_test "Preview Generator Unit Specs" "test_preview_generator_unit_specs" "unit"

@@ -29,8 +29,6 @@ test_idempotent_minimal() {
     }
 
     assert_file_exists "$ws/_config.yml" || return 1
-    local config_sha_before
-    config_sha_before="$(shasum "$ws/_config.yml" | awk '{print $1}')"
 
     # Run #2 (use --force to skip prompts)
     "$INSTALL_BIN" init --profile minimal --skip-doctor --force "$ws" </dev/null >/dev/null 2>&1

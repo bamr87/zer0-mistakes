@@ -15,6 +15,15 @@
  * - b : Toggle left sidebar
  * - t : Toggle TOC sidebar
  * - ? : Show keyboard shortcuts help modal (#zer0-shortcuts-modal)
+ *
+ * Turning them off (WCAG 2.1.4 Character Key Shortcuts):
+ * - Site owner: `navigation.keyboard_shortcuts: false` in _config.yml. The
+ *   handler is never installed and the help modal is not rendered.
+ * - Visitor: the "Keyboard shortcuts" switch ([data-zer0-shortcuts-toggle],
+ *   in Settings → Appearance and in the help modal) stores
+ *   localStorage['zer0-shortcuts'] = 'off' | 'on'. The handler re-reads it
+ *   on every keydown, so the switch applies without a reload; while off, no
+ *   single-key shortcut acts or calls preventDefault().
  * 
  * Usage:
  *   import { KeyboardShortcuts } from './keyboard.js';
@@ -23,7 +32,7 @@
  * ===================================================================
  */
 
-import { config, isBelowBreakpoint } from './config.js';
+import { config, isBelowBreakpoint, shortcutsEnabled, shortcutsSiteEnabled } from './config.js';
 
 /**
  * Get all elements safely
@@ -40,7 +49,7 @@ function getElements(selector) {
 
 export class KeyboardShortcuts {
     constructor() {
-        if (!config.keyboard.enabled) {
+        if (!config.keyboard.enabled || !shortcutsSiteEnabled()) {
             console.log('KeyboardShortcuts: Disabled via config');
             return;
         }
@@ -58,7 +67,38 @@ export class KeyboardShortcuts {
      */
     _init() {
         document.addEventListener('keydown', this._boundHandler);
+        this._bindToggles();
         console.log('KeyboardShortcuts: Initialized');
+    }
+
+    /**
+     * Wire every "Keyboard shortcuts" switch ([data-zer0-shortcuts-toggle]):
+     * reflect the stored choice, persist changes, keep the switches in sync.
+     * @private
+     */
+    _bindToggles() {
+        this._toggles = Array.from(getElements('[data-zer0-shortcuts-toggle]'));
+        const on = shortcutsEnabled();
+        this._toggles.forEach((input) => {
+            input.checked = on;
+            input.addEventListener('change', () => this.setEnabled(input.checked));
+        });
+    }
+
+    /**
+     * Turn single-key shortcuts on or off for this visitor (persisted).
+     * @param {boolean} on
+     */
+    setEnabled(on) {
+        try {
+            localStorage.setItem(config.keyboard.storageKey, on ? 'on' : 'off');
+        } catch (error) {
+            console.warn('KeyboardShortcuts: could not persist preference', error);
+        }
+        (this._toggles || []).forEach((input) => { input.checked = on; });
+        document.dispatchEvent(new CustomEvent('navigation:shortcutsChange', {
+            detail: { enabled: on }
+        }));
     }
 
     /**
@@ -67,6 +107,12 @@ export class KeyboardShortcuts {
      * @param {KeyboardEvent} event
      */
     _handleKeydown(event) {
+        // Visitor switched single-key shortcuts off: take no action and leave
+        // the key to the browser / assistive technology.
+        if (!shortcutsEnabled()) {
+            return;
+        }
+
         // Ignore if user is typing in an input.
         // Guard with typeof check: when the listener fires for a synthetic
         // event dispatched on `document`, `event.target` is the Document

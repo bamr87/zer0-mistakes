@@ -57,8 +57,14 @@ on:
       - 'docker-compose*.yml'
       - 'Dockerfile'
   schedule:
-    # Daily build to catch upstream breakages early
-    - cron: '0 6 * * *'
+    # Twice a week (Mon + Thu), not daily. Every main push that touches the
+    # theme already re-resolves the gems to latest (the "Update Dependencies
+    # to Latest" step runs on push too), so the cron only adds the --no-cache
+    # image rebuild. Daily it was ~78% of this workflow's runs (14 of 18 in
+    # 14d) for a signal upstream releases rarely change day to day. Monday's
+    # run lands before update-dependencies.yml (Mon 09:00); off the hour so it
+    # does not queue with install-matrix / propagate-theme (Mon 06:00).
+    - cron: '23 6 * * 1,4'
   workflow_dispatch:
     inputs:
       force_publish:

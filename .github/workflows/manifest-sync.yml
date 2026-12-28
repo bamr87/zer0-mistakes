@@ -44,14 +44,36 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      # The push below must run the release PR's CI. A commit pushed with
+      # GITHUB_TOKEN fires no workflow events (the head of release PR #647 sat
+      # at action_required with no usable checks), so push with a user token
+      # when one works. Probe with `gh api user`, not a presence check: an
+      # expired token is non-empty. FLEET_TOKEN is the fleet's name for it;
+      # RELEASE_PLEASE_TOKEN is the PAT this repo already holds. Only a flag is
+      # written to the output, never the token.
+      - name: Resolve push token (FLEET_TOKEN, else RELEASE_PLEASE_TOKEN, else GITHUB_TOKEN)
+        id: pat
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+          RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          if [ -n "$FLEET_TOKEN" ] && GH_TOKEN="$FLEET_TOKEN" gh api user --silent 2>/dev/null; then
+            echo "which=fleet" >> "$GITHUB_OUTPUT"
+          elif [ -n "$RELEASE_PLEASE_TOKEN" ] && GH_TOKEN="$RELEASE_PLEASE_TOKEN" gh api user --silent 2>/dev/null; then
+            echo "which=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "which=github" >> "$GITHUB_OUTPUT"
+            echo "::warning::No valid FLEET_TOKEN or RELEASE_PLEASE_TOKEN; pushing with GITHUB_TOKEN. The release PR's CI will not run on the manifest commit."
+          fi
+
       - name: Checkout release branch
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
-          # Default GITHUB_TOKEN is enough: the release branch lives in this repo.
-          # Pushes made with it do not retrigger workflows, which is what we want
-          # here — the follow-up CI run on the release PR is already scheduled.
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # The release branch lives in this repo. A user token (see above)
+          # makes the push retrigger CI; this job does not loop, because the
+          # regenerate step commits nothing when only generated_at moved.
+          token: ${{ steps.pat.outputs.which == 'fleet' && secrets.FLEET_TOKEN || steps.pat.outputs.which == 'release' && secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Regenerate manifest
         id: regen

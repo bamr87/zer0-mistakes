@@ -146,6 +146,62 @@ document.addEventListener('DOMContentLoaded', function () {
     return header;
   }
 
+  // Copy with the async Clipboard API where it exists, else the legacy
+  // execCommand('copy') path (#654). navigator.clipboard is undefined on an
+  // insecure origin (http:// other than localhost) and in older browsers;
+  // calling writeText on it threw synchronously, before .catch() could run.
+  // Mirrors copyText() in table-copy.js.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) resolve();
+        else reject(new Error('Copy command failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  var COPY_ICONS = { idle: 'bi-clipboard', copied: 'bi-check-circle', failed: 'bi-x-circle' };
+
+  // The icon is decorative (aria-hidden) in every state; the text beside it is
+  // the button's accessible name, so it changes with the outcome.
+  function setCopyState(button, label, state) {
+    button.innerHTML =
+      '<i class="bi ' + COPY_ICONS[state] + ' me-1" aria-hidden="true"></i>' + label;
+    button.classList.toggle('copied', state === 'copied');
+  }
+
+  // One polite live region for every copy button on the page (WCAG 4.1.3):
+  // a screen reader hears "Copied to clipboard" / "Copy failed" without focus
+  // moving. Created on first use so a page without code blocks gets none.
+  var copyStatus = null;
+  function announceCopy(message) {
+    if (!copyStatus) {
+      copyStatus = document.createElement('div');
+      copyStatus.className = 'visually-hidden';
+      copyStatus.setAttribute('role', 'status');
+      copyStatus.setAttribute('aria-live', 'polite');
+      copyStatus.setAttribute('data-code-copy-status', '');
+      document.body.appendChild(copyStatus);
+    }
+    // Clear first so the same message twice in a row is announced twice.
+    copyStatus.textContent = '';
+    setTimeout(function () { copyStatus.textContent = message; }, 50);
+  }
+
   var preElements = new Set();
   document.querySelectorAll('pre.highlight, pre code').forEach(function (el) {
     var preElement = el.tagName === 'PRE' ? el : el.closest('pre');
@@ -204,33 +260,35 @@ document.addEventListener('DOMContentLoaded', function () {
     var isSingleLine = countCodeLines(codeElement) <= 1;
 
     var button = document.createElement('button');
-    var copyText = 'Copy';
-    var copiedText = 'Copied!';
+    var idleLabel = 'Copy';
+    var revertTimer = null;
     button.className = 'copy';
     button.type = 'button';
-    button.setAttribute('aria-label', 'Copy code to clipboard');
+    // No static aria-label: it would override the visible "Copied!" / "Copy
+    // failed" text, hiding the outcome from assistive tech (#654). The title
+    // stays as the accessible description and the hover tooltip.
     button.setAttribute('title', 'Copy code to clipboard');
-    button.innerHTML = '<i class="bi bi-clipboard me-1"></i>' + copyText;
+    setCopyState(button, idleLabel, 'idle');
     button.tabIndex = 0;
+
+    function showOutcome(label, state, message) {
+      setCopyState(button, label, state);
+      announceCopy(message);
+      clearTimeout(revertTimer);
+      revertTimer = setTimeout(function () {
+        setCopyState(button, idleLabel, 'idle');
+      }, 2000);
+    }
 
     button.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
 
-      navigator.clipboard.writeText(getCopyableCode(codeElement)).then(function () {
-        button.innerHTML = '<i class="bi bi-check-circle me-1"></i>' + copiedText;
-        button.classList.add('copied');
-
-        setTimeout(function () {
-          button.innerHTML = '<i class="bi bi-clipboard me-1"></i>' + copyText;
-          button.classList.remove('copied');
-        }, 2000);
+      copyText(getCopyableCode(codeElement)).then(function () {
+        showOutcome('Copied!', 'copied', 'Copied to clipboard');
       }).catch(function (err) {
         console.error('Failed to copy:', err);
-        button.innerHTML = '<i class="bi bi-x-circle me-1"></i>Copy failed';
-        setTimeout(function () {
-          button.innerHTML = '<i class="bi bi-clipboard me-1"></i>' + copyText;
-        }, 2000);
+        showOutcome('Copy failed', 'failed', 'Copy failed');
       });
     });
 

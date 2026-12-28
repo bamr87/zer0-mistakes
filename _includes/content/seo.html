@@ -14,6 +14,7 @@
   What this file adds:
   - Custom og:image with preview_images.assets_prefix path normalisation
     for the theme-specific page.preview and page.header.og_image keys.
+    SVG covers use a configured raster companion for social metadata.
     When page.image is set, jekyll-seo-tag handles og:image and this
     file skips its own og:image output to avoid duplicate tags.
   - Non-Google site verification tags (Bing, Yandex, Naver, Baidu)
@@ -36,6 +37,37 @@
   {%- assign page_teaser_image = page.preview | default: site.og_image -%}
   {%- assign assets_prefix = site.preview_images.assets_prefix | default: '/assets' -%}
   {%- assign auto_prefix = site.preview_images.auto_prefix | default: true -%}
+  {%- assign seo_image = nil -%}
+
+  {%- assign selected_image = page_teaser_image -%}
+  {%- if page_large_image and page_large_image != blank -%}
+    {%- assign selected_image = page_large_image -%}
+  {%- endif -%}
+  {%- assign selected_extension = selected_image | split: '?' | first | split: '#' | first | split: '.' | last | downcase -%}
+  {%- if selected_extension == 'svg' or selected_extension == 'svgz' -%}
+    {%- comment -%}
+      Leave the original cover alone. Resolve an explicit raster URL through the
+      same path normalisation as a regular teaser, or omit the unsupported tags.
+    {%- endcomment -%}
+    {%- assign page_large_image = nil -%}
+    {%- assign page_teaser_image = nil -%}
+    {%- assign raster_extensions = 'png,jpg,jpeg,webp,gif' | split: ',' -%}
+    {%- assign raster_keys = 'page.preview_raster,page.og_image,page.preview,site.og_image_raster,site.og_image' | split: ',' -%}
+    {%- for raster_key in raster_keys -%}
+      {%- assign raster_parts = raster_key | split: '.' -%}
+      {%- assign raster_property = raster_parts[1] -%}
+      {%- if raster_parts[0] == 'page' -%}
+        {%- assign raster_candidate = page[raster_property] -%}
+      {%- else -%}
+        {%- assign raster_candidate = site[raster_property] -%}
+      {%- endif -%}
+      {%- assign raster_extension = raster_candidate | split: '?' | first | split: '#' | first | split: '.' | last | downcase -%}
+      {%- if raster_extensions contains raster_extension -%}
+        {%- assign page_teaser_image = raster_candidate -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 
   {%- comment -%}
     Guard with truthiness AND blank: in Liquid 4 `nil != blank` is TRUE, so a

@@ -36,7 +36,7 @@ ok()      { echo -e "  ${GREEN}✓${NC} $1"; }
 bad()     { echo -e "  ${RED}✗${NC} $1"; OVERALL_STATUS=1; }
 note()    { echo -e "  ${YELLOW}…${NC} $1"; }
 
-cd "$PROJECT_ROOT"
+cd "$PROJECT_ROOT" || exit 1
 
 # Ensure local-user gem bin is on PATH (matches CI).
 if ! command -v bundle >/dev/null 2>&1; then
@@ -69,6 +69,17 @@ if command -v node >/dev/null 2>&1; then
     fi
 else
     note "node not found — skipping JS resolver tests"
+fi
+
+section "Graph data loader unit tests (test_graph_data.js)"
+if command -v node >/dev/null 2>&1; then
+    if node test/test_graph_data.js; then
+        ok "Graph data loader tests passed"
+    else
+        bad "Graph data loader tests failed"
+    fi
+else
+    note "node not found — skipping graph data loader tests"
 fi
 
 # ---------------------------------------------------------------------------

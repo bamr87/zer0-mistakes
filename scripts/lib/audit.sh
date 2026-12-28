@@ -334,59 +334,45 @@ print_classification() {
     case "$classification" in
         IDENTICAL)
             local color="${GREEN}"
-            local icon="✓"
             ;;
         DIFFERS_JUSTIFIED)
             local color="${CYAN}"
-            local icon="~"
             ;;
         DIFFERS_UNJUSTIFIED)
             local color="${RED}"
-            local icon="✗"
             ;;
         UNIQUE)
             local color="${BLUE}"
-            local icon="+"
             ;;
         MISSING_LOCALLY)
             local color="${YELLOW}"
-            local icon="?"
             ;;
         MISSING_PLUGIN)
             local color="${RED}"
-            local icon="!"
             ;;
         STALE_PLUGIN)
             local color="${YELLOW}"
-            local icon="~"
             ;;
         OK)
             local color="${GREEN}"
-            local icon="✓"
             ;;
         NOT_REQUIRED)
             local color="${BLUE}"
-            local icon="-"
             ;;
         OPTIONAL_PLUGIN)
             local color="${CYAN}"
-            local icon="?"
             ;;
         STALE)
             local color="${RED}"
-            local icon="✗"
             ;;
         MISSING)
             local color="${YELLOW}"
-            local icon="?"
             ;;
         MISSING_KEYS)
             local color="${YELLOW}"
-            local icon="!"
             ;;
         *)
             local color="${NC}"
-            local icon="?"
             ;;
     esac
 

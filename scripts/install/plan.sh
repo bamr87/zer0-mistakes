@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=SC2034  # SPEC_* globals are read by other installer modules (spec.sh, tasks/*)
 # =============================================================================
 # scripts/install/plan.sh — Build an install spec from inputs
 # =============================================================================

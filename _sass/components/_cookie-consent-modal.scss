@@ -1,0 +1,21 @@
+// Moved from the inline <style> block in _includes/components/cookie-consent.html
+// (Sass rule 4: no inline <style> in includes/layouts).
+// Settings-modal helpers; banner styling lives in _cookie-banner.scss.
+// Kept unscoped to preserve output. Note: `.form-check-input:checked` here
+// recolours every checked checkbox, as the inline block did; scoping it to
+// #cookieSettingsModal is a separate, visible fix.
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cookie-category {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--bs-success);
+  border-color: var(--bs-success);
+}

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # ============================================================================
 # WRAPPER: This script forwards to scripts/bin/validate
@@ -6,6 +6,8 @@
 # The canonical location is scripts/bin/validate. This wrapper exists for
 # backward compatibility with VS Code tasks, Make targets, and local habits.
 # ============================================================================
+
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 exec "$SCRIPT_DIR/bin/validate" "$@"

@@ -1,0 +1,158 @@
+---
+layout: root
+---
+{% comment %} Feature: ZER0-093 {% endcomment %}
+{%- comment -%}
+  ===================================================================
+  MARKETING — the page a reader sees before they buy, book or sign up
+  ===================================================================
+
+  Path: _layouts/marketing.html
+  Design: made for `theme_design: marketing` (_data/theme_designs.yml), and
+  readable under every design and skin. Structure: _sass/layouts/_marketing.scss.
+
+  A dark page header (breadcrumbs, eyebrow, one H1, lead, "Updated" date and the
+  page's banner), a readable column, and a rail beside it: "On this page" from
+  the page's H2s, or contact details. None of the documentation chrome the
+  `default` layout adds (sidebars, author and tag metadata, "Edit on GitHub").
+  Use it for service, product, about, contact and policy pages; keep docs and
+  posts on `default` and `article`.
+
+  Ported from bash-365.com's redesign (bash-365/bash-365.com#119), with its
+  site-specific pieces made into front matter and config.
+
+  Front matter it reads:
+    title, sub-title, description   header copy (description is the fallback lead)
+    eyebrow                         small label above the title; falls back to the
+                                    collection's `eyebrow` in _config.yml
+                                    (collections: services: eyebrow: "Service")
+    preview, preview_alt            banner beside the title on wide screens, shown
+                                    whole whatever its shape; alt text (decorative
+                                    when absent)
+    lastmod                         "Updated" line under the lead
+    summary, summary_label          a boxed summary above the copy (label defaults
+                                    to "In short")
+    rail                            "toc" (default) · "contact" · false
+                                    contact uses site.email, site.phone, site.address
+                                    and site.privacy_policy_url
+
+  "On this page" is #TableOfContents, so the theme's scroll spy
+  (assets/js/modules/navigation/scroll-spy.js) highlights the current section;
+  it appears only when the page has an H2, and only on wide screens.
+  ===================================================================
+{%- endcomment -%}
+
+{%- assign _collection = site.collections | where: "label", page.collection | first -%}
+{%- assign eyebrow = page.eyebrow | default: _collection.eyebrow -%}
+
+{%- assign banner = nil -%}
+{%- if page.preview -%}
+  {%- if page.preview contains "://" -%}
+    {%- assign banner = page.preview -%}
+  {%- else -%}
+    {%- assign _p = page.preview | prepend: "/" | replace: "//", "/" -%}
+    {%- assign _pf = site.public_folder | default: "assets" | remove_first: "/" -%}
+    {%- assign _pf_prefix = "/" | append: _pf | append: "/" -%}
+    {%- if _p contains _pf_prefix -%}
+      {%- assign banner = _p | relative_url -%}
+    {%- else -%}
+      {%- assign banner = _p | prepend: _pf | prepend: "/" | relative_url -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign lead = page.sub-title | default: page.description -%}
+{%- assign rail = page.rail | default: "toc" -%}
+{%- if page.rail == false -%}{%- assign rail = "none" -%}{%- endif -%}
+{%- if rail == "toc" -%}
+  {%- unless content contains "<h2" -%}{%- assign rail = "none" -%}{%- endunless -%}
+{%- endif -%}
+
+<article class="zer0-marketing">
+  <header class="zer0-page-header" data-bs-theme="dark">
+    <div class="container">
+      {% include navigation/breadcrumbs.html %}
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="{% if banner %}col-lg-7{% else %}col-lg-9{% endif %}">
+          {%- if eyebrow %}
+          <p class="zer0-eyebrow">{{ eyebrow }}</p>
+          {%- endif %}
+          <h1 class="zer0-page-title">{{ page.title }}</h1>
+          {%- if lead %}
+          <p class="zer0-page-lead">{{ lead }}</p>
+          {%- endif %}
+          {%- if page.lastmod %}
+          <p class="zer0-page-meta">Updated <time datetime="{{ page.lastmod | date_to_xmlschema }}">{{ page.lastmod | date: "%B %-d, %Y" }}</time></p>
+          {%- endif %}
+        </div>
+        {%- if banner %}
+        <div class="col-lg-5 d-none d-lg-block">
+          <img class="zer0-page-banner" src="{{ banner }}" alt="{{ page.preview_alt | default: '' | escape }}" width="1536" height="1024" decoding="async">
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="container zer0-page-body">
+    <div class="row g-4 g-lg-5{% if rail == 'none' %} justify-content-center{% endif %}">
+      <div class="{% if rail == 'none' %}col-lg-9{% else %}col-lg-8{% endif %}">
+        {%- if page.summary %}
+        <div class="zer0-summary">
+          <p class="zer0-summary-label">{{ page.summary_label | default: "In short" }}</p>
+          <p class="mb-0">{{ page.summary }}</p>
+        </div>
+        {%- endif %}
+        <div class="zer0-prose">
+          {{ content }}
+        </div>
+      </div>
+
+      {%- if rail != "none" %}
+      {%- comment -%} Contact details are content, so they show at every width. "On this
+           page" comes after the copy in source order, so on a phone it would only
+           appear once the page had been read: it is a wide-screen aid. {%- endcomment %}
+      <aside class="col-lg-4{% if rail == 'toc' %} d-none d-lg-block{% endif %}">
+        <div class="zer0-rail">
+          {%- if rail == "contact" %}
+          <div class="zer0-contact-panel">
+            <h2 class="zer0-rail-title">Contact details</h2>
+            <ul class="list-unstyled zer0-contact-list mb-0">
+              {%- if site.email %}
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <div><span class="zer0-contact-label">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+              </li>
+              {%- endif %}
+              {%- if site.phone %}
+              <li>
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <div><span class="zer0-contact-label">Phone</span><a href="tel:{{ site.phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ site.phone }}</a></div>
+              </li>
+              {%- endif %}
+              {%- if site.address %}
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <div><span class="zer0-contact-label">Location</span>{{ site.address }}</div>
+              </li>
+              {%- endif %}
+              {%- if site.privacy_policy_url %}
+              <li>
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <div><span class="zer0-contact-label">Privacy</span><a href="{{ site.privacy_policy_url | relative_url }}">How we handle your data</a></div>
+              </li>
+              {%- endif %}
+            </ul>
+          </div>
+          {%- else %}
+          <nav id="TableOfContents" class="zer0-toc" aria-labelledby="zer0-toc-title">
+            <h2 class="zer0-rail-title" id="zer0-toc-title">On this page</h2>
+            {% include content/toc.html html=content sanitize=true h_min=2 h_max=2 class="list-unstyled mb-0" skip_no_ids=true %}
+          </nav>
+          {%- endif %}
+        </div>
+      </aside>
+      {%- endif %}
+    </div>
+  </div>
+</article>

@@ -137,16 +137,38 @@ const UI_ROUTES = {
 };
 
 /**
+ * Wait for the `load` event, but never longer than 10 s.
+ *
+ * `load` waits for every subresource, including third-party ones the theme
+ * does not control (GTM, giscus, CDNs). One stalled request used to hold the
+ * wait until the 45 s per-test timeout, failing unrelated specs
+ * (bamr87/bamr87#1160).
+ * Only a TimeoutError is tolerated: the DOM is already parsed and first-party
+ * assets are vendored, so the test proceeds. Any other error (page closed,
+ * navigation aborted) still fails the test. A spec that needs a third-party
+ * script waits on its own explicit condition.
+ * @param {import('@playwright/test').Page} page
+ */
+async function waitForLoadBounded(page) {
+  try {
+    await page.waitForLoadState('load', { timeout: 10000 });
+  } catch (err) {
+    if (!err || err.name !== 'TimeoutError') throw err;
+  }
+}
+
+/**
  * Wait for a Jekyll-served page to be ready.
  *
  * We deliberately avoid `networkidle` here: it's flaky on pages with
  * analytics, mermaid CDNs, or long-running fetches. Instead we wait for
- * `domcontentloaded` and then for `document.readyState === 'complete'`,
- * which is sufficient for the assertions in our specs.
+ * `domcontentloaded` and then for the `load` event, bounded to 10 s by
+ * waitForLoadBounded() so a third-party subresource that never answers
+ * cannot stall the test.
  */
 async function waitForJekyll(page, url = '/') {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForLoadState('load');
+  await waitForLoadBounded(page);
 }
 
 /**
@@ -237,7 +259,7 @@ async function gotoOrSkip(page, url) {
     const { test } = require('@playwright/test');
     test.skip(true, `Route ${url} not available (status=${response?.status() ?? 'no response'})`);
   }
-  await page.waitForLoadState('load');
+  await waitForLoadBounded(page);
 }
 
 /**
@@ -270,6 +292,82 @@ async function assertStackedVertically(expect, above, below, gap = 0) {
   ).toBeGreaterThanOrEqual(topBox.y + topBox.height - gap);
 }
 
+/**
+ * WCAG 2.x contrast of text as it is painted, for every element matching
+ * `selector`. Like measureContrast() in core/skin-contrast.spec.js, translucent
+ * fills are composited down to the first opaque background; in addition each
+ * fill and the text are dimmed by the `opacity` of every element between them
+ * and that background, so text in a faded row is measured faded (a plain
+ * `color` read misses it). Exact when those in-between elements have no fill
+ * of their own, which is the usual case. Pseudo-element grounds (the skins'
+ * SVG on body::after) are not seen, as in skin-contrast.spec.js.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} selector
+ * @returns {Promise<Array<{ probe: string, fg: string, bg: string, ratio: number }>>}
+ */
+async function measurePaintedContrast(page, selector) {
+  return page.evaluate((sel) => {
+    const parse = (value) => {
+      const c = String(value).trim();
+      let m = c.match(/^rgba?\(([^)]+)\)$/);
+      if (m) {
+        const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+        return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+      }
+      m = c.match(/^color\(srgb\s+([^)]+)\)$/);
+      if (m) {
+        const p = m[1].split(/[\s/]+/).filter(Boolean).map(parseFloat);
+        return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 };
+      }
+      return { r: 0, g: 0, b: 0, a: 0 };
+    };
+    const over = (top, under) => ({
+      r: top.r * top.a + under.r * (1 - top.a),
+      g: top.g * top.a + under.g * (1 - top.a),
+      b: top.b * top.a + under.b * (1 - top.a),
+      a: 1,
+    });
+    const lum = ({ r, g, b }) => {
+      const f = (v) => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const hex = ({ r, g, b }) => '#' + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+    return [...document.querySelectorAll(sel)].map((el) => {
+      // From the element up to the first opaque fill: each fill and opacity.
+      const chain = [];
+      for (let n = el; n; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        const fill = parse(cs.backgroundColor);
+        chain.push({ fill, opacity: parseFloat(cs.opacity) });
+        if (fill.a >= 1) break;
+      }
+      let last = chain.length - 1;
+      let ground = { r: 255, g: 255, b: 255, a: 1 };
+      if (chain[last].fill.a >= 1) { ground = chain[last].fill; last -= 1; }
+      // dims[i]: the opacity product from element i out to the ground.
+      const dims = [];
+      for (let i = last, d = 1; i >= 0; i -= 1) { d *= chain[i].opacity; dims[i] = d; }
+      let bg = ground;
+      for (let i = last; i >= 0; i -= 1) {
+        const { fill } = chain[i];
+        if (fill.a > 0) bg = over({ ...fill, a: fill.a * dims[i] }, bg);
+      }
+      const color = parse(getComputedStyle(el).color);
+      const fg = over({ ...color, a: color.a * (last >= 0 ? dims[0] : 1) }, bg);
+      const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      return {
+        probe: el.getAttribute('data-probe') || el.className,
+        fg: hex(fg),
+        bg: hex(bg),
+        ratio: Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100,
+      };
+    });
+  }, selector);
+}
+
 module.exports = {
   ADMIN_PAGES,
   SKINS,
@@ -286,4 +384,5 @@ module.exports = {
   clearSkinStorage,
   boxesOverlap,
   assertStackedVertically,
+  measurePaintedContrast,
 };

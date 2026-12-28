@@ -1,0 +1,133 @@
+// Moved from the inline <style> block in _includes/content/sitemap.html
+// and _layouts/sitemap-collection.html
+// (Sass rule 4: no inline <style> in includes/layouts).
+// Scoped with :where() (zero specificity, so every rule keeps its original
+// weight) to the sitemap-collection layout, the only one that renders the
+// include. Rule order matches the page.
+
+:where(.zer0-layout-sitemap-collection) {
+  /* Custom Sitemap Styles */
+  .sitemap-col-collection { min-width: 120px; }
+  .sitemap-col-title { min-width: 200px; }
+  .sitemap-col-date { min-width: 120px; }
+  .sitemap-col-actions { width: 80px; }
+
+  .sort-icon {
+      opacity: 0.5;
+      transition: opacity 0.2s ease;
+  }
+
+  th:hover .sort-icon {
+      opacity: 1;
+  }
+
+  .sort-icon.active {
+      opacity: 1;
+      color: #0d6efd;
+  }
+
+  #sitemapTable tbody tr {
+      transition: background-color 0.15s ease;
+  }
+
+  /* Outline tag chip: emphasis text (light #052c65 / dark #6ea8fe) instead of
+     #0d6efd, which is 3.97:1 on the light table stripe */
+  .badge.bg-outline-primary {
+      color: var(--bs-primary-text-emphasis);
+      border: 1px solid var(--bs-primary-border-subtle);
+      background-color: transparent;
+  }
+
+  /* Cards view styles */
+  .sitemap-card {
+      transition: transform 0.2s ease;
+  }
+
+  .sitemap-card:hover {
+      transform: translateY(-2px);
+  }
+
+  .sitemap-card .card {
+      border: 1px solid var(--bs-border-color);
+      transition: box-shadow 0.15s ease-in-out;
+  }
+
+  .sitemap-card .card:hover {
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .sitemap-card .card-title a {
+      color: inherit;
+      transition: color 0.15s ease;
+  }
+
+  .sitemap-card .card-title a:hover {
+      color: var(--bs-primary);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+      .sitemap-col-collection,
+      .sitemap-col-title,
+      .sitemap-col-date {
+          min-width: auto;
+      }
+
+      .sitemap-card .card-body {
+          padding: 0.75rem;
+      }
+
+      .sitemap-card .card-title {
+          font-size: 0.9rem;
+      }
+  }
+
+  /* Dark mode improvements */
+  @media (prefers-color-scheme: dark) {
+      .sitemap-card .card {
+          border-color: var(--bs-border-color-translucent);
+      }
+  }
+
+  .sitemap-overview {
+    background: linear-gradient(135deg, var(--bs-primary-bg-subtle) 0%, var(--bs-success-bg-subtle) 100%);
+  }
+
+  .stats-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+
+  .stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .collection-card {
+    border-left: 4px solid var(--bs-primary);
+  }
+
+  .category-badge:hover {
+    transform: scale(1.05);
+    transition: transform 0.1s ease;
+  }
+
+  /* Dark mode adjustments */
+  @media (prefers-color-scheme: dark) {
+    .sitemap-overview {
+      background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(25, 135, 84, 0.1) 100%);
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .card {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+
+    .btn, .badge {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+}

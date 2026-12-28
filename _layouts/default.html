@@ -152,8 +152,8 @@ renders_sidebar_offcanvas: true
           The TOC above is built from the original `content`, so its entries
           and levels do not change. Layouts that skip the intro (article, note,
           recipe, cookbook, hide_intro) render the body untouched. The landing
-          layout, which does not inherit this one, solves the same problem in
-          CSS (`.landing-content-body > h1:first-of-type`).
+          layout, which does not inherit this one, applies the same rewrite to
+          its `.landing-content-body` (issue #669).
         {%- endcomment -%}
         {%- assign _page_body = content | remove: '<zer0-toc-start></zer0-toc-start>' | remove: '<zer0-toc-end></zer0-toc-end>' -%}
         {%- assign _h1_title_key = page.title | strip_html | slugify -%}

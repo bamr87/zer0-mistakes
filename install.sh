@@ -94,7 +94,8 @@ else
         local relative_path="${dest#${TARGET_DIR:-}/}"
         mkdir -p "$(dirname "$dest")"
         if [[ -f "$dest" ]]; then
-            local backup_file="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
+            local backup_file
+            backup_file="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
             log_warning "File exists, creating backup: $relative_path -> ${backup_file##*/}"
             cp "$dest" "$backup_file"
         fi
@@ -106,7 +107,8 @@ else
         local src="$1" dest="$2"
         local relative_path="${dest#${TARGET_DIR:-}/}"
         if [[ -d "$dest" ]]; then
-            local backup_dir="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
+            local backup_dir
+            backup_dir="${dest}.backup.$(date +%Y%m%d_%H%M%S)"
             log_warning "Directory exists, creating backup: $relative_path -> ${backup_dir##*/}"
             cp -r "$dest" "$backup_dir"
             rm -rf "$dest"
@@ -345,6 +347,7 @@ MANIFEST_EOF
         log_success "Starter pages created"
     }
 
+    # shellcheck disable=SC2120  # back-compat alias; forwards any args
     create_starter_pages() { render_starter_pages "$@"; }
     create_admin_pages()   { render_admin_settings_pages "$@"; }
 fi
@@ -1714,7 +1717,6 @@ fork_with_gh_cli() {
     
     # Clone the forked repository
     local fork_user="${FORK_GITHUB_USER:-$(gh api user --jq '.login' 2>/dev/null)}"
-    local clone_url="https://github.com/${fork_user}/${THEME_NAME}.git"
     
     if [[ ! -d "$TARGET_DIR" || "$(ls -A "$TARGET_DIR" 2>/dev/null)" == "" ]]; then
         log_info "Cloning forked repository..."
@@ -1898,7 +1900,8 @@ create_welcome_post() {
     local posts_dir="pages/_posts"
     mkdir -p "$posts_dir"
     
-    local today=$(date +%Y-%m-%d)
+    local today
+    today=$(date +%Y-%m-%d)
     local post_file="${posts_dir}/${today}-welcome-to-my-site.md"
     
     if templates_available; then

@@ -74,9 +74,9 @@ og_image                 : '/assets/images/wizard-on-journey.png'
 name                     : &name "Amr"
 email                    : "amr@zer0-mistakes.com"
 description              : >- # this means to ignore newlines until the next variable
-  "Jekyll and Bootstrap 5 theme for perfectionists.
+  Jekyll and Bootstrap 5 theme for perfectionists.
   Step-by-step instructions to build your blog, portfolio,
-  and documentation site with no mistakes, unless you're a n00b."
+  and documentation site with no mistakes, unless you're a n00b.
 level                    : 'n00b'
 
 ## Maintainer Information----------------------------------------------------------
@@ -181,6 +181,12 @@ _posts_file_structure    : "year-month-day-title.md"
 # disrupting existing forks. See _includes/navigation/unified-drawer.html.
 navigation:
   unified_mobile_drawer  : false  # true to opt into the single-drawer pattern
+  # Single-key shortcuts ([ ] / b t ?, assets/js/modules/navigation/keyboard.js).
+  # false = no handler and no `?` help modal. When true, each visitor can still
+  # turn them off with the "Keyboard shortcuts" switch in Settings → Appearance
+  # or in the `?` modal (stored in localStorage 'zer0-shortcuts'), per
+  # WCAG 2.1.4 Character Key Shortcuts. Cmd/Ctrl+K search is unaffected.
+  keyboard_shortcuts     : true
 
 # News layouts (news.html / section.html) ----------------------------------
 # Every key optional; the layouts also work with NO _data/navigation/posts.yml
@@ -195,6 +201,16 @@ navigation:
 #     endpoint    : ""           # form POST target; without one a mailto: on site.email is used
 #     heading     : "Stay Updated"
 #     lead        : "Subscribe to get the latest news and updates delivered to your inbox."
+#
+# Section topic controls (section.html, grid / list styles): topics are ranked
+# by post count (busiest first, ties by name); the caps below say how many
+# show. Only grid sections have filter pills, so `pill_limit`, a page's
+# `topics_limit:` front matter (which overrides it) and the "+N more" button
+# that opens the full topic list do nothing on a list section. Magazine
+# sections are unaffected.
+# section_topics:
+#   pill_limit    : 8            # grid: filter pills above the cards
+#   sidebar_limit : 15           # grid / list: topic buttons in the desktop sidebar (the mobile list shows all)
 
 # Newsletter signup (footer) -----------------------------------------------
 # The footer (core/footer.html) renders an email signup form ONLY when a
@@ -447,6 +463,36 @@ page_feedback:
     auto             : false              # false = user taps "Analyze with AI"; true = on open
     model            : 'claude-opus-5-5'  # Model for the triage call
     max_tokens       : 1024
+
+## Fleet Assist — page bridge for a paired Claude Code session ################
+# Developer tool, OFF by default: _includes/components/fleet-assist.html +
+# assets/js/fleet-assist.js (vendored from bamr87/bamr87 templates/assistant;
+# never edit the copy). Renders <fleet-assist>, which lets a Claude Code session
+# paired through the Harness Console on the same machine see the page you have
+# open and, as far as you allow, use it. The theme carries the include and the
+# payload and mounts it once in _layouts/root.html, so a site built on the theme
+# needs one key in its own _config.yml and no copy of either file:
+#
+#   fleet_assist:
+#     enabled: true
+#
+# The tag is written in DEVELOPMENT ONLY: nothing is rendered when
+# jekyll.environment is "production", unless `deployed` is true. GitHub's own
+# Pages builder sets JEKYLL_ENV=production; a `jekyll build` in a workflow of
+# your own counts as development until it sets that too. The payload sends no
+# request until its panel is opened, and then talks to one loopback address.
+# `repo`, `branch` and `source` on the tag come from `repository`, `branch` and
+# page.path, which tell a session which repo and file are behind the page (for
+# a collection document page.path is relative to `collections_dir`).
+# Spec: bamr87/bamr87 specs/ASSIST.md.
+
+fleet_assist:
+  enabled            : false              # Master switch. true writes <fleet-assist> on every page of a
+                                          # development build (`jekyll serve`); production stays without it
+  deployed           : false              # true also writes the tag on a production build, where the
+                                          # launcher stays hidden until the address ends #fleet-assist
+  # broker           : 'http://127.0.0.1:4001'  # The Harness Console to pair through; loopback addresses
+                                          # only. Leave unset for the default shown here
 
 ## Site Builder — guided, Claude-assisted setup wizard ########################
 # The nine-step wizard at /setup/ (and on the `welcome` layout for fresh
@@ -1065,6 +1111,12 @@ sass:
 # theme                  : "zer0-mistakes-jekyll"
 # remote_theme           : "bamr87/zer0-mistakes"
 theme_skin               : "air" # "air", "aqua", "dirt", "neon", "mint", "plum", "sunrise"
+# Design — the second theming axis: the skin is colour, the design is form
+# (surfaces, shape, type, shadow, motion, and its own layouts). Any design works
+# with any skin in light and dark mode. "classic" adds no rules: the look this
+# theme has always had. A page can pick its own with `theme_design:` in front
+# matter. Registry: _data/theme_designs.yml · docs: /docs/customization/theme-designs/
+theme_design             : "classic" # "classic", "marketing", "desktop"
 
 # SVG background layers (fffuel.co style) — gradient, pattern, noise per skin
 theme_background:
