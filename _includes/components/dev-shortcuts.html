@@ -11,7 +11,7 @@
   Dependencies:
   - site.repository, site.branch, site.local_git, site.repository_name
   - core/source-path.html (`source_path`: collections_dir prefix, pager template)
-  - is_production (from env-detect.html in info-section.html) — vscode:// link only when not production
+  - is_production / is_local_url (from env-detect.html) — vscode:// link only on a local URL
   ===================================================================
 {% endcomment %}
 
@@ -19,6 +19,7 @@
    (collection docs get the collections_dir prefix; a pager page n > 1 its
    template, issue #538). {% endcomment %}
 {% include core/source-path.html %}
+{% include components/env-detect.html %}
 {% assign rel_site_path = source_path %}
 
 {% assign git_home = site.local_git | join: "" %}
@@ -62,9 +63,11 @@
         <i class="bi bi-box-arrow-up-right text-body-secondary small"></i>
       </a>
 
-      {% comment %}Local vscode:// only when not deployed production, and local_git is configured{% endcomment %}
-      {% unless is_production %}
-        {% if git_home != "" %}
+      {% comment %}Local vscode:// only on a local site.url, and only when local_git is set.
+         is_production alone is not enough: GitHub Pages workflow builds default to
+         JEKYLL_ENV=development unless the workflow sets production. A non-local
+         site.url is the reliable production signal. {% endcomment %}
+      {% if is_local_url and git_home != "" %}
       <a href="vscode://file{{ vscode_full_path }}"
           class="btn btn-outline-secondary btn-sm d-flex align-items-center justify-content-between"
           title="Open in local VS Code (requires local clone at this path)">
@@ -74,8 +77,7 @@
         </span>
         <i class="bi bi-window text-body-secondary small"></i>
       </a>
-        {% endif %}
-      {% endunless %}
+      {% endif %}
 
     </div>
 

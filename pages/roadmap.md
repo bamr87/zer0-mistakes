@@ -4,7 +4,7 @@ description: "Development roadmap for the zer0-mistakes Jekyll theme — past re
 layout: default
 permalink: /roadmap/
 date: 2026-04-18T00:00:00.000Z
-lastmod: 2026-04-18T00:00:00.000Z
+lastmod: 2026-12-28T00:00:00.000Z
 mermaid: true
 tags:
   - roadmap
@@ -44,8 +44,10 @@ gantt
 {%- elsif m.status == "active" %}{% assign prefix = "active, " %}
 {%- elsif m.status == "milestone" %}{% assign prefix = "milestone, " %}
 {%- else %}{% assign prefix = "" %}{% endif -%}
+{%- assign finish = m.end | default: m.start -%}
 {%- if m.status == "milestone" %}{% assign range = m.start | append: ", 1d" %}
-{%- else %}{% assign range = m.start | append: ", " | append: m.end %}{% endif %}
+{%- elsif m.start == finish %}{% assign range = m.start | append: ", 30d" %}
+{%- else %}{% assign range = m.start | append: ", " | append: finish %}{% endif %}
     v{{ m.version }} {{ m.title }} :{{ prefix }}{{ range }}
 {%- endif -%}
 {%- endfor -%}

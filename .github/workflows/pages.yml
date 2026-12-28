@@ -60,6 +60,11 @@ jobs:
       # "Invalid US-ASCII character".
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
+      # Jekyll defaults to development. GitHub's classic Pages builder set
+      # production automatically; this custom workflow must do the same or
+      # templates that key off jekyll.environment treat the live site as a
+      # local build (vscode:// links, analytics, fleet-assist).
+      JEKYLL_ENV: production
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -129,6 +134,14 @@ jobs:
           # The custom domain lives in the repo root CNAME; Jekyll copies it into
           # _site. Without it, an Actions deploy drops the custom domain.
           test -f _site/CNAME || { echo "::error::CNAME missing from _site — custom domain would break"; exit 1; }
+          # Local editor URLs embed the builder's filesystem path and must never
+          # ship on the public site.
+          if grep -Rql 'vscode://' _site --include='*.html'; then
+            echo "::error::Production build contains vscode:// links. Local editor shortcuts must not render on GitHub Pages."
+            grep -Rnl 'vscode://' _site --include='*.html' | head
+            exit 1
+          fi
+          echo "ok: no vscode:// links in _site"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

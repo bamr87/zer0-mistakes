@@ -18,7 +18,14 @@
         </a>
       </div>
       <div class="col-6 col-md-3 d-flex justify-content-center">
-        <a class="btn btn-outline-light btn-sm w-100" href="{{ site.resources.github_fork | default: '' | join: '' | default: site.github.repository_url | append: '/fork' }}" target="_blank" rel="noopener">
+        {%- assign github_fork_base = site.resources.github_fork | default: site.github.repository_url | join: '' -%}
+        {%- assign github_fork_suffix = github_fork_base | slice: -5, 5 -%}
+        {%- if github_fork_suffix == '/fork' -%}
+          {%- assign github_fork_url = github_fork_base -%}
+        {%- else -%}
+          {%- assign github_fork_url = github_fork_base | append: '/fork' -%}
+        {%- endif -%}
+        <a class="btn btn-outline-light btn-sm w-100" href="{{ github_fork_url }}" target="_blank" rel="noopener">
           <i class="bi bi-git me-2"></i> Fork Project
         </a>
       </div>

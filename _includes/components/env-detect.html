@@ -1,6 +1,8 @@
 {% comment %}
   Sets: build_env, is_local_url, is_production
   Production badge only when Jekyll built as production AND site.url is not a local host.
+  Local vscode:// links must also key off is_local_url: a custom Pages workflow
+  that forgets JEKYLL_ENV=production still has a non-local site.url.
 {% endcomment %}
 {% assign build_env = jekyll.environment | default: "development" %}
 {% assign site_url_lc = site.url | default: "" | downcase %}

@@ -802,31 +802,31 @@ gantt
     title zer0-mistakes Roadmap
     dateFormat YYYY-MM
     section Completed
-    v0.17 ES6 Navigation         :done, 2025-12, 2025-12
-    v0.18 Site Search            :done, 2026-01, 2026-01
-    v0.19 Feature Discovery      :done, 2026-01, 2026-01
-    v0.20 Navigation Redesign    :done, 2026-02, 2026-02
+    v0.17 ES6 Navigation         :done, 2025-12, 30d
+    v0.18 Site Search            :done, 2026-01, 30d
+    v0.19 Feature Discovery      :done, 2026-01, 30d
+    v0.20 Navigation Redesign    :done, 2026-02, 30d
     v0.21 Env Switcher           :done, 2026-02, 2026-03
-    v0.22 AIEO & Customization   :done, 2026-04, 2026-04
-    v1.0 Modular Installer & First Stable :done, 2026-04, 2026-04
-    v1.1 Copilot Agent Prompts   :done, 2026-04, 2026-04
-    v1.2 Bare-Minimum Starter    :done, 2026-04, 2026-04
-    v1.3 Obsidian Vault Integration :done, 2026-04, 2026-04
-    v1.4 Obsidian Graph View     :done, 2026-04, 2026-04
-    v1.5 Example Posts & AI Previews :done, 2026-04, 2026-04
-    v1.6 About Page & Search Cleanup :done, 2026-04, 2026-04
-    v1.7 Build Performance & MathJax 3 :done, 2026-05, 2026-05
-    v1.8 Design Tokens & Navigation Chrome :done, 2026-05, 2026-05
-    v1.9 Installer v2 & Site Scraper :done, 2026-05, 2026-05
-    v1.10 Roadmap Validation     :done, 2026-06, 2026-06
-    v1.11 Continuous-Evolution Loop :done, 2026-06, 2026-06
-    v1.12 Headless Endpoints     :done, 2026-06, 2026-06
-    v1.13 Quality Framework — First Wave :done, 2026-06, 2026-06
-    v1.14 Zer0-Mistake Quality Framework :done, 2026-06, 2026-06
-    v1.15 Quality Framework Batch :done, 2026-06, 2026-06
-    v1.16 AI Chat + Consumer Audit :done, 2026-06, 2026-06
-    v1.17 A11y, Mermaid & Migration Tests :done, 2026-06, 2026-06
-    v1.18 AI Content Reviewer    :done, 2026-06, 2026-06
+    v0.22 AIEO & Customization   :done, 2026-04, 30d
+    v1.0 Modular Installer & First Stable :done, 2026-04, 30d
+    v1.1 Copilot Agent Prompts   :done, 2026-04, 30d
+    v1.2 Bare-Minimum Starter    :done, 2026-04, 30d
+    v1.3 Obsidian Vault Integration :done, 2026-04, 30d
+    v1.4 Obsidian Graph View     :done, 2026-04, 30d
+    v1.5 Example Posts & AI Previews :done, 2026-04, 30d
+    v1.6 About Page & Search Cleanup :done, 2026-04, 30d
+    v1.7 Build Performance & MathJax 3 :done, 2026-05, 30d
+    v1.8 Design Tokens & Navigation Chrome :done, 2026-05, 30d
+    v1.9 Installer v2 & Site Scraper :done, 2026-05, 30d
+    v1.10 Roadmap Validation     :done, 2026-06, 30d
+    v1.11 Continuous-Evolution Loop :done, 2026-06, 30d
+    v1.12 Headless Endpoints     :done, 2026-06, 30d
+    v1.13 Quality Framework — First Wave :done, 2026-06, 30d
+    v1.14 Zer0-Mistake Quality Framework :done, 2026-06, 30d
+    v1.15 Quality Framework Batch :done, 2026-06, 30d
+    v1.16 AI Chat + Consumer Audit :done, 2026-06, 30d
+    v1.17 A11y, Mermaid & Migration Tests :done, 2026-06, 30d
+    v1.18 AI Content Reviewer    :done, 2026-06, 30d
     section Current
     v1.19 Site Hardening & Polish :active, 2026-06, 2026-08
     section Future

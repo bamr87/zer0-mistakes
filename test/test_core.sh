@@ -1445,6 +1445,25 @@ test_cookie_consent_gate() {
     fi
 }
 
+test_roadmap_generator() {
+    log_info "Testing roadmap Gantt durations and strict validator fixtures..."
+
+    cd "$PROJECT_ROOT"
+
+    if ! command -v ruby &>/dev/null; then
+        log_warning "ruby not available for the roadmap generator check"
+        return 0
+    fi
+
+    if ruby test/test_roadmap.rb; then
+        log_success "roadmap generator emits visible same-month bars and strict checks fail on drift"
+        return 0
+    else
+        log_error "roadmap generator check failed (see above)"
+        return 1
+    fi
+}
+
 test_source_links() {
     log_info "Testing GitHub source links name the file that generated the page (issue #538)..."
 
@@ -2257,6 +2276,7 @@ run_core_tests() {
     run_test "Page Feedback Issue Template" "test_page_feedback_template" "unit"
     run_test "Fleet Assist Gate" "test_fleet_assist_gate" "unit"
     run_test "Cookie Consent Gate" "test_cookie_consent_gate" "unit"
+    run_test "Roadmap Generator (Gantt duration, strict validate)" "test_roadmap_generator" "unit"
     run_test "Source Links (pager template, collections_dir)" "test_source_links" "unit"
     run_test "Newsletter Gate" "test_newsletter_gate" "unit"
     run_test "Section Topic Limits" "test_section_topic_limits" "unit"

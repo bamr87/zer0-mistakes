@@ -1,0 +1,31 @@
+{
+  "slug": "landing-fork-fr-vscode",
+  "generator": "test/visual/landing-fork-fr-vscode-evidence.mjs",
+  "before": "https://zer0-mistakes.com",
+  "afterProd": "http://127.0.0.1:4010",
+  "afterDev": "http://127.0.0.1:4011",
+  "fork": {
+    "beforeHref": "https://github.com/bamr87/zer0-mistakes/fork/fork",
+    "afterHref": "https://github.com/bamr87/zer0-mistakes/fork",
+    "beforeHadForkFork": true,
+    "afterHadForkFork": false
+  },
+  "vscode": {
+    "beforeDocsCount": 1,
+    "beforeSample": "vscode://file/Users/bamr87/github/zer0-mistakes/fr/docs/index.md",
+    "afterProdDocsCount": 0,
+    "afterDevDocsCount": 1,
+    "afterDevSample": "vscode://file/Users/bamr87/github/zer0-mistakes/pages/_docs/index.md"
+  },
+  "frenchHome": {
+    "beforeStatus": 404,
+    "afterStatus": 200,
+    "beforeDocsLinkedFr": true,
+    "afterFrStatus": 200
+  },
+  "gantt": {
+    "beforeZeroWidthDoneBars": 24,
+    "afterZeroWidthDoneBars": 0,
+    "afterDurationBars": 24
+  }
+}

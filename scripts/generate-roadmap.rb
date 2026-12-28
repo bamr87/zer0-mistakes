@@ -16,7 +16,7 @@
 # Usage:
 #   ruby scripts/generate-roadmap.rb              # update README.md in place
 #   ruby scripts/generate-roadmap.rb --check      # exit non-zero if README is stale
-#   ruby scripts/generate-roadmap.rb --validate   # check roadmap integrity & version tracking
+#   ruby scripts/generate-roadmap.rb --validate   # check roadmap integrity & version tracking (fails on drift)
 #   ruby scripts/generate-roadmap.rb --stdout     # print regenerated sections only
 #
 # This script has no gem dependencies beyond the Ruby stdlib.
@@ -25,6 +25,7 @@
 require 'yaml'
 require 'date'
 require 'optparse'
+require 'open3'
 
 ROOT        = File.expand_path('..', __dir__)
 DATA_FILE   = File.join(ROOT, '_data', 'roadmap.yml')
@@ -39,8 +40,11 @@ SECTION_FOR     = {
   'planned'   => 'Future',
   'milestone' => 'Future'
 }.freeze
-# How stale meta.updated may get before validation warns (days).
+# How stale meta.updated may get before validation fails (days).
 FRESHNESS_DAYS  = 120
+# Mermaid treats `YYYY-MM, YYYY-MM` as a zero-width bar. Same-month tasks
+# therefore emit a duration instead of a repeated end month.
+SAME_MONTH_DURATION = '30d'
 
 MERMAID_START = '<!-- ROADMAP_MERMAID:START -->'
 MERMAID_END   = '<!-- ROADMAP_MERMAID:END -->'
@@ -55,16 +59,28 @@ GANTT_LABEL_WIDTH = 28
 # Rendering helpers
 # ---------------------------------------------------------------------------
 
+# Mermaid range for a milestone. Same-month start/end would otherwise render
+# as a zero-width bar, so those tasks get a 30-day duration instead.
+def gantt_range(milestone)
+  start  = milestone['start']
+  finish = milestone['end'] || milestone['start']
+  status = milestone['status'].to_s
+
+  return "#{start}, 1d" if status == 'milestone'
+  return "#{start}, #{SAME_MONTH_DURATION}" if start.to_s == finish.to_s
+
+  "#{start}, #{finish}"
+end
+
 # Mermaid gantt task line for a single milestone.
 #
 #   v0.22 AIEO Optimization :active, 2026-03, 2026-04
 #   v1.0  Stable Release    :milestone, 2027-01, 1d
+#   v1.3  Obsidian          :done, 2026-04, 30d
 #
 def gantt_task(milestone)
   label   = "v#{milestone['version']} #{milestone['title']}"
   status  = milestone['status'].to_s
-  start   = milestone['start']
-  finish  = milestone['end'] || milestone['start']
 
   prefix =
     case status
@@ -74,8 +90,7 @@ def gantt_task(milestone)
     else ''
     end
 
-  range = status == 'milestone' ? "#{start}, 1d" : "#{start}, #{finish}"
-  "    #{label.ljust(GANTT_LABEL_WIDTH)} :#{prefix}#{range}"
+  "    #{label.ljust(GANTT_LABEL_WIDTH)} :#{prefix}#{gantt_range(milestone)}"
 end
 
 def render_mermaid(data)
@@ -166,13 +181,39 @@ rescue ArgumentError
   nil
 end
 
+# Resolve the git tag date (YYYY-MM-DD) for a milestone version.
+# Tries vX.Y.0 then vX.Y. Returns nil when git or the tag is unavailable so
+# a shallow checkout without tags does not false-fail the date check.
+def git_tag_release_date(version)
+  return nil if version.to_s.empty?
+
+  %W[v#{version}.0 v#{version}].each do |tag|
+    stdout, status = Open3.capture2('git', 'log', '-1', '--format=%cs', tag, err: File::NULL)
+    date = stdout.to_s.strip
+    return date if status.success? && date.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+  end
+  nil
+rescue StandardError
+  nil
+end
+
+# True when a rendered Mermaid gantt line uses the same YYYY-MM start and end.
+def zero_width_gantt_line?(line)
+  return false if line.to_s.include?('milestone')
+
+  match = line.to_s.match(/,\s*(\d{4}-\d{2}),\s*(\d{4}-\d{2})\s*$/)
+  match && match[1] == match[2]
+end
+
 # Validates the roadmap data for internal consistency and tracking accuracy.
-# Returns [errors, warnings] as arrays of strings. Errors are integrity
-# violations (fail CI); warnings flag drift that humans should review.
+# Returns [errors, warnings] as arrays of strings. Errors fail CI: integrity
+# violations, active-milestone drift, stale meta.updated, past-due windows,
+# zero-width Gantt bars, and released dates that disagree with the git tag.
 def validate_roadmap(data)
   errors   = []
   warnings = []
   milestones = data['milestones'] || []
+  current_month = Date.today.strftime('%Y-%m')
 
   errors << 'No milestones defined.' if milestones.empty?
 
@@ -213,8 +254,23 @@ def validate_roadmap(data)
       warnings << "#{id}: completed milestone has no 'released' date."
     end
 
+    if status == 'completed' && m['released']
+      released = m['released'].to_s
+      tag_date = git_tag_release_date(m['version'])
+      if tag_date && released != tag_date
+        errors << "#{id}: released '#{released}' does not match git tag date #{tag_date}."
+      end
+    end
+
     if status == 'active' && !m['released'].to_s.empty?
       warnings << "#{id}: active milestone has a 'released' date — should it be marked 'completed'?"
+    end
+
+    if %w[active planned milestone].include?(status)
+      finish = (m['end'] || m['start']).to_s
+      if !finish.empty? && finish < current_month
+        errors << "#{id}: #{status} window ended #{finish}, before the current month #{current_month}."
+      end
     end
   end
 
@@ -233,8 +289,8 @@ def validate_roadmap(data)
     series  = minor_series(gem_v)
 
     if active.size == 1 && active.first['version'].to_s != series
-      warnings << "Active milestone is v#{active.first['version']} but the gem is at v#{gem_v} " \
-                  "(series #{series}). Advance the roadmap to track the shipped version."
+      errors << "Active milestone is v#{active.first['version']} but the gem is at v#{gem_v} " \
+                "(series #{series}). Advance the roadmap to track the shipped version."
     end
 
     milestones.each do |m|
@@ -245,8 +301,8 @@ def validate_roadmap(data)
       rescue ArgumentError
         next
       end
-      warnings << "v#{m['version']} is still '#{m['status']}' but the gem already shipped v#{gem_v}; " \
-                  'mark it completed or renumber it.'
+      errors << "v#{m['version']} is still '#{m['status']}' but the gem already shipped v#{gem_v}; " \
+                'mark it completed or renumber it.'
     end
   else
     warnings << "Could not read gem version from #{File.basename(VERSION_RB)} — skipped version tracking."
@@ -256,12 +312,18 @@ def validate_roadmap(data)
   if (updated = data.dig('meta', 'updated'))
     updated_d = updated.is_a?(Date) ? updated : (Date.parse(updated.to_s) rescue nil)
     if updated_d.nil?
-      warnings << "meta.updated '#{updated}' is not a valid date."
+      errors << "meta.updated '#{updated}' is not a valid date."
     elsif (Date.today - updated_d).to_i > FRESHNESS_DAYS
-      warnings << "meta.updated (#{updated_d}) is more than #{FRESHNESS_DAYS} days old; review the roadmap."
+      errors << "meta.updated (#{updated_d}) is more than #{FRESHNESS_DAYS} days old; review the roadmap."
     end
   else
-    warnings << 'meta.updated is not set.'
+    errors << 'meta.updated is not set.'
+  end
+
+  render_mermaid(data).each_line do |line|
+    next unless zero_width_gantt_line?(line)
+
+    errors << "Zero-width Gantt bar in rendered chart: #{line.strip}"
   end
 
   [errors, warnings]
