@@ -4,7 +4,7 @@
 # Consumers use this file via scripts/bin/audit-consumer to detect drift.
 
 version: "1.35.0" # x-release-please-version
-generated_at: "2026-12-23T03:45:53Z"
+generated_at: "2026-12-28T06:07:27Z"
 
 # Directories owned by this theme.  A consumer file in any of these paths
 # that is not declared in the consumer's .theme-overrides.yml is flagged
@@ -135,7 +135,7 @@ file_checksums:
   _includes/components/fleet-assist.html: "04098ba196122afcab11da86934d3361d276325553fb52bac92508fb279e5f16"
   _includes/components/halfmoon.html: "8d6922fbb8160b3a753905e4347c82f6936a30ed7e5719597c57c2bdb2b09ff2"
   _includes/components/info-section.html: "69dde4a5db7ba4b14ba76db6ed389ff6be35045dc25b4b357ae0445ceaf64b1a"
-  _includes/components/js-cdn.html: "bdbcea871586a63800e544750806facc191d8702b70291577999680699a69519"
+  _includes/components/js-cdn.html: "4a136c58f7d0916d43de5f13454f57613fe8f2a0d58ac290bbd2514e67dbff70"
   _includes/components/language-toggle.html: "1259f824c4e0055ae087ec6ea3593f8f6cf9b43da84a3a95fa9c5b5a6b50f464"
   _includes/components/mermaid.html: "df21aadd1bef7b40a6f714b975fddd439d0722481259dc9af27998aa51a1775a"
   _includes/components/nanobar.html: "a35128d8376d1dff44c34e42aceefc927c14f44f6f263102ef9f5d4c8a20db84"
@@ -210,7 +210,7 @@ file_checksums:
   _includes/navigation/admin-nav.html: "7366ce5076fe923ff27b856ac2464e4dfd92b0ec2b3cdab4045b317b44692e6d"
   _includes/navigation/breadcrumbs.html: "cb0497414ec06ca6258affd20c9a9ce1ebe3e59e012bf5e2bff9e393a835becf"
   _includes/navigation/local-graph-fab.html: "ab647224f631c8e21631850408d057527d2300c0f9215ffeecd42a5f22f8cde6"
-  _includes/navigation/local-graph.html: "14703bf11e1ce7b6cdd6261c81ff6a324ec614dcffb763e500f328b9be4b9728"
+  _includes/navigation/local-graph.html: "6abe2e2eed967e25ca9d8371e47630999e44402b030a284ad9ddfd9874d02442"
   _includes/navigation/nav-tree.html: "d3002ad767eab6f27d9f252545f7564afc470b827ad67b7fb27fab90df9d124d"
   _includes/navigation/nav_list.html: "3450b282840fb5a82e0ab01d636e3b38e0bdbcc4233cca3e2f2a80fc7c71e3c5"
   _includes/navigation/navbar-mobile-quicklinks.html: "a2c23bbc41f8b27eae1a869893f1e7ecf881f12e34164ab7f8dc4a178011a45e"
@@ -225,7 +225,7 @@ file_checksums:
   _includes/navigation/sidebar-right.html: "901c164c9e1d12a253f31c4e5c72274f98ff3d6549adaf5514cce1fc0cd37838"
   _includes/navigation/toc-fab.html: "be18ae16f8edf50aaaa84aada225aa7baf1057788de2ec9c0c39d6268030603b"
   _includes/navigation/unified-drawer.html: "199ff796377d540bdb58155b73d5c32fb0c225af71d4a72e56bddd7cfa777c5b"
-  _includes/obsidian/full-graph.html: "9508c7010849191a8be4c993032b2f8f865fd6530de30897219524fd7e50b227"
+  _includes/obsidian/full-graph.html: "5b6bcec62d6104530a3f77a7bbb73a64be96c50f1339c102470f0d609d17f8a3"
   _includes/search-data.json: "1824d7a8ed778cdab23c502098cfce7dc687c18cede989294dbc989bfb15187e"
   _includes/setup/claude-session.html: "cc7459d6c3ecb846cddabf039ddf5e90afa54429a8dea7ed27f3574fe0a9c7e5"
   _includes/setup/prereq-checklist.html: "f6af6ac1d32837399cdb223593f3024db5aab13a4987e179e1e711863625d05f"
@@ -272,7 +272,7 @@ file_checksums:
   _sass/core/code-copy.scss: "23c2298598e589c5f065eb13435fda8326edf739e716198fc33b8523134a8683"
   _sass/custom.scss: "32ad90b7934dbfd9a865e0fab37acdf48ffd496c3b9af220e38e47d413ce6395"
   _sass/designs/_desktop.scss: "ab3ae06da357f2355e5d6331486537665b198ed20adaa0d8e286bd925b4e67bd"
-  _sass/designs/_marketing.scss: "60d71e0266536db45d225caf3b94f62405f43d962466488656e9451a7708a391"
+  _sass/designs/_marketing.scss: "19ab76c22011f00bc36238ec850ef8f072a058c6d08038e04dea9c7f22c204e5"
   _sass/layouts/_admin.scss: "aac0687fcb3746c6cbff155ce9245c9980ee40b1017c290e91521e833db8fd4a"
   _sass/layouts/_global-chrome.scss: "d181cc70973d5623f4c92e9543e05d3217efe40321a63e765604a17df09debc5"
   _sass/layouts/_landing.scss: "7752ec1fedb250e1b026c54ea4b8e7134b432e2e84454702863ba6368d903075"
@@ -339,8 +339,9 @@ file_checksums:
   assets/js/nanobar.min.js: "0ea600560d8c3b31d51228bfa17430af7bebd99db3f07dfbeeb667c92327cac7"
   assets/js/nav-editor.js: "4baa58537bdd0685341f20b4b0abbc22b313bf9ddc74c3b9e01fc8bc0e3585da"
   assets/js/navigation.js: "3442bcd0ebd2b11dc066ffd8faabc30cc4c5541089f06000fe91c95018939b50"
-  assets/js/obsidian-graph.js: "94847c3e50c760478c8762913bfbd85e73a229ef33aaaab68b0361c3ea239408"
-  assets/js/obsidian-local-graph.js: "8b70d8b2e0f85056451e16ef758d94cde3b245013f3792a53f4099dab9aa1a58"
+  assets/js/obsidian-graph-data.js: "b5f1f38a299f3c128acb69e0bd06ee03054151f0b56787fd54cba5146f39f918"
+  assets/js/obsidian-graph.js: "5f2ec8d9653902c8c0c5f1a7f80c140d3fecc0df16ecae919ccbab35608c68ef"
+  assets/js/obsidian-local-graph.js: "600b1204dd36de91d8a3d81332ea44c1cc0ca419cb49664ce517fa441a985fcf"
   assets/js/obsidian-wiki-links.js: "fb3f7d142008110b95dc234ff910041e99618744345f000e2a03280319a36dc1"
   assets/js/page-feedback.js: "98fbed1134f3b2642d45e1ea27e1e4032ea84ca76ecc0542c6cc3314636f6ee4"
   assets/js/page-views.js: "27961f139f2b6656251ec3a1745beade1f96d2f36718f78cc533beb520919cb6"
