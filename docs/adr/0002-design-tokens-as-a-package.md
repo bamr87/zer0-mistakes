@@ -2,7 +2,7 @@
 title: "ADR 0002: The design tokens as a framework-neutral package"
 description: "Why the theme's design tokens also live in packages/tokens in the W3C Design Tokens format, built by a dependency-free tool into files any platform can read, while the Jekyll theme stays at the repository root."
 date: 2026-11-20T00:00:00.000Z
-lastmod: 2026-11-20T00:00:00.000Z
+lastmod: 2026-12-28T00:00:00.000Z
 categories: [docs]
 tags: [architecture, adr, design-system, tokens]
 author: bamr87
@@ -13,7 +13,7 @@ author: bamr87
 - **Status**: proposed
 - **Date**: 2026-11-20
 - **Deciders**: the maintainer, who asked on 2026-11-20 for zer0-mistakes to become the design system every repo can install, and for it to be implemented locally. Drafted by an agent; accepted when the maintainer merges it.
-- **Related**: `packages/tokens/README.md`; amendment proposal [`design-system-missions`](../amendments/proposed/design-system-missions.md); bamr87/bamr87 constitution § 18, `specs/FRONTEND.md` UPS-FE-01 to 09, `docs/FRONTEND-PLATFORM.md`, issue bamr87/bamr87#705; issue #588
+- **Related**: `packages/tokens/README.md`; bamr87/bamr87 constitution § 38 (this repository owns the fleet's design system) and § 18, `specs/FRONTEND.md` UPS-FE-01 to 09, `docs/FRONTEND-PLATFORM.md`, epic bamr87/bamr87#1450, issue bamr87/bamr87#705; issue #588
 
 ## Context
 
@@ -23,7 +23,7 @@ The theme's design tokens are 100 `--zer0-*` custom properties in `_sass/tokens/
 - **The tokens depend on Bootstrap.** `--zer0-color-primary` is `var(--bs-primary, #007bff)`. A surface without Bootstrap cannot use the token layer as it stands.
 - **The same values are written several times here.** Skin colours are declared in `_skins.scss`, `_data/theme_backgrounds.yml`, `_design-system/tokens/skins.css` and a list in `_includes/core/tokens-inline.html`. `scripts/design-system-check.rb` exists to catch the copies drifting.
 
-The hub's constitution § 18 asks every fleet front-end to use shared design tokens, and its platform document proposes a token source in the W3C Design Tokens format, seeded from this repository. That package was never built.
+The hub's constitution § 18 asks every fleet front-end to use shared design tokens, and its platform document proposes a token source in the W3C Design Tokens format, seeded from this repository. That package was never built. Since this record was drafted, the hub ratified § 38, which makes this repository the one home of the fleet's tokens, skins, app shell and component primitives, with the W3C format as the source of truth. This package is the first part of that.
 
 ## Decision
 
@@ -48,12 +48,13 @@ The hub's constitution § 18 asks every fleet front-end to use shared design tok
 
 - Until the Sass is generated from the new source, the values exist in one more place. The parity tests are what keeps them equal.
 - `dist/` is committed, so a token change is two steps: edit the source, then build.
+- The package does not model two things the theme gained after it was written: the design axis in `_data/theme_designs.yml` (`classic`, `marketing`, `desktop`), and the `--zer0-color-link-on-dark` and `--zer0-color-link-on-dark-hover` values the skins publish. The parity tests read the skin mirror, which does not carry those two names either, so they do not report the gap.
 - The package adds two public tokens the theme does not have yet: `--zer0-color-primary-hover` and `--zer0-color-primary-active`.
 - The un-skinned base fails WCAG AA for text on the primary fill (3.98:1), as it does today. The theme always renders under a skin, and all seven palette skins pass in both modes.
 
 ## Alternatives considered
 
-- **Style Dictionary as the builder.** The hub's platform document names it. It would add an install step and a lockfile change to a repository whose package manifests need human review, and it does not run in a browser. The source is in the standard format, so adopting it later for native targets needs no change to the source.
+- **Style Dictionary as the builder.** The hub's platform document names it. It would add an install step and a lockfile change to a repository whose package manifests need human review, and on 2026-12-28 its documentation still listed support for the 2025.10 format as in progress for version 5. It does run in a browser, which an earlier draft of this record denied. The source is in the standard format, so replacing this builder later needs no change to the source, and a trial of it is planned before the Sass is generated from here.
 - **Generate `_sass/tokens/` from the new source now.** This is the next step. Doing it at once would change the files every floating consumer compiles, before the new source had been proven equal.
 - **A separate repository for the tokens.** The tokens, their tests, the skins and the consumer registry are already here, and a second repository would need its own release and propagation.
 - **Move the Jekyll theme into a subfolder.** `remote_theme` reads the root, so every floating consumer would break on the day of the merge.
