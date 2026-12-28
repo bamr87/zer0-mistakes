@@ -2,7 +2,7 @@
 title: "0003 Missions"
 description: "Amendment record that states three product missions in constitution §1."
 date: 2026-11-16T00:00:00.000Z
-lastmod: 2026-11-16T00:00:00.000Z
+lastmod: 2026-12-27T00:00:00.000Z
 categories: [docs]
 tags: [governance, amendments]
 author: bamr87
@@ -11,10 +11,10 @@ author: bamr87
 <!-- kit: governance v0.1.0 -->
 # 0003 — Missions
 
-- **Status:** proposed
+- **Status:** ratified
 - **Date:** 2026-11-16
 - **Proposed by:** Grok Bot (agent), at the maintainer's request
-- **Ratified by:**
+- **Ratified by:** [#645](https://github.com/bamr87/zer0-mistakes/pull/645) (merged 2026-11-19 by bamr87)
 - **Affects:** constitution §1; docs/architecture/prd-requirements.md §1.1
 - **Supersedes:** none
 - **Related:** [docs/architecture/prd-requirements.md](../architecture/prd-requirements.md) §1.1
